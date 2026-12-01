@@ -1538,5 +1538,57 @@
 		"year": 2026,
 		"url": "https://sgiannopoulos.github.io/blog/machine-code-programming/",
 		"accessed": "2026-11-21"
+	},
+	{
+		"id": "cheng2026",
+		"authors": [
+			"Xin Cheng",
+			"Rui Tian",
+			"Wangding Zeng",
+			"Damai Dai",
+			"Qinyu Chen",
+			"Bingxuan Wang",
+			"Zhenda Xie",
+			"Kezhao Huang",
+			"Xingkai Yu",
+			"Chengqi Deng",
+			"Shangyan Zhou",
+			"Chenggang Zhao",
+			"Zhewen Hao",
+			"Yukun Li",
+			"Han Zhang",
+			"Zhengyan Zhang",
+			"Yixu Wei",
+			"M.Y Xu",
+			"Huishuai Zhang",
+			"Dongyan Zhao",
+			"Wenfeng Liang"
+		],
+		"title": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models",
+		"venue": "arXiv",
+		"year": 2026,
+		"url": "https://arxiv.org/abs/2601.07372"
+	},
+	{
+		"id": "kim2026",
+		"authors": ["Youngseong Kim"],
+		"title": "A Language Model Architecture Whose Initial Weights an LLM Can Write as Code",
+		"venue": "Preprints (not peer reviewed)",
+		"year": 2026,
+		"url": "https://doi.org/10.20944/preprints202611.3172.v1"
+	},
+	{
+		"id": "thede2025",
+		"authors": [
+			"Lukas Thede",
+			"Karsten Roth",
+			"Matthias Bethge",
+			"Zeynep Akata",
+			"Thomas Hartvigsen"
+		],
+		"title": "WikiBigEdit: Understanding the Limits of Lifelong Knowledge Editing in LLMs",
+		"venue": "ICML 2025",
+		"year": 2025,
+		"url": "https://proceedings.mlr.press/v267/thede25a.html"
 	}
 ]

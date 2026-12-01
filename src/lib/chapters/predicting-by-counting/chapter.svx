@@ -70,6 +70,15 @@ Counting also stops scaling. With GPT-2's 50,257 tokens, a table of every pair w
 the curse of dimensionality, and proposed learning to compute a prediction instead of looking one
 up.<Cite id="bengio2003" />
 
+Lookup tables came back, though, as helpers. DeepSeek's Engram gives a transformer a table of
+the last two or three tokens, so it can fetch common phrases instead of working them out. With 27
+billion weights, it beat a model of the same size and compute that had no table.<Cite id="cheng2026" />
+A 2026 preprint fills such tables straight from counts of which tokens follow which, plus a few
+other patterns, over 31.8 billion tokens of text. Keeping only patterns that actually appeared makes
+them fit in about 8.5 GB, over 97% of the model's stored bytes, all set without any training. A
+103-million-weight transformer trained on top of the frozen tables predicted unseen text better than
+the same network trained without them.<Cite id="kim2026" />
+
 </At>
 
 ## Why the output is bad
