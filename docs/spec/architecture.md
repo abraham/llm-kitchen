@@ -285,11 +285,11 @@ and remaining phases are in [levels.md](levels.md).
 - **Hidden until there's content:** `chapters/config.ts` sets `LEVEL_CHOICE` once any chapter
   lists a level, as Tokens, Attention, and The agent loop do. Without one, the app bar would have
   no control and chapters no coverage notes.
-- **Equations:** In depth writes TeX between `$…$` (inline) or `$$…$$` (on lines of their own).
-  `scripts/mdsvex-math.ts`, a remark plugin for mdsvex, converts it to MathML with Temml at build
-  time, so pages ship no math JavaScript or fonts and every supported browser renders it; bad TeX
-  fails the build. A literal dollar sign in prose is written `&#36;`. Wide equations scroll inside
-  their line instead of widening the page; while one scrolls, `ChapterLayout` makes it focusable
+- **Equations:** In depth writes TeX as $`…`$ (inline) or in a ` ```math ` fence (on lines of
+  their own). mdsvex converts it to MathML with Temml at build time, so pages ship no math
+  JavaScript or fonts and every supported browser renders it; bad TeX fails the build. Wide
+  equations scroll inside their line instead of widening the page; while one scrolls,
+  `ChapterLayout` makes it focusable
   (`scrollableEquations` in `ui/scrollable.ts`) so the keyboard can scroll it too.
 - **Tests:** the end-to-end build sets `VITE_FIXTURES`, which turns the control on and adds the
   pages in `tests/e2e/fixtures`: `/fixtures/levels` (passages, inline swaps, and citations at each

@@ -24,7 +24,7 @@ first token of the answer has to be right with no working before it. Ask someone
 they'll reach for paper. A language model's paper is its own output:
 every token it writes goes back in as context for the next one (<ChapterRef to="generating-text" />), so writing out the steps
 gives later tokens something to build on. Simply asking large models to show their working step by
-step, called *chain of thought*, made them better at math word problems.<Cite id="wei2022" />
+step, called _chain of thought_, made them better at math word problems.<Cite id="wei2022" />
 
 </At>
 
@@ -44,22 +44,22 @@ puzzles, recorded with thinking off and on:
 
 </At>
 
-<ThinkingToggle />
+<ThinkingToggle/>
 
 ## What the recordings show
 
-**Thinking can fix a mistake.** With thinking off, the model says *strawberry* has 2 r's. With
+*Thinking can fix a mistake.* With thinking off, the model says _strawberry_ has 2 r's. With
 thinking on, it spells the word out letter by letter, S-T-R-A-W-B-E-R-R-Y, counts 3, and checks
 again. Spelling the word out turns tokens it can't see inside (<ChapterRef to="tokens" />) into letters it can count.
 
-**It costs many more tokens.** With thinking on, the model wrote about 24 times as many tokens on
+*It costs many more tokens.* With thinking on, the model wrote about 24 times as many tokens on
 average, mostly scratch work that you never see in the reply. Hosted models bill that scratch work
 as output, the expensive kind of token: Anthropic counts thinking tokens among the output tokens
 you pay for, and on its newer models earlier turns' thinking stays in the prompt and is billed
 again as input.<Cite id="anthropic-extended-thinking" /> On its price list, an output token costs
 five times as much as an input token.<Cite id="anthropic-pricing" />
 
-**It isn't magic, especially in a small model.** Both ways, it got 4 of the 6 right. On two puzzles
+*It isn't magic, especially in a small model.* Both ways, it got 4 of the 6 right. On two puzzles
 the thinking went around in circles, full of "Wait, …", until it hit the limit of 6,000 tokens
 without ever answering.
 
@@ -88,7 +88,7 @@ longer answers and re-checking its steps on its own.<Cite id="deepseek2025" />
 </At>
 <At levels="standard deep">
 
-Models aren't only *asked* to think; they are trained to. One recipe: give the model problems whose
+Models aren't only _asked_ to think; they are trained to. One recipe: give the model problems whose
 answers can be checked automatically, like math with a single number as the answer, and reward
 whatever it wrote when the final answer is right. DeepSeek trained a large model this way. Over
 training, its answers grew longer on their own, it began to re-check its steps, and its score on a
@@ -101,15 +101,15 @@ lead to right answers.
 
 ### Rewarding the group
 
-DeepSeek's method, GRPO, samples a group of $G$ answers to the same problem and scores each with
-simple rules: a reward $r_i$ for a right final answer, plus one for putting the scratch work inside
+DeepSeek's method, GRPO, samples a group of $`G`$ answers to the same problem and scores each with
+simple rules: a reward $`r_i`$ for a right final answer, plus one for putting the scratch work inside
 the expected tags. Each answer is then judged against its own group:
 
-$$
+```math
 A_i = \frac{r_i - \operatorname{mean}(r_1, \dots, r_G)}{\operatorname{std}(r_1, \dots, r_G)}
-$$
+```
 
-where $A_i$ is answer $i$'s advantage: positive if it did better than the group's average, in
+where $`A_i`$ is answer $`i`$'s advantage: positive if it did better than the group's average, in
 units of how much the group's rewards spread out. Training raises the probability of every token
 in answers with a positive advantage and lowers it for the rest, with a limit on how far one step
 can move and a penalty for drifting from the starting model, as in <ChapterRef to="predictor-to-assistant" />.<Cite id="deepseek2025" />
@@ -168,4 +168,4 @@ fold it away; with thinking switched off, the model skips it.<Cite id="qwen3-mod
 </At>
 </RecapCard>
 
-**Next question:** knowing how the model works, how do you write prompts that work with it?
+*Next question:* knowing how the model works, how do you write prompts that work with it?

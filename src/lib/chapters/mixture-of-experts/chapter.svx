@@ -11,18 +11,18 @@
 
 <At levels="simple">
 
-GPT-2 small is *dense*: all 124 million of its weights work on every token, so a bigger dense
+GPT-2 small is _dense_: all 124 million of its weights work on every token, so a bigger dense
 model is slower for every token. A <GlossaryPopover term="mixture-of-experts">mixture of experts</GlossaryPopover>
-gets around this. It splits the MLP in each block into several smaller ones, the **experts**, and
-adds a small **router** that sends each token to only the best few.<Cite id="shazeer2017" />
+gets around this. It splits the MLP in each block into several smaller ones, the *experts*, and
+adds a small *router* that sends each token to only the best few.<Cite id="shazeer2017" />
 
 </At>
 <At levels="standard deep">
 
-GPT-2 small is *dense*: every one of its 124 million weights takes part in predicting every token.
+GPT-2 small is _dense_: every one of its 124 million weights takes part in predicting every token.
 Making a dense model bigger makes every token more expensive to process. A <GlossaryPopover term="mixture-of-experts">mixture of experts</GlossaryPopover>
 gets around this. Take the MLP inside each block (<ChapterRef to="the-transformer-block" />) and split it into several smaller MLPs,
-the **experts**. In front of them goes a small **router**: for each token, it scores every expert
+the *experts*. In front of them goes a small *router*: for each token, it scores every expert
 and sends the token only to the best few.<Cite id="shazeer2017" />
 
 </At>
@@ -30,7 +30,7 @@ and sends the token only to the best few.<Cite id="shazeer2017" />
 Here is the router at work on "The cat sat on the", choosing 2 of 8 experts for each token. Pick a
 token, and change how many experts each token gets:
 
-<ExpertRouter />
+<ExpertRouter/>
 
 <At levels="simple">
 
@@ -49,18 +49,20 @@ different experts, so over a whole text every expert gets used.
 
 ### The router, written down
 
-For a token's vector $x$, the router multiplies by a weight matrix $W_g$ to get one score per
-expert, keeps the top $k$, and turns those into weights with a softmax. The output is the weighted
+For a token's vector $`x`$, the router multiplies by a weight matrix $`W_g`$ to get one score per
+expert, keeps the top $`k`$, and turns those into weights with a softmax. The output is the weighted
 sum of the chosen experts' outputs:
 
-$$y = \sum_{i \in \text{top } k} g_i(x)\, E_i(x), \qquad g(x) = \operatorname{softmax}\big(\text{top}_k(x W_g)\big)$$
+```math
+y = \sum_{i \in \text{top } k} g_i(x)\, E_i(x), \qquad g(x) = \operatorname{softmax}\big(\text{top}_k(x W_g)\big)
+```
 
-That's Mixtral's layer, with $k = 2$.<Cite id="jiang2024" /> The widget takes a softmax over all
-eight scores and then rescales the top $k$ to add up to 1, which gives the same weights.
+That's Mixtral's layer, with $`k = 2`$.<Cite id="jiang2024" /> The widget takes a softmax over all
+eight scores and then rescales the top $`k`$ to add up to 1, which gives the same weights.
 
 Only the MLPs are split; attention and the embeddings are shared by every token. That's why Mixtral
-uses 13 billion weights per token, not a quarter of 47. If each expert has $E$ weights and $S$ are
-shared, then $S + 8E = 47$ billion and $S + 2E = 13$ billion, so each expert holds about 5.7
+uses 13 billion weights per token, not a quarter of 47. If each expert has $`E`$ weights and $`S`$ are
+shared, then $`S + 8E = 47`$ billion and $`S + 2E = 13`$ billion, so each expert holds about 5.7
 billion and about 1.7 billion are shared.
 
 Training needs a push to spread the work. A router that favors a few experts trains them more,
@@ -159,12 +161,14 @@ worse.<Cite id="smolmaxxing" />
 
 From the shared and per-expert sizes worked out above, Mixtral at 4 bits keeps its 1.7 billion
 shared weights, about 0.8 GB, in memory no matter what. Its 32 blocks each have 8 experts,<Cite id="jiang2024" />
-so one expert in one block holds about $5.7 / 32 \approx 0.18$ billion weights, about 89 MB.
+so one expert in one block holds about $`5.7 / 32 \approx 0.18`$ billion weights, about 89 MB.
 Each token uses 2 experts in each of the 32 blocks: 64 experts, about 5.7 GB. If none were in
 memory, every token would read that much from storage, almost a quarter of the model. If 9 in 10
 are found in memory, it reads about 0.57 GB. The time spent waiting is roughly
 
-$$\text{wait per token} \approx \frac{\text{misses} \times \text{bytes per expert}}{\text{read speed}},$$
+```math
+\text{wait per token} \approx \frac{\text{misses} \times \text{bytes per expert}}{\text{read speed}},
+```
 
 so halving the misses halves the wait, while the work done per token stays the same.
 
@@ -183,12 +187,12 @@ so halving the misses halves the wait, while the work done per token stays the s
 
 <At levels="deep">
 
-- The output is a weighted sum of the top $k$ experts; only the MLPs are split, so a token uses
-  more than $k/n$ of the weights.
+- The output is a weighted sum of the top $`k`$ experts; only the MLPs are split, so a token uses
+  more than $`k/n`$ of the weights.
 - At 4 bits, a Mixtral token touches 64 experts of about 89 MB each, 5.7 GB if none were in memory.
 
 </At>
 </RecapCard>
 
-**Next question:** attention keeps every earlier token around, and that gets expensive for long
+*Next question:* attention keeps every earlier token around, and that gets expensive for long
 texts. Could a model keep just a short summary instead?

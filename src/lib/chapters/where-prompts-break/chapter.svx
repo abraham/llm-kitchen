@@ -24,7 +24,7 @@ of them should matter to the meaning. Here are three, each changed on its own:
 
 </At>
 
-<FragileLab />
+<FragileLab/>
 
 ## Order
 
@@ -50,7 +50,7 @@ than random guessing, and a good order for one model doesn't carry over to anoth
 The orders that went badly have something in common. All five that scored 4 of 8 ended with a
 positive example, and all twelve that ended with a negative one scored 6 or more. Models tend to
 favor labels that appear near the end of the prompt, and labels that were common in their
-training text. One fix, *contextual calibration*, measures that lean directly: give the prompt a
+training text. One fix, _contextual calibration_, measures that lean directly: give the prompt a
 test input with no content, like "N/A", see how far the answer tilts away from even, and correct
 every real answer by the same adjustment. It raised GPT-3 and GPT-2's average accuracy by up to
 30 points and made the choice of prompt matter less.<Cite id="zhao2021" />
@@ -199,5 +199,5 @@ chat has gone wrong, start a new one with everything in it.
 </At>
 </RecapCard>
 
-**Next question:** so far you've written the whole prompt yourself. In a chat app, code you never
+*Next question:* so far you've written the whole prompt yourself. In a chat app, code you never
 see writes most of it, and some of it is copied from web pages and files. What does that code do?

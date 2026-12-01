@@ -11,16 +11,16 @@
 ## Assembling the pieces
 
 You've now met every ingredient of a <GlossaryPopover term="transformer">transformer</GlossaryPopover>: token vectors (<ChapterRef to="embeddings" />), layers of
-neurons (<ChapterRef to="a-neuron" />), and attention (<ChapterRef to="attention" />). A transformer arranges them into a **block** and stacks that
+neurons (<ChapterRef to="a-neuron" />), and attention (<ChapterRef to="attention" />). A transformer arranges them into a *block* and stacks that
 block many times.<Cite id="vaswani2017" /> Build GPT-2 small one piece at a time:
 
-<BlockBuilder />
+<BlockBuilder/>
 
 <At levels="simple">
 
-Two pieces are new. The "+" circles mean attention and the neuron layer (the **MLP**) add a change
+Two pieces are new. The "+" circles mean attention and the neuron layer (the *MLP*) add a change
 to each token's vector instead of replacing it, so the original passes straight through on a
-highway.<Cite id="he2016" /> **Layer norm** rescales the numbers to a steady size before each
+highway.<Cite id="he2016" /> *Layer norm* rescales the numbers to a steady size before each
 step.<Cite id="ba2016" /> Both make big networks much easier to train.
 
 </At>
@@ -28,11 +28,11 @@ step.<Cite id="ba2016" /> Both make big networks much easier to train.
 
 Two pieces are new:
 
-- **The "+" circles.** Attention and the neuron layer (called the **MLP**) don't replace a token's
+- *The "+" circles.* Attention and the neuron layer (called the *MLP*) don't replace a token's
   vector; they add a change to it. The original passes straight through on a highway, and each
   block adds its contribution. This trick, called a residual connection, makes very deep networks
   much easier to train.<Cite id="he2016" />
-- **Layer norm.** Before each step, the numbers are rescaled to a steady size, which also helps
+- *Layer norm.* Before each step, the numbers are rescaled to a steady size, which also helps
   training stay stable.<Cite id="ba2016" /> GPT-2 puts it at the start of each step, plus once more
   at the very end.<Cite id="radford2019" />
 
@@ -41,25 +41,25 @@ Two pieces are new:
 
 ### A block, written down
 
-With $x$ a token's vector on the highway, one GPT-2 block computes
+With $`x`$ a token's vector on the highway, one GPT-2 block computes
 
-$$
+```math
 x' = x + \operatorname{Attn}\!\left(\operatorname{LN}(x)\right), \qquad x'' = x' + \operatorname{MLP}\!\left(\operatorname{LN}(x')\right)
-$$
+```
 
-where $\operatorname{Attn}$ is the attention from <ChapterRef to="attention" />, $\operatorname{MLP}$
-is the two layers of neurons from <ChapterRef to="a-neuron" />, and $x''$ goes on to the next
-block. Layer norm rescales the 768 numbers of a vector by their own mean $\mu$ and variance
-$\sigma^2$:
+where $`\operatorname{Attn}`$ is the attention from <ChapterRef to="attention" />, $`\operatorname{MLP}`$
+is the two layers of neurons from <ChapterRef to="a-neuron" />, and $`x''`$ goes on to the next
+block. Layer norm rescales the 768 numbers of a vector by their own mean $`\mu`$ and variance
+$`\sigma^2`$:
 
-$$
+```math
 \operatorname{LN}(x) = \gamma \odot \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} + \beta
-$$
+```
 
-where $\gamma$ and $\beta$ are 768 learned numbers each, $\odot$ multiplies number by number, and
-$\epsilon$ is a tiny constant (0.00001 in GPT-2) that avoids dividing by zero.<Cite id="ba2016" /><Cite id="gpt2-config" />
+where $`\gamma`$ and $`\beta`$ are 768 learned numbers each, $`\odot`$ multiplies number by number, and
+$`\epsilon`$ is a tiny constant (0.00001 in GPT-2) that avoids dividing by zero.<Cite id="ba2016" /><Cite id="gpt2-config" />
 The original transformer put the norm after each addition instead, as
-$\operatorname{LN}(x + \operatorname{Attn}(x))$; GPT-2 moved it to the start of each
+$`\operatorname{LN}(x + \operatorname{Attn}(x))`$; GPT-2 moved it to the start of each
 step.<Cite id="vaswani2017" /><Cite id="radford2019" />
 
 </At>
@@ -79,14 +79,14 @@ Attention, the star of the last chapter, has fewer than a quarter.
 </At>
 <At levels="deep">
 
-Counted exactly, each block has 2,362,368 weights in attention ($4 \times 768^2$ plus $4 \times 768$
+Counted exactly, each block has 2,362,368 weights in attention ($`4 \times 768^2`$ plus $`4 \times 768`$
 biases), 4,722,432 in the MLP, and 3,072 in its two layer norms: 7,087,872 in all. Adding the token
 table (50,257 × 768), the position table (1,024 × 768), the 12 blocks, and the final layer norm
 (2 × 768) gives the total on the counter:
 
-$$
+```math
 50{,}257 \times 768 + 1{,}024 \times 768 + 12 \times 7{,}087{,}872 + 2 \times 768 = 124{,}439{,}808
-$$
+```
 
 There's no separate output table: the last step reuses the token table, so it isn't counted
 twice.
@@ -112,34 +112,34 @@ called the logit lens.<Cite id="nostalgebraist2020" /> Here it is on "The cat sa
 
 </At>
 
-<ResidualStream />
+<ResidualStream/>
 
 <At levels="simple">
 
-Early on, the top guess is " same", as in "sat on the same": a sensible kind of word, but not about
-cats. Later, " floor" rises to the top and furniture appears. The last block ends at " floor",
-" bed", and " couch", the guesses from <ChapterRef to="guessing-game" />.
+Early on, the top guess is “ same”, as in "sat on the same": a sensible kind of word, but not about
+cats. Later, “ floor” rises to the top and furniture appears. The last block ends at “ floor”,
+“ bed”, and “ couch”, the guesses from <ChapterRef to="guessing-game" />.
 
 </At>
 <At levels="standard deep">
 
-At the start, the stream is just the vectors for " the" and its position, and read as a guess it's
-nonsense. From block 1 to block 7 the top guess is " same", as in "sat on the same": a sensible kind
-of word, but not about cats. From block 8 on, " floor" is at or near the top (" ground" edges ahead
-once), and furniture appears: " table", " sofa", " bed". The last block spreads the bets out again,
-ending at " floor", " bed", and " couch", the same guesses you saw in <ChapterRef to="guessing-game" />.
+At the start, the stream is just the vectors for “ the” and its position, and read as a guess it's
+nonsense. From block 1 to block 7 the top guess is “ same”, as in "sat on the same": a sensible kind
+of word, but not about cats. From block 8 on, “ floor” is at or near the top (“ ground” edges ahead
+once), and furniture appears: “ table”, “ sofa”, “ bed”. The last block spreads the bets out again,
+ending at “ floor”, “ bed”, and “ couch”, the same guesses you saw in <ChapterRef to="guessing-game" />.
 
 </At>
 <At levels="deep">
 
-The lens reads block $\ell$'s stream $x_\ell$ the way the model reads its last one: apply the
-final layer norm, then score every token against the token table $W_E$ and take softmax,
+The lens reads block $`\ell`$'s stream $`x_\ell`$ the way the model reads its last one: apply the
+final layer norm, then score every token against the token table $`W_E`$ and take softmax,
 
-$$
+```math
 p_\ell = \operatorname{softmax}\!\left(\operatorname{LN}_f(x_\ell)\, W_E^{\top}\right)
-$$
+```
 
-where $\operatorname{LN}_f$ is the final layer norm and $W_E^{\top}$ is the token table turned on
+where $`\operatorname{LN}_f`$ is the final layer norm and $`W_E^{\top}`$ is the token table turned on
 its side, so each token's score is its vector times the stream.<Cite id="nostalgebraist2020" />
 The lens is only a rough view: the middle blocks weren't trained to be read this way.
 
@@ -158,11 +158,11 @@ goes.
 
 <At levels="deep">
 
-- A block is $x + \operatorname{Attn}(\operatorname{LN}(x))$, then the same with the MLP: 7,087,872
+- A block is $`x + \operatorname{Attn}(\operatorname{LN}(x))`$, then the same with the MLP: 7,087,872
   weights each in GPT-2.
 
 </At>
 </RecapCard>
 
-**Next question:** the model gives probabilities for one next token. How does that become a whole
+*Next question:* the model gives probabilities for one next token. How does that become a whole
 paragraph?

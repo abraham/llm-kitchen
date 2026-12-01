@@ -15,50 +15,50 @@ name like that is something an earlier chapter explained. Pick a name, from Goog
 models, two models distilled from DeepSeek-R1, or the ones this site uses, and click a part to see
 what it means:
 
-<NameDecoder />
+<NameDecoder/>
 
 <At levels="simple">
 
 A few parts come up often:
 
-- **The size** is the number of weights, in billions (<ChapterRef to="scale" />). It tells you roughly how much memory the
+- *The size* is the number of weights, in billions (<ChapterRef to="scale" />). It tells you roughly how much memory the
   model needs.
-- **`E` and `A`** mean the model stores more weights than it uses for each token. `E2B` costs about
+- *`E` and `A`* mean the model stores more weights than it uses for each token. `E2B` costs about
   as much per token as a 2.3-billion-weight model, and `26B-A4B` uses under 4 billion of its
   weights per token (<ChapterRef to="mixture-of-experts" />).<Cite id="gemma4-model-card" />
-- **`it`** means tuned to chat and use tools; without it, the model only continues text (<ChapterRef to="predictor-to-assistant" />).
-- **`assistant`** is a small drafter that speeds up a bigger model (<ChapterRef to="speculative-decoding" />).
-- **`Distill`** names a small model trained on a big model's examples; the size is the small
+- *`it`* means tuned to chat and use tools; without it, the model only continues text (<ChapterRef to="predictor-to-assistant" />).
+- *`assistant`* is a small drafter that speeds up a bigger model (<ChapterRef to="speculative-decoding" />).
+- *`Distill`* names a small model trained on a big model's examples; the size is the small
   one's.<Cite id="deepseek2025" />
-- **`qat`, `q4_0`, and `w4a16`** are about how many bits each weight uses (<ChapterRef to="quantization" />).<Cite id="gemma4-qat" />
-- **`diffusiongemma`** writes by cleaning up noise, like the picture models in <ChapterRef to="diffusion" />.<Cite id="diffusiongemma-model-card" />
+- *`qat`, `q4_0`, and `w4a16`* are about how many bits each weight uses (<ChapterRef to="quantization" />).<Cite id="gemma4-qat" />
+- *`diffusiongemma`* writes by cleaning up noise, like the picture models in <ChapterRef to="diffusion" />.<Cite id="diffusiongemma-model-card" />
 
 </At>
 <At levels="standard deep">
 
 A few parts are worth a closer look:
 
-- **The size is a count of weights**, in billions (<ChapterRef to="scale" />). It tells you roughly how much memory the
+- *The size is a count of weights*, in billions (<ChapterRef to="scale" />). It tells you roughly how much memory the
   model needs and, for an ordinary model, how much work each token takes.
-- **`E` and `A` change what the size means.** `E2B` is an effective size: Gemma 4 E2B stores 5.1
+- *`E` and `A` change what the size means.* `E2B` is an effective size: Gemma 4 E2B stores 5.1
   billion numbers, but most of the extra are per-layer tables that are only looked up, like the
   token table in <ChapterRef to="embeddings" />, so each token costs about as much as a 2.3-billion-weight
   model.<Cite id="gemma4-model-card" /> `26B-A4B` is a mixture of experts (<ChapterRef to="mixture-of-experts" />) with 25.2 billion
   weights, of which about 3.8 billion (8 of 128 experts, plus one shared) run for each token.
   It runs almost as fast as a 4-billion-weight model, but all 25.2 billion have to fit in
   memory.<Cite id="gemma4-model-card" />
-- **`it` means instruction-tuned**, for chat and tools; a name without it is a base model that only
+- *`it` means instruction-tuned*, for chat and tools; a name without it is a base model that only
   continues text (<ChapterRef to="predictor-to-assistant" />). Base models are a common starting point for training your own version.
-- **`assistant` is a drafter** for speculative decoding (<ChapterRef to="speculative-decoding" />), not a model to use on its own.
-- **`Distill` names a teacher and a student.** `DeepSeek-R1-Distill-Qwen-1.5B` is a 1.5-billion-weight
+- *`assistant` is a drafter* for speculative decoding (<ChapterRef to="speculative-decoding" />), not a model to use on its own.
+- *`Distill` names a teacher and a student.* `DeepSeek-R1-Distill-Qwen-1.5B` is a 1.5-billion-weight
   Qwen model tuned on examples made with DeepSeek-R1, a far bigger reasoning model
   (<ChapterRef to="reasoning-models" />). The size is the student's, not the teacher's.<Cite id="deepseek2025" />
-- **`qat`, `q4_0`, and `w4a16` are about bits per weight** (<ChapterRef to="quantization" />). Gemma 4 comes in four QAT
-  versions: unquantized 16-bit QAT weights for people who round them with their own tools, Q4_0 in a
+- *`qat`, `q4_0`, and `w4a16` are about bits per weight* (<ChapterRef to="quantization" />). Gemma 4 comes in four QAT
+  versions: unquantized 16-bit QAT weights for people who round them with their own tools, Q4\_0 in a
   GGUF file for llama.cpp, a mobile version with some 2-bit layers, and 4-bit weights with 16-bit
   activations for the vLLM serving software.<Cite id="gemma4-qat" /><Cite id="gguf-quant-types" />
   `transformers`, `ct`, and `gguf` only say how the file is packaged.
-- **`diffusiongemma`** is built on the 26B A4B model but writes by denoising a block of 256 tokens
+- *`diffusiongemma`* is built on the 26B A4B model but writes by denoising a block of 256 tokens
   at a time instead of one token per pass, a cousin of the picture models
   in <ChapterRef to="diffusion" />.<Cite id="diffusiongemma-model-card" />
 
@@ -85,7 +85,7 @@ its name: it counts the numbers stored in the files, so the page for `gemma-4-E2
 The first question for running a model yourself is memory, and <ChapterRef to="quantization" />'s rule answers it: weights ×
 bits per weight ÷ 8 bytes. Choose a model and a precision:
 
-<MemoryCalculator />
+<MemoryCalculator/>
 
 At 16 bits, the 31B model needs about 61 GB just for its weights, more than any of these devices.
 At 4 bits it needs about 15 GB, which is why the QAT versions exist. The small E models are the ones
@@ -110,23 +110,23 @@ bigger part of the bill.
 
 A short list of questions narrows the choice:
 
-1. **What is it for?** Chatting and calling tools need an instruction-tuned model; training your
+1. *What is it for?* Chatting and calling tools need an instruction-tuned model; training your
    own version often starts from a base model.
-2. **What goes in?** Text only, or images and audio too? Check the model card.
-3. **Your machine or a provider's?** A hosted model needs no hardware of your own, but it sees every
+2. *What goes in?* Text only, or images and audio too? Check the model card.
+3. *Your machine or a provider's?* A hosted model needs no hardware of your own, but it sees every
    prompt you send and charges for each one. A model you run yourself keeps your prompts on your
    machine; you pay for the hardware instead, and the license has to allow your use.
-4. **Where will it run?** The device's memory sets the largest size and the fewest bits you can
+4. *Where will it run?* The device's memory sets the largest size and the fewest bits you can
    use; 8 bits usually changes little, 4 bits needs a model made for it (<ChapterRef to="quantization" />).
-5. **How fast must it be?** Fewer active weights per token (<ChapterRef to="mixture-of-experts" />) and a drafter (<ChapterRef to="speculative-decoding" />) both help.
-6. **What will it cost?** Hosted models charge per token, but each tokenizer splits text
+5. *How fast must it be?* Fewer active weights per token (<ChapterRef to="mixture-of-experts" />) and a drafter (<ChapterRef to="speculative-decoding" />) both help.
+6. *What will it cost?* Hosted models charge per token, but each tokenizer splits text
    differently, so compare prices on your own text (<ChapterRef to="tokens" />). Reply tokens cost more than prompt tokens
    (<ChapterRef to="generating-text" />), a cached start costs a tenth or less (<ChapterRef to="caching" />), and a cascade sends most
    questions to a cheap model (<ChapterRef to="routing" />).
-7. **How much must it read at once?** Long documents need a long context. If a word takes about
+7. *How much must it read at once?* Long documents need a long context. If a word takes about
    1.3 tokens, as the rhymes in <ChapterRef to="tokens" /> did, E2B's 128K tokens hold about 100,000 words, a long novel;
    the real ratio depends on the tokenizer and the text.
-8. **What does the license allow?** It is on the model card too.
+8. *What does the license allow?* It is on the model card too.
 
 Benchmarks on the model card narrow the list further. Your own prompts decide: as <ChapterRef to="where-prompts-break" /> showed, a
 model's answers can change with small differences in wording, so try the finalists on the tasks you
@@ -164,4 +164,4 @@ is unsure of to a bigger one (<ChapterRef to="routing" />).
 </At>
 </RecapCard>
 
-**Next question:** how much of all this stuck?
+*Next question:* how much of all this stuck?

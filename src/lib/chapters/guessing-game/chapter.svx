@@ -10,12 +10,12 @@
 
 ## Finish this sentence
 
-*The cat sat on the ___*
+_The cat sat on the \_\_\__
 
-You probably thought of a word straight away. Maybe *mat*, maybe *floor*. Before reading on, try
+You probably thought of a word straight away. Maybe _mat_, maybe _floor_. Before reading on, try
 it below, and see how your guess compares with a real <GlossaryPopover term="llm">large language model</GlossaryPopover>.
 
-<GuessTheWord />
+<GuessTheWord/>
 
 ## A machine that plays the guessing game
 
@@ -36,16 +36,16 @@ did to measure how predictable written English is. The answer: very.<Cite id="sh
 <At levels="simple">
 
 The model above, GPT-2 small, plays the same game. It doesn't commit to one answer: it gives
-every possible next word a chance, and spreads its bets across *floor*, *bed*, *couch*, and many
+every possible next word a chance, and spreads its bets across _floor_, _bed_, _couch_, and many
 more.
 
 </At>
 <At levels="standard deep">
 
 A large language model plays the same game. The model above is GPT-2 small, which OpenAI released
-in 2019.<Cite id="radford2019" /><Cite id="gpt2-model-card" /> It read the words *The cat sat on
-the* and gave every possible continuation a chance. Notice that it doesn't commit to one answer.
-It spreads its bets: *floor*, *bed*, and *couch* are all likely, and no single option gets even
+in 2019.<Cite id="radford2019" /><Cite id="gpt2-model-card" /> It read the words _The cat sat on
+the_ and gave every possible continuation a chance. Notice that it doesn't commit to one answer.
+It spreads its bets: _floor_, _bed_, and _couch_ are all likely, and no single option gets even
 one chance in ten.
 
 </At>
@@ -53,27 +53,27 @@ one chance in ten.
 
 ### Chances, written down
 
-The game has an exact form. Write a text as tokens $x_1, x_2, \dots, x_n$: the chunks GPT-2
-really reads, which <ChapterRef to="tokens" /> explains. For each place $i$, the model gives the
-chance of token $x_i$ given every token before it, written $P(x_i \mid x_1, \dots, x_{i-1})$. The
+The game has an exact form. Write a text as tokens $`x_1, x_2, \dots, x_n`$: the chunks GPT-2
+really reads, which <ChapterRef to="tokens" /> explains. For each place $`i`$, the model gives the
+chance of token $`x_i`$ given every token before it, written $`P(x_i \mid x_1, \dots, x_{i-1})`$. The
 chance of a whole text is those chances multiplied together:
 
-$$
+```math
 P(x_1, \dots, x_n) = \prod_{i=1}^{n} P(x_i \mid x_1, \dots, x_{i-1})
-$$
+```
 
-where $\prod$ means multiplying, for every place $i$ from 1 to $n$.<Cite id="radford2019" /> The product
-shrinks fast. After *The cat sat on the*, *floor* gets 7.6%, and a comma after *floor* gets 26%, so
+where $`\prod`$ means multiplying, for every place $`i`$ from 1 to $`n`$.<Cite id="radford2019" /> The product
+shrinks fast. After _The cat sat on the_, _floor_ gets 7.6%, and a comma after _floor_ gets 26%, so
 the model's favorite two-token continuation has a chance of only about 2%.
 
 Spreading its bets is normal. Here the 50 likeliest next tokens add up to only about 64%; the other
-50,207 share the rest. Shannon measured that spread as **entropy**, in bits:
+50,207 share the rest. Shannon measured that spread as *entropy*, in bits:
 
-$$
+```math
 H = -\sum_{i} p_i \log_2 p_i
-$$
+```
 
-where $p_i$ is the chance of outcome $i$. One bit is one fair yes-or-no question; a choice between
+where $`p_i`$ is the chance of outcome $`i`$. One bit is one fair yes-or-no question; a choice between
 eight equally likely outcomes is 3 bits.<Cite id="shannon1948" /> From his guessing experiments,
 Shannon estimated that printed English carries about one bit per letter, given the 100 letters
 before it.<Cite id="shannon1951" />
@@ -104,5 +104,5 @@ how the guessing works, and how much can be built on top of it.
 </At>
 </RecapCard>
 
-**Next question:** you used everything you know about English to make your guess. What's the
+*Next question:* you used everything you know about English to make your guess. What's the
 simplest way a program could make the same guess?

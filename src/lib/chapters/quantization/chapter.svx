@@ -14,7 +14,7 @@
 GPT-2 small has about 124 million weights, and its files store each one in 4 bytes: about 500 MB
 in all.<Cite id="gpt2-model-card" /> The same rule works for any model:
 
-**memory for the weights ≈ number of weights × bits per weight ÷ 8 bytes**
+*memory for the weights ≈ number of weights × bits per weight ÷ 8 bytes*
 
 </At>
 <At levels="standard deep">
@@ -23,7 +23,7 @@ GPT-2 small has 124,439,808 weights. Its published files store each one as a 32-
 number: 4 bytes (<ChapterRef to="text-is-numbers" />), enough for about seven significant digits.<Cite id="gpt2-model-card" /> That
 comes to about 498 MB. The same rule works for any model:
 
-**memory for the weights ≈ number of weights × bits per weight ÷ 8 bytes**
+*memory for the weights ≈ number of weights × bits per weight ÷ 8 bytes*
 
 </At>
 
@@ -45,12 +45,12 @@ of allowed values, is called <GlossaryPopover term="quantization">quantization</
 With 8 bits a number can take 256 different values; with 4 bits, 16; with 2 bits, only 4. To make
 those few values count, each block of 32 weights shares one scale, set by its largest number, and
 each weight is stored as a small whole number times that scale. File formats for sharing models,
-like GGUF's Q4_0 and Q8_0, work this way.<Cite id="gguf-quant-types" /> Slide GPT-2 small down from
+like GGUF's Q4\_0 and Q8\_0, work this way.<Cite id="gguf-quant-types" /> Slide GPT-2 small down from
 32 bits and watch what it predicts after "The cat sat on the":
 
 </At>
 
-<QuantizeLab />
+<QuantizeLab/>
 
 <At levels="simple">
 
@@ -60,9 +60,9 @@ At 16 and 8 bits nothing visible changes. At 6 and 5 bits the guesses drift, but
 </At>
 <At levels="standard deep">
 
-At 16 and 8 bits nothing visible changes: the same top guess, " floor", the same next twelve tokens,
-and almost the same loss (<ChapterRef to="learning-from-mistakes" />) on a test passage. At 6 and 5 bits the guesses drift: " bed", then
-" table", still sensible. At 4 bits and below the model falls apart, repeating "The stack." or
+At 16 and 8 bits nothing visible changes: the same top guess, “ floor”, the same next twelve tokens,
+and almost the same loss (<ChapterRef to="learning-from-mistakes" />) on a test passage. At 6 and 5 bits the guesses drift: “ bed”, then
+“ table”, still sensible. At 4 bits and below the model falls apart, repeating "The stack." or
 writing gibberish, and its loss shoots up. Look at the dots: as the bits run out, each weight snaps
 to a coarser grid, and the small weights in a block with one large weight are rounded hardest.
 
@@ -71,27 +71,27 @@ to a coarser grid, and the small weights in a block with one large weight are ro
 
 ### Block rounding, written down
 
-For a block of 32 weights $w_1, \dots, w_{32}$ whose largest size is $m$, $n$-bit rounding works
+For a block of 32 weights $`w_1, \dots, w_{32}`$ whose largest size is $`m`$, $`n`$-bit rounding works
 like this:
 
-$$
+```math
 s = \frac{m}{2^{\,n-1} - 1}, \qquad q_i = \operatorname{round}\!\left(\frac{w_i}{s}\right), \qquad \hat{w}_i = s\, q_i
-$$
+```
 
-where $s$ is the block's scale (stored once), $q_i$ is the small whole number stored for weight $i$,
-and $\hat{w}_i$ is the value the model uses. Each weight moves by at most $s/2$. In the block the
-widget shows, $m = 0.689$, so at 4 bits the step $s$ is about 0.098, and every weight smaller than
+where $`s`$ is the block's scale (stored once), $`q_i`$ is the small whole number stored for weight $`i`$,
+and $`\hat{w}_i`$ is the value the model uses. Each weight moves by at most $`s/2`$. In the block the
+widget shows, $`m = 0.689`$, so at 4 bits the step $`s`$ is about 0.098, and every weight smaller than
 0.049 becomes exactly 0. That's why the small weights suffer most.
 
 The scale costs 16 bits per block, half a bit per weight, so "4-bit" really means about 4.5 bits
-per weight: GPT-2 small at 4 bits takes 70 MB, not 62. GGUF's Q4_0 stores exactly this, 4-bit
+per weight: GPT-2 small at 4 bits takes 70 MB, not 62. GGUF's Q4\_0 stores exactly this, 4-bit
 numbers plus one 16-bit scale per 32.<Cite id="gguf-quant-types" />
 
 </At>
 
 You have been using a quantized model all along. The live GPT-2 on this site runs with 8-bit
 weights, a 128 MB download instead of about 500 MB. It was rounded by a different method than the
-demo's, and its percentages differ from the recorded ones: it gives " floor" 15.4% instead of 7.6%.
+demo's, and its percentages differ from the recorded ones: it gives “ floor” 15.4% instead of 7.6%.
 
 ## Rounding with care
 
@@ -119,9 +119,9 @@ originals.<Cite id="gemma4-qat" /> That is what the `qat` in a model name means.
 </At>
 <At levels="deep">
 
-In QAT, the forward pass uses the rounded weights $\hat{w}$, so the loss includes the rounding
+In QAT, the forward pass uses the rounded weights $`\hat{w}`$, so the loss includes the rounding
 error, while backpropagation treats rounding as if it weren't there and updates the full-precision
-weights $w$. Rounding has a slope of 0 almost everywhere, so without that shortcut no weight would
+weights $`w`$. Rounding has a slope of 0 almost everywhere, so without that shortcut no weight would
 ever move.<Cite id="jacob2018" /> The outlier method instead finds the few feature dimensions with
 very large values and multiplies them in 16 bits, and everything else in 8.<Cite id="dettmers2022" />
 
@@ -170,14 +170,16 @@ bits a model can live with depend on how it was made, not only on its size.
 
 ### Three values, written down
 
-Three values need $\log_2 3 \approx 1.58$ bits each, hence the name. BitNet b1.58 rounds a weight
-matrix $W$ by its average size $\gamma$, the mean of $|w|$ over the matrix:
+Three values need $`\log_2 3 \approx 1.58`$ bits each, hence the name. BitNet b1.58 rounds a weight
+matrix $`W`$ by its average size $`\gamma`$, the mean of $`|w|`$ over the matrix:
 
-$$\widetilde{W} = \operatorname{clip}\!\left(\operatorname{round}\!\left(\frac{W}{\gamma}\right), -1, 1\right)$$
+```math
+\widetilde{W} = \operatorname{clip}\!\left(\operatorname{round}\!\left(\frac{W}{\gamma}\right), -1, 1\right)
+```
 
-so every weight becomes −1, 0, or 1, with $\gamma$ kept as the matrix's one scale. Multiplying by
+so every weight becomes −1, 0, or 1, with $`\gamma`$ kept as the matrix's one scale. Multiplying by
 −1, 0, or 1 needs almost no multiplications, only adding, subtracting, or skipping.<Cite id="ma2024bitnet" /> Bonsai's format keeps one 16-bit scale per block of 128 one-bit
-weights, $1 + 16/128 = 1.125$ bits per weight, which is how 8.19 billion weights fit in
+weights, $`1 + 16/128 = 1.125`$ bits per weight, which is how 8.19 billion weights fit in
 1.15 GB.<Cite id="bonsai-8b-model-card" />
 
 </At>
@@ -221,13 +223,13 @@ write long answers, and read them.
 
 <At levels="deep">
 
-- A block's scale is $s = m / (2^{n-1} - 1)$ and each weight stores $\operatorname{round}(w / s)$:
+- A block's scale is $`s = m / (2^{n-1} - 1)`$ and each weight stores $`\operatorname{round}(w / s)`$:
   about 4.5 bits per weight at 4 bits.
-- Three values take $\log_2 3 \approx 1.58$ bits; one bit plus a 16-bit scale per 128 weights is
+- Three values take $`\log_2 3 \approx 1.58`$ bits; one bit plus a 16-bit scale per 128 weights is
   1.125.
 
 </At>
 </RecapCard>
 
-**Next question:** smaller numbers make a model cheaper to store and read. Could it also write
+*Next question:* smaller numbers make a model cheaper to store and read. Could it also write
 faster, without changing a single word?

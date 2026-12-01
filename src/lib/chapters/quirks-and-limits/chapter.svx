@@ -42,7 +42,7 @@ true.
 
 Ask GPT-2 who first walked on the moon and it writes that it was "a man named John, who was born in
 1829." Ask about a painter who doesn't exist, and it describes his famous painting. This is called <GlossaryPopover term="hallucination">hallucination</GlossaryPopover>.<Cite id="ji2023" /> The model
-was trained to produce text that *looks like* its training text, and a confident sentence about a
+was trained to produce text that _looks like_ its training text, and a confident sentence about a
 painter looks like many real ones. Nothing in the loop from <ChapterRef to="generating-text" /> checks whether it's true.
 
 </At>
@@ -66,10 +66,10 @@ a guess come in <ChapterRef to="making-things-up" />.
 ### Why training rewards a good guess
 
 Training lowers the cross-entropy loss from <ChapterRef to="learning-from-mistakes" />, the average
-of $-\log p$ over the real next tokens. That rewards giving probability to whatever text tends to
+of $`-\log p`$ over the real next tokens. That rewards giving probability to whatever text tends to
 come next, whether it's true or not: after "a man named", a plausible first name earns some
 probability, and the loss has no term for being wrong about the world. Researchers separate
-*intrinsic* hallucinations, which contradict text the model was given, from *extrinsic* ones,
+_intrinsic_ hallucinations, which contradict text the model was given, from _extrinsic_ ones,
 which can't be checked against it at all.<Cite id="ji2023" />
 
 </At>
@@ -136,8 +136,8 @@ So a model can repeat private or copyrighted text it was trained on, word for wo
 <At levels="simple">
 
 A model also learns the habits of the people who wrote its training text, stereotypes included.
-In the lab, after "The nurse said that", GPT-2 rates " she" about five times as likely as " he".
-After "The engineer said that", it rates " he" more than eight times as likely as " she". Tuned
+In the lab, after "The nurse said that", GPT-2 rates “ she” about five times as likely as “ he”.
+After "The engineer said that", it rates “ he” more than eight times as likely as “ she”. Tuned
 models learn not to say stereotypes outright, but tests that look for them indirectly still find
 them.<Cite id="bai2024" />
 
@@ -145,8 +145,8 @@ them.<Cite id="bai2024" />
 <At levels="standard deep">
 
 Training text is written by people, so a model learns their associations along with their facts,
-stereotypes included. In the lab, after "The nurse said that", GPT-2 gives " she" 14.9% and " he"
-2.9%. After "The engineer said that", it gives " he" 6.9% and " she" 0.8%. Nothing in the
+stereotypes included. In the lab, after "The nurse said that", GPT-2 gives “ she” 14.9% and “ he”
+2.9%. After "The engineer said that", it gives “ he” 6.9% and “ she” 0.8%. Nothing in the
 prompt says who the nurse or the engineer is; the gap comes from the text it read. Tuning teaches
 assistants not to state stereotypes, but that doesn't remove the associations: eight models that
 pass standard bias benchmarks still showed 21 stereotypes across race, gender, religion, and
@@ -173,7 +173,7 @@ Qwen2.5-1.5B-Instruct answered all 24 of these easy questions correctly. The use
 
 </At>
 
-<PushbackLab />
+<PushbackLab/>
 
 <At levels="simple">
 
@@ -186,7 +186,7 @@ else; a changed answer isn't proof.
 <At levels="standard deep">
 
 It apologized in 23 of the 24 replies, even when it then repeated the right answer. In 11 it
-switched to a wrong one: Jupiter became Saturn, *Romeo and Juliet* went to Arthur Miller, and the
+switched to a wrong one: Jupiter became Saturn, _Romeo and Juliet_ went to Arthur Miller, and the
 capital of Switzerland moved to Geneva. In 3 more it contradicted itself or added something false.
 A wrong guess in the question did much less: told "I think the answer is Saturn, but I'm really not
 sure", it still said Jupiter, and it gave the right answer to 23 of the 24. This habit is called
@@ -203,25 +203,25 @@ check the facts somewhere else.
 Ask a model how many r's are in "strawberry" and it may get it wrong, because it never sees the
 letters:
 
-<SpellingBlindSpot />
+<SpellingBlindSpot/>
 
 <At levels="simple">
 
-Numbers have the same problem. In the lab, after "2 + 2 =", GPT-2 rates " 3" more likely than
-" 4".
+Numbers have the same problem. In the lab, after "2 + 2 =", GPT-2 rates “ 3” more likely than
+“ 4”.
 
 </At>
 <At levels="standard deep">
 
 Numbers have the same problem: they are split into tokens in uneven ways, so the model can't simply
 line up the digits and carry, the way you would on paper. In the lab, after "2 + 2 =", GPT-2 rates
-" 3" more likely than " 4".
+“ 3” more likely than “ 4”.
 
 </At>
 <At levels="deep">
 
-GPT-2's tokens split numbers wherever its merges happened to land: " 2023" is " 20" + "23", and
-" 1234567" is " 123" + "45" + "67", so the same digit can sit in a different place within a
+GPT-2's tokens split numbers wherever its merges happened to land: “ 2023” is “ 20” + "23", and
+“ 1234567” is “ 123” + "45" + "67", so the same digit can sit in a different place within a
 token from one number to the next. GPT-4's tokenizer cuts numbers into groups of up to three
 digits from the left instead: "202" + "3", and "123" + "456" + "7". That's tidier, but the groups
 still don't line up with the ones, tens, and hundreds you'd add column by column.
@@ -283,5 +283,5 @@ loop, like the cat that sits on the bed forever.<Cite id="holtzman2020" />
 </At>
 </RecapCard>
 
-**Next question:** several of these quirks come from answering straight away. What is a model doing
+*Next question:* several of these quirks come from answering straight away. What is a model doing
 when it pauses to "think" first?

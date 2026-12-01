@@ -13,24 +13,24 @@
 <At levels="simple">
 
 A transformer doesn't care what its tokens stand for; it just needs a row of vectors (<ChapterRef to="embeddings" />). A
-picture can become one by being cut into square **patches**, each turned into a vector, just like a
-token. This is the *vision transformer*.<Cite id="dosovitskiy2021" />
+picture can become one by being cut into square *patches*, each turned into a vector, just like a
+token. This is the _vision transformer_.<Cite id="dosovitskiy2021" />
 
 </At>
 <At levels="standard deep">
 
 A transformer doesn't care what its tokens stand for. All it needs is a row of vectors (<ChapterRef to="embeddings" />). Text
 becomes that row by splitting into tokens. A picture can do the same by being cut into square
-**patches**, each turned into a vector by multiplying its pixel values by learned weights, plus a
-position, just like a token. The rest is the familiar stack of blocks. This is the *vision
-transformer*.<Cite id="dosovitskiy2021" />
+*patches*, each turned into a vector by multiplying its pixel values by learned weights, plus a
+position, just like a token. The rest is the familiar stack of blocks. This is the _vision
+transformer_.<Cite id="dosovitskiy2021" />
 
 </At>
 
 Here it is with CLIP ViT-B/32, a real model, on simple pictures drawn for this page. It cuts each
 224×224-pixel picture into a 7×7 grid of 32×32-pixel patches: 49 "tokens". Pick a patch:
 
-<PatchCutter />
+<PatchCutter/>
 
 Notice that patches of plain background all turn into the same vector, the way the same word always
 starts as the same embedding.
@@ -41,7 +41,7 @@ starts as the same embedding.
 
 Each 32×32 patch has 3 colors per pixel: 32 × 32 × 3 = 3,072 numbers. One learned 3,072 × 768
 weight matrix turns it into 768 numbers, the same matrix for every patch, and a position vector is
-added. One extra learned vector goes at the front, a *class token*, so the transformer reads 50
+added. One extra learned vector goes at the front, a _class token_, so the transformer reads 50
 vectors, and at the end the class token's vector stands for the whole picture.<Cite id="dosovitskiy2021" />
 CLIP then maps that vector, and the text side's summary of a caption, into a shared space of 512
 numbers.
@@ -67,7 +67,7 @@ closest:
 
 </At>
 
-<PictureMatch />
+<PictureMatch/>
 
 For each of the 12 exact descriptions, the right picture comes first. Vaguer words are harder:
 "something round" barely prefers a circle.
@@ -161,8 +161,8 @@ of computer use.<Cite id="anthropic-computer-use" />
 
 ### What a screenshot costs
 
-Anthropic's models read a picture in 28 × 28-pixel patches, one token each, so a $w \times h$
-screenshot costs $\lceil w/28 \rceil \times \lceil h/28 \rceil$ tokens.<Cite id="anthropic-vision" />
+Anthropic's models read a picture in 28 × 28-pixel patches, one token each, so a $`w \times h`$
+screenshot costs $`\lceil w/28 \rceil \times \lceil h/28 \rceil`$ tokens.<Cite id="anthropic-vision" />
 A 1280 × 800 screen is 46 × 29 = 1,334 tokens, against the 49 patches of CLIP's 224-pixel
 pictures above. Every step adds one, and each call re-reads them all, as in <ChapterRef to="the-agent-loop" />:
 after ten steps, a harness that keeps every screenshot sends 13,340 tokens of them with each call.
@@ -186,4 +186,4 @@ after ten steps, a harness that keeps every screenshot sends 13,340 tokens of th
 </At>
 </RecapCard>
 
-**Next question:** these models read pictures. How do image generators make them?
+*Next question:* these models read pictures. How do image generators make them?

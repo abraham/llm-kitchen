@@ -32,7 +32,7 @@ doesn't match "cat". Try a few questions about the same chat:
 
 </At>
 
-<SearchCompare />
+<SearchCompare/>
 
 <At levels="simple">
 
@@ -74,23 +74,23 @@ below 0.1%. A rank always has a first place; a score can also say that nothing f
 
 ### Scoring words and ranks
 
-For a question with words $q$, BM25 scores a text $D$ as
+For a question with words $`q`$, BM25 scores a text $`D`$ as
 
-$$
+```math
 \sum_{q} \text{idf}(q)\,\frac{f(q, D)\,(k_1 + 1)}{f(q, D) + k_1\left(1 - b + b\,\frac{|D|}{\text{avgdl}}\right)},
-$$
+```
 
-where $f(q, D)$ counts the word in the text, $|D|$ is the text's length in words, avgdl the
-average length, and $k_1 = 1.2$ and $b = 0.75$ are the usual settings.<Cite id="robertson2009" />
+where $`f(q, D)`$ counts the word in the text, $`|D|`$ is the text's length in words, avgdl the
+average length, and $`k_1 = 1.2`$ and $`b = 0.75`$ are the usual settings.<Cite id="robertson2009" />
 The count saturates: a word used five times scores less than five times one use. The weight
-$\text{idf}(q) = \ln\!\left(1 + \frac{N - n + 0.5}{n + 0.5}\right)$, for a word in $n$ of the $N$
+$`\text{idf}(q) = \ln\!\left(1 + \frac{N - n + 0.5}{n + 0.5}\right)`$, for a word in $`n`$ of the $`N`$
 texts, is highest for words in only one; the 1 inside the logarithm keeps a word found in every
 text from counting against a match.
 
 Reciprocal rank fusion merges the lists using only ranks, so it needn't compare BM25 scores with
-cosines: each text scores $\sum 1/(k + r)$ over the lists that rank it, at rank $r$, with
-$k = 60$.<Cite id="cormack2009" /> For Leo's question the star rhyme gets
-$1/62 + 1/61 \approx 0.0325$ and Leo's rhyme $1/61 + 1/63 \approx 0.0323$.
+cosines: each text scores $`\sum 1/(k + r)`$ over the lists that rank it, at rank $`r`$, with
+$`k = 60`$.<Cite id="cormack2009" /> For Leo's question the star rhyme gets
+$`1/62 + 1/61 \approx 0.0325`$ and Leo's rhyme $`1/61 + 1/63 \approx 0.0323`$.
 
 ### Reading the pair
 
@@ -98,9 +98,9 @@ The reranker here, ms-marco-MiniLM-L6-v2, has the same shape as the model that m
 6 transformer blocks of 384 numbers. It was trained on MS MARCO, a million real search questions
 with passages people marked as answering them.<Cite id="nogueira2019" /><Cite id="ms-marco-minilm-model-card" />
 It reads the question and the exchange as one input, so attention can link "Leo" in one to "Leo"
-in the other, and ends with a single number $z$. The logistic function turns that into a score,
-$1/(1 + e^{-z})$: Leo's rhyme gets $z \approx 6.22$, a score of 0.998. A collection of $N$ texts
-needs $N$ vectors, made once; a reranker needs a pass for every pair of question and text, every
+in the other, and ends with a single number $`z`$. The logistic function turns that into a score,
+$`1/(1 + e^{-z})`$: Leo's rhyme gets $`z \approx 6.22`$, a score of 0.998. A collection of $`N`$ texts
+needs $`N`$ vectors, made once; a reranker needs a pass for every pair of question and text, every
 time a question is asked. That's why it only reads the top few.
 
 </At>
@@ -126,7 +126,7 @@ Here the harness ends the long chat by asking the model to write notes, in two w
 
 </At>
 
-<MemoryNotes />
+<MemoryNotes/>
 
 <At levels="simple">
 
@@ -179,12 +179,12 @@ only those that match the question.
 <At levels="deep">
 
 - BM25 rewards rare words and repeated use, with diminishing returns; rank fusion adds
-  $1/(k + r)$ from each list.
-- A reranker's single output $z$ becomes a score with $1/(1 + e^{-z})$; it needs a pass for every
+  $`1/(k + r)`$ from each list.
+- A reranker's single output $`z`$ becomes a score with $`1/(1 + e^{-z})`$; it needs a pass for every
   pair of question and text.
 
 </At>
 </RecapCard>
 
-**Next question:** every call re-sends the whole conversation, and the model reads all of it again.
+*Next question:* every call re-sends the whole conversation, and the model reads all of it again.
 Does it really redo all that work every time?

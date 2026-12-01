@@ -25,7 +25,7 @@ arithmetic.<Cite id="leviathan2023" /> So a big model writing 30 tokens reads al
 times, even for the easy ones, like the next number in "one, two, three".
 
 Here is the trick that helps. In one pass, a transformer doesn't only predict the token after the
-last one: it predicts the next token after *every* position at once. That is how it reads a whole
+last one: it predicts the next token after _every_ position at once. That is how it reads a whole
 prompt in one go. Reading a
 few more tokens costs a big model about as much as reading one, because the weights are read once
 either way.
@@ -54,7 +54,7 @@ million). Both use the same tokens, which the trick needs:
 
 </At>
 
-<SpeculativeStepper />
+<SpeculativeStepper/>
 
 <At levels="simple">
 
@@ -82,26 +82,26 @@ out with exactly the big model's probabilities.<Cite id="leviathan2023" /><Cite 
 
 ### The rules, written down
 
-When sampling, the big model's probabilities are $p$ and the drafter's are $q$. A guessed token
-$x$ is kept with chance
+When sampling, the big model's probabilities are $`p`$ and the drafter's are $`q`$. A guessed token
+$`x`$ is kept with chance
 
-$$
+```math
 \min\!\left(1, \frac{p(x)}{q(x)}\right)
-$$
+```
 
-and if it's rejected, the replacement is drawn from $\max(0, p - q)$, rescaled to add up to 1.
+and if it's rejected, the replacement is drawn from $`\max(0, p - q)`$, rescaled to add up to 1.
 Tokens the drafter overrates are sometimes thrown back, tokens it underrates are made up for in
-the replacement, and every token comes out with exactly the chance $p$ gives it.<Cite id="leviathan2023" /><Cite id="chen2023" />
+the replacement, and every token comes out with exactly the chance $`p`$ gives it.<Cite id="leviathan2023" /><Cite id="chen2023" />
 
 How much this saves depends on how often guesses are kept. If each guess is kept with chance
-$\alpha$, independently, and the drafter guesses $k$ tokens, a pass of the big model adds on
+$`\alpha`$, independently, and the drafter guesses $`k`$ tokens, a pass of the big model adds on
 average
 
-$$
+```math
 \frac{1 - \alpha^{k+1}}{1 - \alpha}
-$$
+```
 
-tokens, between 1 and $k + 1$.<Cite id="leviathan2023" /> With $\alpha = 0.8$ and $k = 4$, that's
+tokens, between 1 and $`k + 1`$.<Cite id="leviathan2023" /> With $`\alpha = 0.8`$ and $`k = 4`$, that's
 about 3.4. The cat run above averaged about 4.3 of a possible 5.
 
 </At>
@@ -143,11 +143,11 @@ checking two tokens cost about the same as one. With 91% of the guesses kept, it
 
 ### When it pays
 
-With one guess per pass ($k = 1$), the formula above gives $1 + \alpha$ tokens per pass. The
+With one guess per pass ($`k = 1`$), the formula above gives $`1 + \alpha`$ tokens per pass. The
 speed-up is that divided by what a checking pass costs, counted in ordinary passes and including
-the guess. For the 2B, $\alpha = 0.76$ gives 1.76 tokens per pass, yet the speed fell to
-$4.50 / 6.58 \approx 0.68$ of what it was, so each checking pass cost about $1.76 / 0.68 \approx 2.6$
-ordinary ones. For the 9B, $\alpha = 0.91$ gives 1.91 tokens per pass at $0.27 / 0.16 \approx 1.69$
+the guess. For the 2B, $`\alpha = 0.76`$ gives 1.76 tokens per pass, yet the speed fell to
+$`4.50 / 6.58 \approx 0.68`$ of what it was, so each checking pass cost about $`1.76 / 0.68 \approx 2.6`$
+ordinary ones. For the 9B, $`\alpha = 0.91`$ gives 1.91 tokens per pass at $`0.27 / 0.16 \approx 1.69`$
 times the speed: each checking pass cost only about 1.1. Where reading dominates, the extra tokens
 ride along almost free; where arithmetic dominates, each one costs nearly a pass.<Cite id="smolmaxxing" />
 
@@ -166,12 +166,12 @@ ride along almost free; where arithmetic dominates, each one costs nearly a pass
 
 <At levels="deep">
 
-- A guess is kept with chance $\min(1, p/q)$; a pass adds $(1 - \alpha^{k+1}) / (1 - \alpha)$
+- A guess is kept with chance $`\min(1, p/q)`$; a pass adds $`(1 - \alpha^{k+1}) / (1 - \alpha)`$
   tokens on average.
 - The speed-up is the tokens per pass divided by what a checking pass costs in ordinary passes.
 
 </At>
 </RecapCard>
 
-**Next question:** bigger, smaller, or faster, a base model is still just continuing text. How does
+*Next question:* bigger, smaller, or faster, a base model is still just continuing text. How does
 it become an assistant that answers questions?

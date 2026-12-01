@@ -13,7 +13,7 @@
 <At levels="simple">
 
 Attention lets every token look back at every earlier token (<ChapterRef to="attention" />). A <GlossaryPopover term="recurrent-model">recurrent model</GlossaryPopover>
-reads one token at a time and keeps a small **memory** that it updates as it goes. To predict the
+reads one token at a time and keeps a small *memory* that it updates as it goes. To predict the
 next token it has only that memory. It's like reading a book while keeping notes on a single index
 card.
 
@@ -21,7 +21,7 @@ card.
 <At levels="standard deep">
 
 Attention lets every token look back at every earlier token (<ChapterRef to="attention" />). A <GlossaryPopover term="recurrent-model">recurrent model</GlossaryPopover>
-works differently: it reads one token at a time and keeps a small, fixed-size **memory**, a vector it
+works differently: it reads one token at a time and keeps a small, fixed-size *memory*, a vector it
 updates after every token. To predict the next token it has only that memory, never the earlier
 tokens themselves. It's like reading a book while keeping notes on a single index card.
 
@@ -31,10 +31,10 @@ Networks like this are much older than transformers.<Cite id="elman1990" /> Belo
 trained in your browser on the rhymes from <ChapterRef to="predicting-by-counting" />, like the model in <ChapterRef to="learning-from-mistakes" />. Train it, then slide through
 the phrase and watch its 32-number memory change with each character:
 
-<RecurrentMemory />
+<RecurrentMemory/>
 
 Before training, the memory changes but means nothing, and the guesses are random. After training,
-it has learned to store what matters for the next character. After "humpty d" it expects a *u*:
+it has learned to store what matters for the next character. After "humpty d" it expects a _u_:
 all it has is its memory, and the memory still holds enough of "humpty" to know "dumpty" comes
 next.
 
@@ -42,10 +42,12 @@ next.
 
 ### The update, written down
 
-The tiny model's whole memory update is one line. With $h_{t-1}$ the 32-number memory, $x_t$ the
-character just read, and learned weights $W_h$, $W_x$, $W_y$ and biases $b$, $c$:
+The tiny model's whole memory update is one line. With $`h_{t-1}`$ the 32-number memory, $`x_t`$ the
+character just read, and learned weights $`W_h`$, $`W_x`$, $`W_y`$ and biases $`b`$, $`c`$:
 
-$$h_t = \tanh(W_h h_{t-1} + W_x x_t + b), \qquad p(\text{next}) = \operatorname{softmax}(W_y h_t + c)$$
+```math
+h_t = \tanh(W_h h_{t-1} + W_x x_t + b), \qquad p(\text{next}) = \operatorname{softmax}(W_y h_t + c)
+```
 
 This is the design of Elman's 1990 networks.<Cite id="elman1990" /> The tanh keeps every memory
 number between −1 and 1, so the memory can't grow without limit however long the text. Training
@@ -70,12 +72,12 @@ stays the same size however long the text gets:
 
 </At>
 
-<MemoryGrowth />
+<MemoryGrowth/>
 
 <At levels="simple">
 
 The catch is the index card: whatever the model doesn't note down is gone for good. Early
-recurrent networks forgot quickly; the LSTM added *gates* that learn what to keep.<Cite id="hochreiter1997" />
+recurrent networks forgot quickly; the LSTM added _gates_ that learn what to keep.<Cite id="hochreiter1997" />
 LSTMs were the standard for language until the transformer replaced them.<Cite id="vaswani2017" />
 It trained much faster: a recurrent model reads even its training text one token at a time, while a
 transformer takes in every position at once.<Cite id="vaswani2017" />
@@ -85,7 +87,7 @@ transformer takes in every position at once.<Cite id="vaswani2017" />
 
 The catch is the index card. Everything the model will ever need must be squeezed into those few
 numbers as it reads, and whatever it doesn't note down is gone for good. Early recurrent networks
-were bad at keeping information for long; the LSTM added *gates* that learn what to keep and what
+were bad at keeping information for long; the LSTM added _gates_ that learn what to keep and what
 to forget.<Cite id="hochreiter1997" /> For years, LSTMs were the standard way to model language,
 until the transformer, which needs no recurrence at all, replaced them.<Cite id="vaswani2017" />
 
@@ -102,16 +104,16 @@ at a small fraction of the training cost of the best earlier models.<Cite id="va
 ### Why plain recurrent networks forget
 
 To learn from a mistake 20 characters later, the error has to travel back through 20 copies of
-that update, multiplied each time by $W_h$ and by the slope of tanh, which is never more than 1.
+that update, multiplied each time by $`W_h`$ and by the slope of tanh, which is never more than 1.
 Over many steps it usually shrinks to almost nothing, or now and then blows up. The LSTM's fix was
 a separate cell carried forward by adding to it rather than squashing it, which its authors called
-a *constant error carousel*, with gates that learn when to write to it and when to read from
+a _constant error carousel_, with gates that learn when to write to it and when to read from
 it.<Cite id="hochreiter1997" />
 
-Attention avoids the long chain altogether. For a text of $n$ tokens, a recurrent layer needs $n$
-steps one after another, and information from a token $n$ places back passes through $n$ updates
+Attention avoids the long chain altogether. For a text of $`n`$ tokens, a recurrent layer needs $`n`$
+steps one after another, and information from a token $`n`$ places back passes through $`n`$ updates
 to arrive; a self-attention layer needs 1 step, and any earlier token is 1 step away. The price is
-comparing every pair of tokens, $n^2$ comparisons instead of $n$ updates.<Cite id="vaswani2017" />
+comparing every pair of tokens, $`n^2`$ comparisons instead of $`n`$ updates.<Cite id="vaswani2017" />
 
 The size difference is large. At its full 1,024 tokens, GPT-2 small keeps 18,432 numbers per
 token, 18,874,368 in all; the tiny model here keeps 32.
@@ -134,7 +136,7 @@ again.<Cite id="qwen35-2b-model-card" /><Cite id="qwen3-next-model-card" />
 </At>
 <At levels="standard deep">
 
-Recurrent ideas are back in newer designs called *state-space models*. Mamba, from 2023, updates
+Recurrent ideas are back in newer designs called _state-space models_. Mamba, from 2023, updates
 its fixed-size state in a way that depends on the token it is reading, so it can choose what to
 keep and what to forget, and its cost grows only in step with the length of the text.<Cite id="gu2023" />
 The fixed memory still has a price: a transformer can copy a long passage it was shown word for
@@ -159,7 +161,7 @@ alone.<Cite id="yang2025gated" />
 
 The main memory of each of Qwen3.5-2B's 18 Gated DeltaNet layers is 16 heads of 128 × 128
 numbers: 262,144 per layer, about 4.7 million in all, however long the text. Each of its 6 attention layers keeps a key
-and a value for every token, in 2 heads of 256 numbers: $2 \times 6 \times 2 \times 256 = 6{,}144$
+and a value for every token, in 2 heads of 256 numbers: $`2 \times 6 \times 2 \times 256 = 6{,}144`$
 numbers per token.<Cite id="qwen35-2b-model-card" /> At its full 262,144 tokens that's about 1.6
 billion numbers. If all 24 layers were attention, it would be four times as many, about 6.4
 billion.
@@ -180,12 +182,12 @@ billion.
 
 <At levels="deep">
 
-- $h_t = \tanh(W_h h_{t-1} + W_x x_t + b)$; the error fades over many steps, which the LSTM's
+- $`h_t = \tanh(W_h h_{t-1} + W_x x_t + b)`$; the error fades over many steps, which the LSTM's
   added cell avoids.
 - Qwen3.5-2B: 4.7 million numbers of fixed memory, plus 6,144 per token in its attention layers.
 
 </At>
 </RecapCard>
 
-**Next question:** everything so far has read text. How can a model that reads tokens look at a
+*Next question:* everything so far has read text. How can a model that reads tokens look at a
 picture?

@@ -157,7 +157,7 @@ input[type='range'] {
 	);
 }
 
-/* Equations, converted from TeX at build time (scripts/mdsvex-math.ts). Wide ones scroll rather
+/* Equations, converted from TeX by mdsvex at build time. Wide ones scroll rather
    than widen the page. */
 math[display='block'] {
 	margin-block: var(--space-4);

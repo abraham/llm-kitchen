@@ -13,7 +13,7 @@
 
 <At levels="simple">
 
-Nobody sets a model's weights by hand. They are found by **training**: show the model examples,
+Nobody sets a model's weights by hand. They are found by *training*: show the model examples,
 measure how wrong its predictions are, and nudge every weight so it's a little less wrong. Then
 repeat, millions of times.
 
@@ -31,11 +31,11 @@ a deep network trained on text. All of it is part of artificial intelligence, a 
 <At levels="standard deep">
 
 In <ChapterRef to="a-neuron" /> you set the weights yourself. A real model's weights are found by
-**training**, a loop with three parts:
+*training*, a loop with three parts:
 
-1. **Predict.** Run the model on examples whose right answers are known.
-2. **Measure.** Score how wrong the predictions were.
-3. **Nudge.** Change every weight a little, in whichever direction makes the score better.
+1. *Predict.* Run the model on examples whose right answers are known.
+2. *Measure.* Score how wrong the predictions were.
+3. *Nudge.* Change every weight a little, in whichever direction makes the score better.
 
 Then repeat, millions of times. For a language model the examples come free with any text: at
 every point, the words so far are the question and the word that comes next is the answer.
@@ -47,8 +47,8 @@ many predictions. So it starts from random weights and improves them by trial an
 
 This is what <GlossaryPopover term="machine-learning">machine learning</GlossaryPopover> means: a program's numbers come from examples
 instead of rules someone wrote. In 1959 Arthur Samuel described a checkers program that got better
-by playing, in a paper titled *Some Studies in Machine Learning Using the Game of
-Checkers*.<Cite id="samuel1959" /> Networks with many stacked layers of neurons, trained this
+by playing, in a paper titled _Some Studies in Machine Learning Using the Game of
+Checkers_.<Cite id="samuel1959" /> Networks with many stacked layers of neurons, trained this
 way, are <GlossaryPopover term="deep-learning">deep learning</GlossaryPopover>; GPT-2 stacks 12 blocks of them. A large language model is a deep
 network trained on text to predict the next token. All of this sits inside the older, wider field
 of artificial intelligence, named in a 1955 proposal for a summer workshop at Dartmouth, which
@@ -62,7 +62,7 @@ also covers programs that follow rules people wrote, with no learning at all.<Ci
 
 To see every weight move, start with a network far smaller than a language model. It has one input
 and one output: for each place along a line, it predicts a height. The dots are its examples, and
-the curve is its prediction. Press *Take 1 step* to nudge every number once, or *Train* to watch it
+the curve is its prediction. Press _Take 1 step_ to nudge every number once, or _Train_ to watch it
 learn to follow the dots.
 
 </At>
@@ -72,12 +72,12 @@ To see every weight move, start with a network far smaller than a language model
 and one output: for each place along a line, it predicts a height. The dots are the examples, and
 the curve is what the network currently predicts. It has 16 neurons, which squash with tanh, one of
 the choices in the neuron above, and 49 numbers, all listed under it. They start random, so the
-curve starts wrong. Press *Take 1 step* to see every number nudged once, or *Train* to watch them
+curve starts wrong. Press _Take 1 step_ to see every number nudged once, or _Train_ to watch them
 learn to follow the dots.
 
 </At>
 
-<CurveFitter />
+<CurveFitter/>
 
 <At levels="standard deep">
 
@@ -110,23 +110,23 @@ Training means changing the weights so that the loss goes down.
 
 ### The loss, written down
 
-The curve fitter's loss is the **mean squared error** over its $N$ dots:
+The curve fitter's loss is the *mean squared error* over its $`N`$ dots:
 
-$$
+```math
 L = \frac{1}{N} \sum_{i=1}^{N} \left(\hat{y}_i - y_i\right)^2
-$$
+```
 
-where $y_i$ is dot $i$'s height and $\hat{y}_i$ is the line's height at the same place. A language
-model's loss is the **cross-entropy**: the average surprise at each real next token,
+where $`y_i`$ is dot $`i`$'s height and $`\hat{y}_i`$ is the line's height at the same place. A language
+model's loss is the *cross-entropy*: the average surprise at each real next token,
 
-$$
+```math
 L = -\frac{1}{N} \sum_{i=1}^{N} \ln p(x_i \mid x_1, \dots, x_{i-1})
-$$
+```
 
-where $p(x_i \mid \dots)$ is the chance the model gave the token that really came next. A chance of
-1 costs nothing; a chance near 0 costs a lot. Guessing evenly among $V$ choices gives every one a
-chance of $1/V$, so the loss is $\ln V$: that's the dashed line on the tiny model below. Papers
-often report **perplexity**, $e^L$: a perplexity of 30 means the model is as unsure as if it were
+where $`p(x_i \mid \dots)`$ is the chance the model gave the token that really came next. A chance of
+1 costs nothing; a chance near 0 costs a lot. Guessing evenly among $`V`$ choices gives every one a
+chance of $`1/V`$, so the loss is $`\ln V`$: that's the dashed line on the tiny model below. Papers
+often report *perplexity*, $`e^L`$: a perplexity of 30 means the model is as unsure as if it were
 choosing evenly among 30 tokens.<Cite id="jurafsky-martin-ngrams" />
 
 </At>
@@ -138,23 +138,23 @@ is how wrong the network is. Training is like a ball rolling downhill: find whic
 a small step that way, and repeat. This is <GlossaryPopover term="gradient-descent">gradient descent</GlossaryPopover>. Here it is with a
 single weight, so the landscape is just a curve:
 
-<LossLandscape />
+<LossLandscape/>
 
 Try a large step size: the ball overshoots and bounces around. Try a small one from the start: it
 can settle in a dip that isn't the lowest point. Real training balances these. This is what each
-*Take 1 step* did to the curve above: every one of its 49 numbers moved a little downhill, and the
+_Take 1 step_ did to the curve above: every one of its 49 numbers moved a little downhill, and the
 ▲ and ▼ marks showed which way.
 
 <At levels="simple">
 
 A real network has millions of weights, so its landscape has millions of directions. A method
-called **backpropagation** works out which way to nudge every weight at once.<Cite id="rumelhart1986" />
+called *backpropagation* works out which way to nudge every weight at once.<Cite id="rumelhart1986" />
 
 </At>
 <At levels="standard deep">
 
 For a network with millions of weights, the landscape has millions of directions. The trick that
-makes this practical is **backpropagation**: working backwards from the loss through every
+makes this practical is *backpropagation*: working backwards from the loss through every
 multiply and add, it finds which way to nudge every weight at once.<Cite id="rumelhart1986" /> The
 networks on this page use it, written out by hand, and use a popular recipe for the step size called
 Adam.<Cite id="kingma2015" />
@@ -164,20 +164,20 @@ Adam.<Cite id="kingma2015" />
 
 ### One step, written down
 
-Gradient descent moves each weight $w$ against the slope of the loss:
+Gradient descent moves each weight $`w`$ against the slope of the loss:
 
-$$
+```math
 w \leftarrow w - \eta \, \frac{\partial L}{\partial w}
-$$
+```
 
-where $\frac{\partial L}{\partial w}$ is how fast the loss changes as $w$ changes (the slope in that
-direction) and $\eta$ is the step size, also called the learning rate. Backpropagation gets every
+where $`\frac{\partial L}{\partial w}`$ is how fast the loss changes as $`w`$ changes (the slope in that
+direction) and $`\eta`$ is the step size, also called the learning rate. Backpropagation gets every
 slope from the chain rule, working backwards one operation at a time. For a single neuron with
-$y = f(z)$ and $z = \sum_i w_i x_i + b$:
+$`y = f(z)`$ and $`z = \sum_i w_i x_i + b`$:
 
-$$
+```math
 \frac{\partial L}{\partial w_i} = \frac{\partial L}{\partial y} \, f'(z) \, x_i
-$$
+```
 
 so a weight's slope is the slope arriving from above, times how steep the activation is, times the
 input that weight multiplies.<Cite id="rumelhart1986" /> Adam changes the step: it keeps a running
@@ -214,7 +214,7 @@ nudges every one of them.
 
 </At>
 
-<TinyTrainer />
+<TinyTrainer/>
 
 <At levels="simple">
 
@@ -256,14 +256,16 @@ The tiny model's loss is per character; GPT-2's is per token, and a token is oft
 characters (<ChapterRef to="tokens" />). So the two numbers can't be compared, and neither can the perplexities of two
 models with different tokenizers: cut the same text into more pieces and the same total surprise
 is spread over more of them, so the loss per piece looks lower. The fix is to add up the surprise
-over the whole text, in bits, and divide by its length in bytes (<ChapterRef to="text-is-numbers" />). For a loss of $L$ per
-token over $T$ tokens and $B$ bytes,
+over the whole text, in bits, and divide by its length in bytes (<ChapterRef to="text-is-numbers" />). For a loss of $`L`$ per
+token over $`T`$ tokens and $`B`$ bytes,
 
-$$\text{bits per byte} = \frac{T}{B} \cdot \frac{L}{\ln 2},$$
+```math
+\text{bits per byte} = \frac{T}{B} \cdot \frac{L}{\ln 2},
+```
 
 which doesn't depend on how the text was cut up.<Cite id="gao2020pile" /> GPT-2 small's loss on the
-opening sentence of *Alice's Adventures in Wonderland* is 3.31 per token, a perplexity of about
-27. After the first token it predicts 65 tokens, covering 294 bytes: 310 bits in all, about 1.06
+opening sentence of _Alice's Adventures in Wonderland_ is 3.31 per token, a perplexity of about 27.
+After the first token it predicts 65 tokens, covering 294 bytes: 310 bits in all, about 1.06
 bits per byte. A model reading one character at a time that did exactly as well would score 0.73
 per character, a perplexity of about 2.1: the same model, a very different-looking number.
 
@@ -283,7 +285,7 @@ With more repeats, each extra pass helped less, until more training added nothin
 
 ### Dropout
 
-Training GPT-2 also used **dropout**, a guard against overfitting: at each step, some of the numbers flowing through the network
+Training GPT-2 also used *dropout*, a guard against overfitting: at each step, some of the numbers flowing through the network
 are set to zero at random, each with a chance of 0.1, a different tenth every step.<Cite id="gpt2-config" />
 The network can't rely on any one neuron, so it memorizes its training text less and does better on
 text it hasn't seen.<Cite id="srivastava2014" /> Dropout is only for training: when the model is used,
@@ -305,13 +307,13 @@ weights and text, and a chat assistant is the same model trained further on conv
 From here on, every model in the course is weights set by this loop. What changes is how the
 weights are arranged, how many there are, and which examples they learn from:
 
-- **Arranged differently.** Attention and the transformer block
+- *Arranged differently.* Attention and the transformer block
   (<ChapterRef to="attention" through="the-transformer-block" />) add new parts to the
   calculation, and training sets their weights just as it set these.
-- **Many more of them.** Today's largest models follow the same recipe with billions of weights
+- *Many more of them.* Today's largest models follow the same recipe with billions of weights
   (<ChapterRef to="scale" />), and storing them all takes its own tricks
   (<ChapterRef to="quantization" />).
-- **Different examples.** An assistant is a base model trained further on conversations
+- *Different examples.* An assistant is a base model trained further on conversations
   (<ChapterRef to="predictor-to-assistant" />).
 
 Training also explains some limits. The loss only rewards text that's likely to come next, not
@@ -332,15 +334,15 @@ text that's true, which is one reason models make things up (<ChapterRef to="qui
 
 <At levels="deep">
 
-- Each step moves every weight by $-\eta\,\partial L / \partial w$; a language model's loss is the
-  average of $-\ln p$ for the real next tokens.
+- Each step moves every weight by $`-\eta\,\partial L / \partial w`$; a language model's loss is the
+  average of $`-\ln p`$ for the real next tokens.
 - Overfitting: the training loss falls while the loss on set-aside text rises. Dropout guards
   against it.
-- Losses per token depend on the tokenizer; bits per byte, $(T/B)\,L/\ln 2$, compares models on
+- Losses per token depend on the tokenizer; bits per byte, $`(T/B)\,L/\ln 2`$, compares models on
   the same text whatever their tokenizers.
 
 </At>
 </RecapCard>
 
-**Next question:** our tiny model only sees 3 characters back, and <ChapterRef to="predicting-by-counting" />'s model only saw one word.
+*Next question:* our tiny model only sees 3 characters back, and <ChapterRef to="predicting-by-counting" />'s model only saw one word.
 How much text does a model need to look at to predict well?

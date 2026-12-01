@@ -27,7 +27,7 @@ same order in both models, though the details differ.
 Step through the stages in order, or jump to any box. Each one links to the chapters that explain
 it.
 
-<EndToEnd />
+<EndToEnd/>
 
 ## Two loops
 
@@ -88,5 +88,5 @@ thanks to the KV cache each run worked through just one new token.
 </At>
 </RecapCard>
 
-**Next question:** that is how one model works, end to end. When is it the right tool for a job, and
+*Next question:* that is how one model works, end to end. When is it the right tool for a job, and
 when is something else better?

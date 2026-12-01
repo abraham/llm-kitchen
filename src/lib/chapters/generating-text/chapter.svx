@@ -41,15 +41,15 @@ Click any word in the list to pick it instead of the model's favorite.
 
 <At levels="simple">
 
-Keep pressing *Add the most likely* and GPT-2 writes "The cat sat on the floor, and the cat was
-still asleep." Go back and pick " bed" instead, and it gets stuck saying the same thing over and
+Keep pressing _Add the most likely_ and GPT-2 writes "The cat sat on the floor, and the cat was
+still asleep." Go back and pick “ bed” instead, and it gets stuck saying the same thing over and
 over. Picking at random, weighted by the chances, mostly avoids loops like this.<Cite id="holtzman2020" />
 
 </At>
 <At levels="standard deep">
 
-Keep pressing *Add the most likely* and GPT-2 writes "The cat sat on the floor, and the cat was
-still asleep." Go back and pick " bed" instead, and it gets stuck: ", and the cat sat on the bed, and
+Keep pressing _Add the most likely_ and GPT-2 writes "The cat sat on the floor, and the cat was
+still asleep." Go back and pick “ bed” instead, and it gets stuck: ", and the cat sat on the bed, and
 the cat sat on the bed…". Always taking the single most likely token often falls into loops like
 this. Picking at random, weighted by the probabilities (the <GlossaryPopover term="temperature">temperature</GlossaryPopover> spinner from <ChapterRef to="probability-and-sampling" />), mostly
 avoids them, which is one reason most text generators sample instead.<Cite id="holtzman2020" />
@@ -60,17 +60,17 @@ avoids them, which is one reason most text generators sample instead.<Cite id="h
 ### Greedy isn't the likeliest text
 
 Written out, greedy decoding takes the top token at each step, and sampling draws one from the
-tempered probabilities $P_T$:
+tempered probabilities $`P_T`$:
 
-$$
+```math
 x_{t+1} = \operatorname*{arg\,max}_{x} P(x \mid x_1, \dots, x_t) \qquad \text{or} \qquad x_{t+1} \sim P_T(\,\cdot \mid x_1, \dots, x_t)
-$$
+```
 
-where $x_1, \dots, x_t$ is the text so far and $\sim$ means "drawn at random from". The best
+where $`x_1, \dots, x_t`$ is the text so far and $`\sim`$ means "drawn at random from". The best
 token at each step doesn't add up to the best text, because a text's chance is the product of its
-tokens' chances. After *The cat sat on the*, greedy takes " floor" (7.6%), and then a comma (26%):
-about 2% for the pair. " edge" starts lower (4.8%), but " of" follows it 96% of the time, so
-" edge of" has about 4.6%, more than twice as likely. Beam search keeps several partial texts at
+tokens' chances. After _The cat sat on the_, greedy takes “ floor” (7.6%), and then a comma (26%):
+about 2% for the pair. “ edge” starts lower (4.8%), but “ of” follows it 96% of the time, so
+“ edge of” has about 4.6%, more than twice as likely. Beam search keeps several partial texts at
 each step to find likelier ones, but the likeliest texts are often the dullest and most
 repetitive, which is part of why open-ended writing samples instead.<Cite id="holtzman2020" />
 
@@ -81,47 +81,47 @@ repetitive, which is part of why open-ended writing samples instead.<Cite id="ho
 <At levels="simple">
 
 Apps that run a model can also make a token less likely each time it has been used, a
-**frequency penalty**. Here is GPT-2 continuing "The cat sat on the bed", always taking the most
+*frequency penalty*. Here is GPT-2 continuing "The cat sat on the bed", always taking the most
 likely token, with no penalty, a small one, and a big one:
 
 </At>
 <At levels="standard deep">
 
-Most model APIs also offer a setting aimed straight at loops. A **frequency penalty** lowers the
+Most model APIs also offer a setting aimed straight at loops. A *frequency penalty* lowers the
 score of every token by a set amount for each time it has already appeared in the reply, so the more
-a token has been used, the less likely it gets. A **presence penalty** is the flat version: one
+a token has been used, the less likely it gets. A *presence penalty* is the flat version: one
 fixed cut for any token already used, however many times.<Cite id="openai-chat-api" /> Here is GPT-2
 continuing "The cat sat on the bed", always taking the most likely token after the penalty:
 
 </At>
 
-<PenaltyRuns />
+<PenaltyRuns/>
 
 <At levels="simple">
 
 With no penalty, the 32 tokens use only 7 different ones. A small penalty breaks the loop. A big
-one stops GPT-2 from using any token twice, even " the", so the cat sits on "her back".
+one stops GPT-2 from using any token twice, even “ the”, so the cat sits on "her back".
 
 </At>
 <At levels="standard deep">
 
 With no penalty, the 32 tokens use only 7 different ones. At 0.5, "the cat sat on the bed" comes
 round once more, then the loop breaks and 25 of the 32 are different. At 5, no token appears twice.
-Even " the" is ruled out, so the cat sits on "her back". A penalty works on tokens, not ideas, so a
+Even “ the” is ruled out, so the cat sits on "her back". A penalty works on tokens, not ideas, so a
 strong one also pushes out the small words that every sentence needs.
 
 </At>
 <At levels="deep">
 
-Written down, with $z_i$ token $i$'s score and $c_i$ the number of times it has appeared in the
+Written down, with $`z_i`$ token $`i`$'s score and $`c_i`$ the number of times it has appeared in the
 reply so far, the recordings above use
 
-$$
+```math
 z_i' = z_i - \alpha_f\, c_i
-$$
+```
 
-with $\alpha_f$ the frequency penalty, and a presence penalty $\alpha_p$ subtracts
-$\alpha_p$ once from every token with $c_i > 0$. The softmax and the pick follow as usual. How big
+with $`\alpha_f`$ the frequency penalty, and a presence penalty $`\alpha_p`$ subtracts
+$`\alpha_p`$ once from every token with $`c_i > 0`$. The softmax and the pick follow as usual. How big
 a penalty needs to be depends on how spread out the model's scores are, so 0.5 for GPT-2 isn't
 the same as 0.5 for another model.
 
@@ -144,7 +144,7 @@ line.<Cite id="lindsey2025biology" />
 <At levels="standard deep">
 
 Each token is chosen once, and everything after it is built on top. The model doesn't write a draft
-or go back and fix an earlier word. If it picks " bed", it has to make the best of " bed". And each
+or go back and fix an earlier word. If it picks “ bed”, it has to make the best of “ bed”. And each
 new token costs a full run through all 124 million of GPT-2's weights, so a 500-token answer means
 500 runs. The prompt's tokens can all go through the model together in one run, but the reply comes
 out one run per token.<Cite id="pope2022" /> Prices fit that: on Anthropic's price list, every
@@ -153,8 +153,8 @@ prompt.<Cite id="anthropic-pricing" />
 
 Choosing one token at a time doesn't mean thinking only one token ahead, though. Researchers at
 Anthropic traced Claude 3.5 Haiku writing a rhyming couplet whose first line ended "grab it". Before
-it wrote the first word of the second line, it already held two candidate endings, *rabbit* and
-*habit*. When they switched off *rabbit*, the model wrote a different line, ending "a powerful
+it wrote the first word of the second line, it already held two candidate endings, _rabbit_ and
+_habit_. When they switched off _rabbit_, the model wrote a different line, ending "a powerful
 habit".<Cite id="lindsey2025biology" /> The plan lives in the model's numbers; the text still
 comes out one token at a time.
 
@@ -211,11 +211,11 @@ copy of GPT-2 small, with the tier's three other small models and the code that 
 
 <At levels="deep">
 
-- Greedy takes the $\operatorname{arg\,max}$ at each step, which isn't the likeliest whole text:
-  " edge of" (4.6%) beats " floor," (2%).
+- Greedy takes the $`\operatorname{arg\,max}`$ at each step, which isn't the likeliest whole text:
+  “ edge of” (4.6%) beats “ floor,” (2%).
 
 </At>
 </RecapCard>
 
-**Next question:** GPT-2 writes fluent text that often makes no sense. What happens when the same
+*Next question:* GPT-2 writes fluent text that often makes no sense. What happens when the same
 recipe is made much bigger?
