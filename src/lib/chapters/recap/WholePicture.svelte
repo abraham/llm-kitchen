@@ -265,9 +265,9 @@
 	<nav class="crumbs" aria-label="Zoom level">
 		{#each path as p, i (p)}
 			{#if i < path.length - 1}
-				<button type="button" class="crumb" onclick={() => (path = path.slice(0, i + 1))}
-					>{PARTS[p].name}</button
-				>
+				<button type="button" class="crumb" onclick={() => (path = path.slice(0, i + 1))}>
+					{PARTS[p].name}
+				</button>
 				<span aria-hidden="true">›</span>
 			{:else}
 				<span class="crumb here" aria-current="location">{PARTS[p].name}</span>
@@ -288,9 +288,9 @@
 					{/each}
 				</p>
 				{#if part.children}
-					<button type="button" onclick={() => (path = [...path, c])}
-						>Zoom in on {part.name.toLowerCase()}</button
-					>
+					<button type="button" onclick={() => (path = [...path, c])}>
+						Zoom in on {part.name.toLowerCase()}
+					</button>
 				{/if}
 			</li>
 		{/each}

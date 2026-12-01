@@ -383,9 +383,9 @@
 				<p>
 					Nearest to <strong>{current.word}</strong>:
 					{#each current.neighbors as n, i (n.word)}
-						<button type="button" class="link-button" onclick={() => (selected = n.word)}
-							>{n.word}</button
-						>
+						<button type="button" class="link-button" onclick={() => (selected = n.word)}>
+							{n.word}
+						</button>
 						<span class="mono sim">{n.similarity.toFixed(2)}</span>{i < current.neighbors.length - 1
 							? ', '
 							: ''}

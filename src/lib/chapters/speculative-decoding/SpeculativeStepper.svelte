@@ -77,12 +77,12 @@
 				<span class="prompt-text">{run.prompt}</span>{run.written
 					.slice(0, before)
 					.map((t) => t.text)
-					.join('')}<strong
-					>{run.written
+					.join('')}<strong>
+					{run.written
 						.slice(before, after)
 						.map((t) => t.text)
-						.join('')}</strong
-				>
+						.join('')}
+				</strong>
 			</p>
 
 			<div class="round">

@@ -69,9 +69,9 @@
 	<div class="layout">
 		<div>
 			<p class="phrase mono" aria-hidden="true">
-				{#each PHRASE as c, i (i)}<span class:done={i < read} class:next={i === read}
-						>{show(c)}</span
-					>{/each}
+				{#each PHRASE as c, i (i)}<span class:done={i < read} class:next={i === read}>
+						{show(c)}
+					</span>{/each}
 			</p>
 			<Slider label="Characters read" min={1} max={PHRASE.length - 1} bind:value={read} />
 			<p class="label">Its memory after “{PHRASE.slice(0, read)}”</p>

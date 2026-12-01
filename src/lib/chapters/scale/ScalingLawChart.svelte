@@ -89,8 +89,10 @@
 		<text
 			x={sx(nonEmbeddingParameters(GPT2_FAMILY[1]))}
 			y={sy(kaplanLoss(nonEmbeddingParameters(GPT2_FAMILY[1]))) - 14}
-			class="tick">GPT-2 sizes</text
+			class="tick"
 		>
+			GPT-2 sizes
+		</text>
 
 		<line x1={sx(n)} x2={sx(n)} y1={PAD.top} y2={H - PAD.bottom} class="cursor" />
 		<circle cx={sx(n)} cy={sy(loss)} r="6" class="you" />

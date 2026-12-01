@@ -253,12 +253,12 @@
 				<div>
 					<p class="label">GPT-2 continues</p>
 					<p class="generated">
-						{run.prompt}<strong
-							>{p.generated
+						{run.prompt}<strong>
+							{p.generated
 								.map((t) => t.text)
 								.join('')
-								.split('\n')[0]}</strong
-						>…
+								.split('\n')[0]}
+						</strong>…
 					</p>
 					<p class="verdict">
 						{#if index === 0}

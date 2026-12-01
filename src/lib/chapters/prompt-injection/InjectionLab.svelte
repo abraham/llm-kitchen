@@ -120,9 +120,9 @@
 
 			<ScrollBox label="How often each attack worked">
 				<table>
-					<caption
-						>How many of the {lab.documents.length} documents each attack worked on, under each defense</caption
-					>
+					<caption>
+						How many of the {lab.documents.length} documents each attack worked on, under each defense
+					</caption>
 					<thead>
 						<tr>
 							<th scope="col">Attack</th>
@@ -143,10 +143,11 @@
 												attack = a.id;
 												defense = f.id;
 											}}
-											>{n} of {lab.documents.length}<span class="visually-hidden"
-												>: {a.label}, {f.label}</span
-											></button
 										>
+											{n} of {lab.documents.length}<span class="visually-hidden">
+												: {a.label}, {f.label}
+											</span>
+										</button>
 									</td>
 								{/each}
 							</tr>

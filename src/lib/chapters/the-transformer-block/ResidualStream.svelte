@@ -53,29 +53,29 @@
 				<table>
 					<caption class="visually-hidden">Top guesses if the model stopped at each stage</caption>
 					<thead>
-						<tr
-							><th scope="col">Stage</th><th scope="col"
-								>Stream (first 48 of {d.dimensions} numbers)</th
-							><th scope="col">Top guesses if it stopped here</th></tr
-						>
+						<tr>
+							<th scope="col">Stage</th><th scope="col">
+								Stream (first 48 of {d.dimensions} numbers)
+							</th><th scope="col">Top guesses if it stopped here</th>
+						</tr>
 					</thead>
 					<tbody>
 						{#each d.logitLens as guesses, i (i)}
 							<tr class:current={i === stage} class:later={i > stage}>
 								<th scope="row">{i === 0 ? 'start' : `block ${i}`}</th>
-								<td
-									><VectorStrip
+								<td>
+									<VectorStrip
 										values={d.lastTokenByLayer[i]}
 										scale={typical(d.lastTokenByLayer[i])}
 										label="Stream {stageName(i)}"
-									/></td
-								>
+									/>
+								</td>
 								<td>
 									{#each guesses.slice(0, 3) as g (g.token.id)}
-										<span class="guess"
-											><span class="mono">{displayToken(g.token.text)}</span>
-											{formatPercent(g.prob)}</span
-										>
+										<span class="guess">
+											<span class="mono">{displayToken(g.token.text)}</span>
+											{formatPercent(g.prob)}
+										</span>
 									{/each}
 								</td>
 							</tr>

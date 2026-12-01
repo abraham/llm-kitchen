@@ -94,9 +94,9 @@
 				)}
 			</div>
 			<Status>
-				The top exchange goes back into the prompt. By words: <strong
-					>{r.keyword.order.length ? names[r.keyword.order[0]] : 'nothing'}</strong
-				>. By meaning: <strong>{names[r.meaning.order[0]]}</strong>. Combined:
+				The top exchange goes back into the prompt. By words: <strong>
+					{r.keyword.order.length ? names[r.keyword.order[0]] : 'nothing'}
+				</strong>. By meaning: <strong>{names[r.meaning.order[0]]}</strong>. Combined:
 				<strong>{names[r.both.order[0]]}</strong>. Reranked:
 				<strong>{names[r.reranked.order[0]]}</strong>.
 			</Status>

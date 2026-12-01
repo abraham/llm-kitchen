@@ -43,8 +43,10 @@
 		<p class="label">What you see</p>
 		<p class="you">
 			{#each [...word] as c, i (i)}<span
-					class:hit={letter && c.toLowerCase() === letter.toLowerCase()}>{c === ' ' ? '·' : c}</span
-				>{/each}
+					class:hit={letter && c.toLowerCase() === letter.toLowerCase()}
+				>
+					{c === ' ' ? '·' : c}
+				</span>{/each}
 			<span class="count">“{letter}” appears <strong>{count(word)}</strong> times</span>
 		</p>
 		<p class="label">

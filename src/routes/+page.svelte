@@ -29,9 +29,9 @@
 			up to an agent that uses tools, and finish with other kinds of models made from the same
 			pieces.
 		</p>
-		<a class="start" href={resolve('/[chapter]', { chapter: first.slug })}
-			>Start with {label(first.slug)} →</a
-		>
+		<a class="start" href={resolve('/[chapter]', { chapter: first.slug })}>
+			Start with {label(first.slug)} →
+		</a>
 	</header>
 
 	{#each parts as { part, chapters } (part.title)}

@@ -112,15 +112,15 @@
 
 			<ScrollBox label="All {n} questions" maxHeight="16rem">
 				<table>
-					<caption class="visually-hidden"
-						>Each question, the small model's answer and confidence, and who answered</caption
-					>
+					<caption class="visually-hidden">
+						Each question, the small model's answer and confidence, and who answered
+					</caption>
 					<thead>
-						<tr
-							><th scope="col">Question</th><th scope="col">Small model</th><th scope="col"
-								>Answered by</th
-							></tr
-						>
+						<tr>
+							<th scope="col">Question</th><th scope="col">Small model</th><th scope="col">
+								Answered by
+							</th>
+						</tr>
 					</thead>
 					<tbody>
 						{#each rec.questions as q, i (i)}

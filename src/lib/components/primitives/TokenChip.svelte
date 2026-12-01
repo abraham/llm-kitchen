@@ -23,10 +23,11 @@
 	role="img"
 	aria-label={describeToken(token.text, showId ? token.id : undefined)}
 >
-	<span class="text"
-		>{#each chars as c, i (i)}{#if WHITESPACE.has(c)}<span class="ws">{c}</span
-				>{:else}{c}{/if}{/each}</span
-	>
+	<span class="text">
+		{#each chars as c, i (i)}{#if WHITESPACE.has(c)}<span class="ws">
+					{c}
+				</span>{:else}{c}{/if}{/each}
+	</span>
 	{#if showId}<span class="id">{token.id}</span>{/if}
 </span>
 

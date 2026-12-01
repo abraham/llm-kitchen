@@ -171,15 +171,15 @@
 			{#if !tools}
 				{@const reply = option.live ? live?.off : { output: off.steps[0].output, done: true }}
 				<p class="label">The model’s reply, written token by token</p>
-				<ScrollBox label="The model's reply" maxHeight="16rem" framed
-					><pre class="reply" aria-busy={!reply?.done}>{reply?.output ?? ''}</pre></ScrollBox
-				>
+				<ScrollBox label="The model's reply" maxHeight="16rem" framed>
+					<pre class="reply" aria-busy={!reply?.done}>{reply?.output ?? ''}</pre>
+				</ScrollBox>
 				{#if reply?.done && correct && !correct.startsWith('Error')}
 					{@const guess = lastNumber(reply.output)}
 					<p class="verdict" aria-live="polite">
-						Its answer: <strong class="mono" class:wrong={guess.replaceAll(',', '') !== correct}
-							>{guess === '?' ? 'none' : n(guess)}</strong
-						>. The right answer is
+						Its answer: <strong class="mono" class:wrong={guess.replaceAll(',', '') !== correct}>
+							{guess === '?' ? 'none' : n(guess)}
+						</strong>. The right answer is
 						<strong class="mono">{n(correct)}</strong>. Every digit was predicted like any other
 						token.
 					</p>

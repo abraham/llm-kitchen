@@ -64,9 +64,9 @@
 			</p>
 
 			<table class="data">
-				<caption class="visually-hidden"
-					>The {answers.length} answers, the same ones counted together</caption
-				>
+				<caption class="visually-hidden">
+					The {answers.length} answers, the same ones counted together
+				</caption>
 				<thead>
 					<tr>
 						<th scope="col">Answer</th>

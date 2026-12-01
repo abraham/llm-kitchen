@@ -37,17 +37,15 @@
 		</div>
 	{:else if stepper.index < 3}
 		<table class="grid">
-			<caption class="visually-hidden"
-				>{stepper.index === 1
-					? 'Scores: query times key'
-					: 'Attention weights after softmax'}</caption
-			>
+			<caption class="visually-hidden">
+				{stepper.index === 1 ? 'Scores: query times key' : 'Attention weights after softmax'}
+			</caption>
 			<thead>
 				<tr>
 					<th scope="col"><span class="visually-hidden">Looking word</span></th>
-					{#each tokens as t, k (k)}<th scope="col"
-							>{t}<span class="vec mono">key {vec(keys[k])}</span></th
-						>{/each}
+					{#each tokens as t, k (k)}<th scope="col">
+							{t}<span class="vec mono">key {vec(keys[k])}</span>
+						</th>{/each}
 				</tr>
 			</thead>
 			<tbody>

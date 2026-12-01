@@ -96,9 +96,9 @@
 			{/each}
 			{#each net.hidden as h, j (j)}
 				<circle cx="180" cy={HIDDEN_Y[j]} r="22" class="node" class:off={!on[j]} />
-				<text x="180" y={HIDDEN_Y[j]} class="value" class:muted={!on[j]}
-					>{formatSigned(h.output)}</text
-				>
+				<text x="180" y={HIDDEN_Y[j]} class="value" class:muted={!on[j]}>
+					{formatSigned(h.output)}
+				</text>
 				<text x="214" y={HIDDEN_Y[j] - 16} class="small">{j + 1}</text>
 			{/each}
 			<text x="310" y="60" class="weight">× {formatSigned(TRIANGLE.outWeight)}</text>

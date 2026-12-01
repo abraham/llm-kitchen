@@ -47,16 +47,17 @@
 	<ul class="bars" aria-label="Memory compared with example devices">
 		<li>
 			<span class="name">The weights</span>
-			<span class="bar"><span class="fill weights" style:width="{(gb / scale) * 100}%"></span></span
-			>
+			<span class="bar">
+				<span class="fill weights" style:width="{(gb / scale) * 100}%"></span>
+			</span>
 			<span class="mono">{fmt(gb)} GB</span>
 		</li>
 		{#each DEVICES as d (d.name)}
 			<li class:fits={gb < d.gb}>
 				<span class="name">{d.name}</span>
-				<span class="bar"
-					><span class="fill device" style:width="{(d.gb / scale) * 100}%"></span></span
-				>
+				<span class="bar">
+					<span class="fill device" style:width="{(d.gb / scale) * 100}%"></span>
+				</span>
 				<span class="verdict">{gb < d.gb ? 'the weights alone fit' : 'too small'}</span>
 			</li>
 		{/each}

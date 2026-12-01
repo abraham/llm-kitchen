@@ -59,17 +59,19 @@
 										type="button"
 										class="token mono"
 										aria-pressed={i === picked}
-										onclick={() => (picked = i)}>{displayToken(t.text)}</button
+										onclick={() => (picked = i)}
 									>
+										{displayToken(t.text)}
+									</button>
 								</th>
 								{#each routes[i].probs as p, e (e)}
 									{@const on = routes[i].chosen.includes(e)}
 									<td class="heat" class:on style:--p={p}>
-										<span class="mono">{formatPercent(p)}</span>{#if on}<span class="tick"
-												><span aria-hidden="true"> ✓</span><span class="visually-hidden">
-													(chosen)</span
-												></span
-											>{/if}
+										<span class="mono">{formatPercent(p)}</span>{#if on}<span class="tick">
+												<span aria-hidden="true"> ✓</span><span class="visually-hidden">
+													(chosen)
+												</span>
+											</span>{/if}
 									</td>
 								{/each}
 							</tr>

@@ -74,8 +74,10 @@
 							{#if c}
 								<tr>
 									<th scope="row">{k} of {n}</th>
-									<td><span class="bar" style:width="{(c / s.orders.length) * 100}%"></span> {c}</td
-									>
+									<td>
+										<span class="bar" style:width="{(c / s.orders.length) * 100}%"></span>
+										{c}
+									</td>
 								</tr>
 							{/if}
 						{/each}
@@ -99,10 +101,10 @@
 						{#each s.formats as f (f.name)}
 							<tr>
 								<th scope="row"><code>{f.example.trim().replaceAll('\n', ' ↵ ')}</code></th>
-								<td
-									><span class="bar" style:width="{(f.correct / n) * 100}%"></span>
-									{f.correct} of {n}</td
-								>
+								<td>
+									<span class="bar" style:width="{(f.correct / n) * 100}%"></span>
+									{f.correct} of {n}
+								</td>
 							</tr>
 						{/each}
 					</tbody>

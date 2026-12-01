@@ -29,9 +29,11 @@
 					<figure>
 						<figcaption class="label">{label}</figcaption>
 						<p>
-							<strong>{trace.prompt}</strong>{#each tokens as t, i (i)}<span class:repeat={t.repeat}
-									>{t.text}</span
-								>{/each}…
+							<strong>{trace.prompt}</strong>{#each tokens as t, i (i)}<span
+									class:repeat={t.repeat}
+								>
+									{t.text}
+								</span>{/each}…
 						</p>
 						<p class="count">
 							{tokens.filter((t) => !t.repeat).length} different tokens of {tokens.length}

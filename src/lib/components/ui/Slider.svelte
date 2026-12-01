@@ -33,15 +33,17 @@
 </script>
 
 <div class="slider {layout}" style:--accent="var(--c-{concept})">
-	<label for={id} class="label"
-		>{label}
+	<label for={id} class="label">
+		{label}
 		<span
 			class="mono value"
 			class:reserved={width}
 			style:min-width={width && `${width}ch`}
-			aria-hidden="true">{format(value)}</span
-		></label
-	>
+			aria-hidden="true"
+		>
+			{format(value)}
+		</span>
+	</label>
 	<input
 		{id}
 		type="range"

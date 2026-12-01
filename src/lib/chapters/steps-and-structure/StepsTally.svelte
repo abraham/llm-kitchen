@@ -46,11 +46,11 @@
 					: 'a person has to read it to find the answer'} ·
 				{r.tokens} tokens
 			</p>
-			<ScrollBox label="The model's reply" maxHeight="16rem" framed
-				><div class="reply">
+			<ScrollBox label="The model's reply" maxHeight="16rem" framed>
+				<div class="reply">
 					{r.text}
-				</div></ScrollBox
-			>
+				</div>
+			</ScrollBox>
 
 			<table class="data">
 				<caption>All {d.puzzles.length} puzzles</caption>

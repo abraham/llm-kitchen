@@ -75,8 +75,10 @@
 						class="seg turn"
 						class:dropped={!st.kept.includes(i)}
 						style:width="{scale(t.tokens)}%"
-						title="Exchange {i + 1}">{i + 1}</span
+						title="Exchange {i + 1}"
 					>
+						{i + 1}
+					</span>
 				{/each}
 				<span class="seg question" style:width="{scale(s.questionTokens)}%" title="Your question"
 				></span>
@@ -137,11 +139,11 @@
 			{/if}
 
 			<p class="box answer" aria-live="polite">
-				<span class="label"
-					>{strategy === 'all'
+				<span class="label">
+					{strategy === 'all'
 						? 'If it could all be sent, the model would answer'
-						: 'The model’s answer'}</span
-				>
+						: 'The model’s answer'}
+				</span>
 				{st.answer}
 			</p>
 		{/snippet}

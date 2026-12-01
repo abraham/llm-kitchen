@@ -48,11 +48,13 @@
 							y={LABEL - 6}
 							class="col"
 							class:hl={j === blank}
-							transform="rotate(-50 {LABEL + j * CELL + CELL / 2} {LABEL - 6})">{show(t)}</text
+							transform="rotate(-50 {LABEL + j * CELL + CELL / 2} {LABEL - 6})"
 						>
-						<text x={LABEL - 6} y={LABEL + j * CELL + CELL / 2} class="row" class:hl={j === blank}
-							>{show(t)}</text
-						>
+							{show(t)}
+						</text>
+						<text x={LABEL - 6} y={LABEL + j * CELL + CELL / 2} class="row" class:hl={j === blank}>
+							{show(t)}
+						</text>
 					{/each}
 					{#each Array.from({ length: n }, (_, i) => i) as row (row)}
 						{#each Array.from({ length: n }, (_, i) => i) as col (col)}
@@ -71,9 +73,9 @@
 				</Figure>
 			</div>
 			<Status>
-				Each row is a token; the shaded cells are the tokens it can look at. The blank can look at <strong
-					>{visible} of {n}</strong
-				>
+				Each row is a token; the shaded cells are the tokens it can look at. The blank can look at <strong>
+					{visible} of {n}
+				</strong>
 				tokens{mode === 'decoder'
 					? `: nothing after it, so “${tokens
 							.slice(blank + 1)

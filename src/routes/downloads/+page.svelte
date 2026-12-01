@@ -165,13 +165,13 @@
 							aria-label="Download progress for {spec.label}"
 						></progress>
 					{:else if model.status.state === 'error' && inChosenTier(model)}
-						<button type="button" onclick={() => modelTier.download()}
-							>Try again<span class="visually-hidden"> to download {spec.label}</span></button
-						>
+						<button type="button" onclick={() => modelTier.download()}>
+							Try again<span class="visually-hidden"> to download {spec.label}</span>
+						</button>
 					{:else if model.cached && model.status.state !== 'loading'}
-						<button type="button" onclick={() => remove(model)}
-							>Remove<span class="visually-hidden"> {spec.label}</span></button
-						>
+						<button type="button" onclick={() => remove(model)}>
+							Remove<span class="visually-hidden"> {spec.label}</span>
+						</button>
 					{/if}
 				</div>
 				<p class="links">

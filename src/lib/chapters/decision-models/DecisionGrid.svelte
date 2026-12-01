@@ -145,9 +145,9 @@
 							{#if i === w.goal}
 								<text class="mark" x={c * CELL + CELL / 2} y={r * CELL + CELL / 2 + 6}>⚑</text>
 							{:else if w.pits.includes(i)}
-								<text class="mark pit-mark" x={c * CELL + CELL / 2} y={r * CELL + CELL / 2 + 6}
-									>pit</text
-								>
+								<text class="mark pit-mark" x={c * CELL + CELL / 2} y={r * CELL + CELL / 2 + 6}>
+									pit
+								</text>
 							{/if}
 						{/each}
 						<polyline
@@ -166,16 +166,20 @@
 						<button
 							type="button"
 							onclick={() => (stop(), (shown = Math.min(run.steps.length, shown + 1)))}
-							disabled={done}>Step</button
+							disabled={done}
 						>
+							Step
+						</button>
 						<button
 							type="button"
 							onclick={() => (playing ? stop() : playAll(run))}
-							aria-pressed={playing}>{playing ? 'Pause' : 'Play'}</button
+							aria-pressed={playing}
 						>
-						<button type="button" onclick={() => (stop(), (shown = 0))} disabled={shown === 0}
-							>Start over</button
-						>
+							{playing ? 'Pause' : 'Play'}
+						</button>
+						<button type="button" onclick={() => (stop(), (shown = 0))} disabled={shown === 0}>
+							Start over
+						</button>
 					</div>
 					<p class="status" aria-live="polite">
 						{#if shown === 0}

@@ -45,8 +45,9 @@
 	<text x={w - 2} y={height - 6} class="tick end">training steps →</text>
 	{#if baseline !== undefined}
 		<line x1={PAD} y1={sy(baseline)} x2={w} y2={sy(baseline)} class="baseline" />
-		{#if baselineLabel}<text x={w - 2} y={sy(baseline) - 6} class="tick end">{baselineLabel}</text
-			>{/if}
+		{#if baselineLabel}<text x={w - 2} y={sy(baseline) - 6} class="tick end">
+				{baselineLabel}
+			</text>{/if}
 	{/if}
 	<path d={path} class="line" />
 	{#if last !== undefined}

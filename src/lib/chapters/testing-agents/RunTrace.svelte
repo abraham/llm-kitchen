@@ -55,8 +55,9 @@
 						{#each run.steps as s, i (i)}
 							<tr>
 								<th scope="row" class="num">{i + 1}</th>
-								<td class="heat" style:--p={s.promptTokens / most}>{formatCount(s.promptTokens)}</td
-								>
+								<td class="heat" style:--p={s.promptTokens / most}>
+									{formatCount(s.promptTokens)}
+								</td>
 								{#if s.call}
 									<td class="text mono">{callText(s.call)}</td>
 									<td class="text mono" class:refused={s.blocked}>{short(s.result ?? '')}</td>
