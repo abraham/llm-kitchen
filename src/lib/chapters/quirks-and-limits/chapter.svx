@@ -82,6 +82,9 @@ GPT-2 learned from web pages from before 2018, so its guesses for the latest iPh
 6, 5, and 7.<Cite id="radford2019" /> Every model has a cutoff like this, and knows nothing about
 later events unless they're put into its prompt.
 
+Training new facts into a model afterwards works badly: it forgets other things, or the new facts
+don't stick. Looking the facts up and putting them in the prompt works much better.
+
 </At>
 <At levels="standard deep">
 
@@ -89,6 +92,23 @@ GPT-2's training text only includes web links from before 2018.<Cite id="radford
 for the latest iPhone and its top guesses are the iPhone 6, 5, and 7, the ones that filled the pages
 it read. Every model has a cutoff like this: it knows nothing about later events unless they're put
 into its prompt.
+
+Why not train the new facts in? Researchers tried, on a test built from over 500,000 real changes to
+Wikidata, a public database of facts. Methods designed to rewrite single facts in a model's weights
+broke down within the first 10,000 edits. Simply storing the facts and putting the relevant ones into
+the prompt beat every method that changed the weights, though it made answering slower.<Cite id="thede2025" />
+
+</At>
+<At levels="deep">
+
+Ordinary <GlossaryPopover term="fine-tuning">fine-tuning</GlossaryPopover> doesn't solve it either.
+A 2026 preprint added 10,000 of these facts, 100 at a time, to a 103-million-weight model.
+Fine-tuning every weight kept at most 36% of them and changed over 99% of the answers to unrelated
+questions. And with the cheaper <GlossaryPopover term="lora">LoRA</GlossaryPopover>, the perplexity
+on ordinary text rose from about 19 to about 1,400. A side store that keeps each fact as a record,
+and pushes up the stored answer when the fact's subject appears in the prompt, recalled 99.9% of
+them and left 98.2% of unrelated answers unchanged, with no training at all. It only fires on the
+exact name, though: another name for the same subject misses it.<Cite id="kim2026" />
 
 </At>
 

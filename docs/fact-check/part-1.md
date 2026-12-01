@@ -23,21 +23,24 @@ test, or labeled in the text as a simplification. Tests: each chapter's `facts.t
 
 ## Ch 1. Predicting by counting
 
-| Claim                                                                                                               | Backing                                                                             |
-| ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| A bigram model looks at two words, current and next                                                                 | Cite `jurafsky-martin-ngrams`                                                       |
-| After "little": lamb, dog, star once each (1 in 3)                                                                  | Test (`bigramCounts`)                                                               |
-| Shannon generated English word by word from the previous word in 1948                                               | Cite `shannon1948` (§3, second-order word approximation)                            |
-| "the cow jumped over the clock struck one, the lamb was sure to go" only uses seen pairs                            | Test                                                                                |
-| "the" is followed by words from the cow, mouse, and lamb rhymes                                                     | Test                                                                                |
-| Words with no followers only ever ended a rhyme                                                                     | Follows from counting; test of dead-end stop                                        |
-| Rhymes are traditional/public domain; wording varies                                                                | Noted in `src/lib/data/rhymes.ts`                                                   |
-| Simple: restates Standard in plainer words, with no new claims                                                      | Reviewed against the Standard text                                                  |
-| In depth: P(w_i given w_i−1) = C(w_i−1 w_i) / C(w_i−1), the maximum likelihood estimate; P(lamb given little) = 1/3 | Cite `jurafsky-martin-ngrams` (§3.1); test (`nextWordProbs`)                        |
-| In depth: unseen pairs get 0, so one makes a whole sentence impossible                                              | Follows from multiplying the chances; cite `jurafsky-martin-ngrams` (smoothing)     |
-| In depth: add-one smoothing adds 1 to every count and V to the total                                                | Cite `jurafsky-martin-ngrams` (Laplace smoothing); test (chances still add up to 1) |
-| In depth: 50,257² is about 2.5 billion pairs, 50,257³ about 127 trillion triples                                    | Test (`canonical.json`, arithmetic)                                                 |
-| In depth: Bengio et al. called this the curse of dimensionality and proposed learning a prediction                  | Cite `bengio2003` (abstract)                                                        |
+| Claim                                                                                                                                                             | Backing                                                                             |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| A bigram model looks at two words, current and next                                                                                                               | Cite `jurafsky-martin-ngrams`                                                       |
+| After "little": lamb, dog, star once each (1 in 3)                                                                                                                | Test (`bigramCounts`)                                                               |
+| Shannon generated English word by word from the previous word in 1948                                                                                             | Cite `shannon1948` (§3, second-order word approximation)                            |
+| "the cow jumped over the clock struck one, the lamb was sure to go" only uses seen pairs                                                                          | Test                                                                                |
+| "the" is followed by words from the cow, mouse, and lamb rhymes                                                                                                   | Test                                                                                |
+| Words with no followers only ever ended a rhyme                                                                                                                   | Follows from counting; test of dead-end stop                                        |
+| Rhymes are traditional/public domain; wording varies                                                                                                              | Noted in `src/lib/data/rhymes.ts`                                                   |
+| Simple: restates Standard in plainer words, with no new claims                                                                                                    | Reviewed against the Standard text                                                  |
+| In depth: P(w_i given w_i−1) = C(w_i−1 w_i) / C(w_i−1), the maximum likelihood estimate; P(lamb given little) = 1/3                                               | Cite `jurafsky-martin-ngrams` (§3.1); test (`nextWordProbs`)                        |
+| In depth: unseen pairs get 0, so one makes a whole sentence impossible                                                                                            | Follows from multiplying the chances; cite `jurafsky-martin-ngrams` (smoothing)     |
+| In depth: add-one smoothing adds 1 to every count and V to the total                                                                                              | Cite `jurafsky-martin-ngrams` (Laplace smoothing); test (chances still add up to 1) |
+| In depth: 50,257² is about 2.5 billion pairs, 50,257³ about 127 trillion triples                                                                                  | Test (`canonical.json`, arithmetic)                                                 |
+| In depth: Bengio et al. called this the curse of dimensionality and proposed learning a prediction                                                                | Cite `bengio2003` (abstract)                                                        |
+| In depth: Engram adds a lookup table of the last 2–3 tokens; at 27B weights it beat a same-size, same-compute model without it                                    | Cite `cheng2026` (abstract; §2 uses 2- and 3-grams)                                 |
+| In depth: a preprint's tables are counted from 31.8B tokens, keep only seen patterns, take 7.96 GiB (about 8.5 GB) and over 97% of stored bytes, with no training | Cite `kim2026` (abstract; project README); arithmetic (7.96 × 2³⁰ bytes)            |
+| In depth: a 103M-weight transformer on the frozen tables predicts held-out text better than the same network without them                                         | Cite `kim2026` (abstract: word-level perplexity 46.4 vs 52.1)                       |
 
 ## Ch 2. Probability and sampling
 
