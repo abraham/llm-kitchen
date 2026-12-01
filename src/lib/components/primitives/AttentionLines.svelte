@@ -64,8 +64,10 @@
 				y={y(i)}
 				class="key"
 				class:dim={i > query}
-				style:font-weight={i <= query && row[i] > 0.2 ? 700 : 400}>{displayToken(t)}</text
+				style:font-weight={i <= query && row[i] > 0.2 ? 700 : 400}
 			>
+				{displayToken(t)}
+			</text>
 		{/each}
 	</svg>
 	<ol
@@ -76,9 +78,9 @@
 	>
 		{#each tokens as t, i (i)}
 			<li style:top="{4 + i * ROW}px">
-				<button type="button" aria-pressed={i === query} onclick={() => onselect(i)}
-					>{displayToken(t)}</button
-				>
+				<button type="button" aria-pressed={i === query} onclick={() => onselect(i)}>
+					{displayToken(t)}
+				</button>
 			</li>
 		{/each}
 	</ol>

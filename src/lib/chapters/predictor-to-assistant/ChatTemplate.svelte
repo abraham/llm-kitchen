@@ -75,17 +75,20 @@
 	<div class="views">
 		<Toggle label="Show the raw text" bind:checked={raw} />
 		{#if option.live}
-			<button type="button" onclick={send} disabled={reply?.key === key && !reply.done}
-				>Send it to the model</button
-			>
+			<button type="button" onclick={send} disabled={reply?.key === key && !reply.done}>
+				Send it to the model
+			</button>
 		{/if}
 	</div>
 	{#if problem}<p class="problem" role="alert">{problem}</p>{/if}
 
 	{#if raw}
 		<PromptText {parts} label="The text sent to the model" maxHeight="none">
-			{#snippet after()}{#if shown}<span class="reply" aria-live="polite">{shown.text}</span
-					>{/if}{#if !shown?.done}<span class="cursor" aria-hidden="true">▍</span>{/if}{/snippet}
+			{#snippet after()}{#if shown}<span class="reply" aria-live="polite">
+						{shown.text}
+					</span>{/if}{#if !shown?.done}<span class="cursor" aria-hidden="true">
+						▍
+					</span>{/if}{/snippet}
 		</PromptText>
 		<p class="note">
 			<span class="key" style={roleStyle('marker')}>markers</span> are special tokens that only the

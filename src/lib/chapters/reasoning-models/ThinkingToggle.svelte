@@ -75,19 +75,19 @@
 							Scratch work: {formatCount(p.on.thinkingTokens)} tokens, hidden from the chat bubble
 						</p>
 						<div class="buttons">
-							<button type="button" onclick={() => watch(p.on.thinking.length)}
-								>Watch it think</button
-							>
-							<button type="button" onclick={() => (stop(), (shown = p.on.thinking.length))}
-								>Show it all</button
-							>
+							<button type="button" onclick={() => watch(p.on.thinking.length)}>
+								Watch it think
+							</button>
+							<button type="button" onclick={() => (stop(), (shown = p.on.thinking.length))}>
+								Show it all
+							</button>
 						</div>
 						{#if shown > 0}
-							<ScrollBox label="Scratch work" maxHeight="14rem"
-								><pre class="scratch">{p.on.thinking.slice(0, shown)}{shown < p.on.thinking.length
+							<ScrollBox label="Scratch work" maxHeight="14rem">
+								<pre class="scratch">{p.on.thinking.slice(0, shown)}{shown < p.on.thinking.length
 										? '…'
-										: ''}</pre></ScrollBox
-							>
+										: ''}</pre>
+							</ScrollBox>
 						{/if}
 					</div>
 					{#if p.on.answer}
@@ -115,13 +115,13 @@
 						<tr>
 							<th scope="row">{name}</th>
 							<td>{runs.filter((r) => r.correct).length} of {runs.length}</td>
-							<td
-								>{formatCount(
+							<td>
+								{formatCount(
 									Math.round(
 										runs.reduce((a, r) => a + r.thinkingTokens + r.answerTokens, 0) / runs.length
 									)
-								)}</td
-							>
+								)}
+							</td>
 						</tr>
 					{/each}
 				</tbody>

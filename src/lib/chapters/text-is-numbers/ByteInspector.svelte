@@ -175,9 +175,9 @@
 			<div>
 				<dt class="label">Bits (prefix · payload)</dt>
 				<dd class="bits mono">
-					<span class="prefix">{selected.byte.prefixBits}</span><span class="payload"
-						>{selected.byte.payloadBits}</span
-					>
+					<span class="prefix">{selected.byte.prefixBits}</span><span class="payload">
+						{selected.byte.payloadBits}
+					</span>
 				</dd>
 			</div>
 			<div>

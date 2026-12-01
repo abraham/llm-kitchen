@@ -87,9 +87,14 @@
 				marker-end="url(#{id}-head)"
 			/>
 		{/if}
-		<text x={sx(w)} y={sy(loss(w)) - 34} class="axis-label" text-anchor={next < w ? 'end' : 'start'}
-			>next step</text
+		<text
+			x={sx(w)}
+			y={sy(loss(w)) - 34}
+			class="axis-label"
+			text-anchor={next < w ? 'end' : 'start'}
 		>
+			next step
+		</text>
 		<circle cx={sx(w)} cy={sy(loss(w)) - 7} r="8" class="ball" />
 		<text x="6" y="14" class="axis-label">loss (how wrong)</text>
 		<text x={W - 6} y={H - 2} class="axis-label end">one weight →</text>

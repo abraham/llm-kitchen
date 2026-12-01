@@ -84,9 +84,9 @@
 				/>
 				<circle cx="40" cy={input.y} r="22" class="input" />
 				<text x="40" y={input.y} class="value">{formatSigned(input.x)}</text>
-				<text x="135" y={input.y + (i === 0 ? 18 : -10)} class="weight"
-					>× {formatSigned(input.w)}</text
-				>
+				<text x="135" y={input.y + (i === 0 ? 18 : -10)} class="weight">
+					× {formatSigned(input.w)}
+				</text>
 			{/each}
 			<text x="230" y="35" class="weight">+ bias {formatSigned(bias)}</text>
 			<circle cx="230" cy="100" r="34" class="node" />

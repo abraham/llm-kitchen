@@ -47,11 +47,11 @@
 	</p>
 
 	<div class="slider">
-		<label for="{id}-size" class="label"
-			>Window: the last <span class="mono value" style:min-width="{String(words.length).length}ch"
-				>{size}</span
-			> words</label
-		>
+		<label for="{id}-size" class="label">
+			Window: the last <span class="mono value" style:min-width="{String(words.length).length}ch">
+				{size}
+			</span> words
+		</label>
 		<input id="{id}-size" type="range" min="1" max={words.length} bind:value={size} />
 		<span class="presets">
 			{#each presets as p (p.label)}

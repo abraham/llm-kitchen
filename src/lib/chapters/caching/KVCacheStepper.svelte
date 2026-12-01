@@ -70,16 +70,16 @@
 
 			<ScrollBox label="Which tokens each step runs">
 				<table>
-					<caption class="visually-hidden"
-						>For each step, which tokens go through the model and which are reused from the cache</caption
-					>
+					<caption class="visually-hidden">
+						For each step, which tokens go through the model and which are reused from the cache
+					</caption>
 					<thead>
 						<tr>
 							<th scope="col"><span class="visually-hidden">Step</span></th>
 							{#each tokens as t, col (col)}
-								<th scope="col" class="tok" class:hidden={col >= p + row + 1}
-									>{displayToken(t.text)}</th
-								>
+								<th scope="col" class="tok" class:hidden={col >= p + row + 1}>
+									{displayToken(t.text)}
+								</th>
 							{/each}
 						</tr>
 					</thead>
@@ -89,13 +89,15 @@
 								<th scope="row">Step {r + 1}</th>
 								{#each tokens.map((_, col) => col) as col (col)}
 									{@const c = cell(r, col, p)}
-									<td class={c}
-										>{#if c === 'run'}<span aria-hidden="true">●</span><span class="visually-hidden"
-												>run</span
-											>{:else if c === 'reused'}<span aria-hidden="true">○</span><span
-												class="visually-hidden">reused</span
-											>{/if}</td
-									>
+									<td class={c}>
+										{#if c === 'run'}<span aria-hidden="true">●</span><span class="visually-hidden">
+												run
+											</span>{:else if c === 'reused'}<span aria-hidden="true">○</span><span
+												class="visually-hidden"
+											>
+												reused
+											</span>{/if}
+									</td>
 								{/each}
 							</tr>
 						{/each}
@@ -143,9 +145,9 @@
 					<polyline points={on.points} class="on" />
 					<text x={off.end.x + 6} y={off.end.y + 4} class="name">without the cache</text>
 					<text x={on.end.x + 6} y={on.end.y + 4} class="name">with the cache</text>
-					<text x={(PAD.left + W - PAD.right) / 2} y={H - 6} class="axis"
-						>New token 1 to {d.generated.length}</text
-					>
+					<text x={(PAD.left + W - PAD.right) / 2} y={H - 6} class="axis">
+						New token 1 to {d.generated.length}
+					</text>
 				</Figure>
 				<figcaption>
 					Measured: {d.generated.length} new tokens took {(d.totalMs.noCache / 1000).toFixed(1)} s without
@@ -158,9 +160,9 @@
 					<caption>Milliseconds for each new token</caption>
 					<thead>
 						<tr>
-							<th scope="col">New token</th><th scope="col">Without the cache</th><th scope="col"
-								>With the cache</th
-							>
+							<th scope="col">New token</th><th scope="col">Without the cache</th><th scope="col">
+								With the cache
+							</th>
 						</tr>
 					</thead>
 					<tbody>

@@ -44,10 +44,10 @@
 				<span><span class="key right"></span>how often it was right</span>
 			</p>
 			<table>
-				<caption class="visually-hidden"
-					>{rec[model].displayName}'s answers grouped by confidence: how many, how sure on average,
-					and how many were right</caption
-				>
+				<caption class="visually-hidden">
+					{rec[model].displayName}'s answers grouped by confidence: how many, how sure on average,
+					and how many were right
+				</caption>
 				<thead>
 					<tr>
 						<th scope="col">Confidence</th>
@@ -63,18 +63,18 @@
 							<td>
 								{#if b.answers}
 									<div class="pair">
-										<span class="track" aria-hidden="true"
-											><span class="bar sure" style:width={pct(b.confidence!)}></span></span
-										>
+										<span class="track" aria-hidden="true">
+											<span class="bar sure" style:width={pct(b.confidence!)}></span>
+										</span>
 										<span class="value">{pct(b.confidence!)} sure</span>
 									</div>
 									<div class="pair">
-										<span class="track" aria-hidden="true"
-											><span class="bar right" style:width={pct(b.right / b.answers)}></span></span
-										>
-										<span class="value"
-											>{b.right} of {b.answers} right ({pct(b.right / b.answers)})</span
-										>
+										<span class="track" aria-hidden="true">
+											<span class="bar right" style:width={pct(b.right / b.answers)}></span>
+										</span>
+										<span class="value">
+											{b.right} of {b.answers} right ({pct(b.right / b.answers)})
+										</span>
 									</div>
 								{:else}
 									<span class="muted">no answers</span>

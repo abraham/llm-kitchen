@@ -45,9 +45,9 @@
 				{/if}
 				{#if s >= 1}
 					<rect x="20" y="100" width="300" height="210" rx="8" class="block" />
-					<text x="308" y="120" class="small corner"
-						>{s >= 4 ? `block 1 of ${canonical.layers}` : 'one block'}</text
-					>
+					<text x="308" y="120" class="small corner">
+						{s >= 4 ? `block 1 of ${canonical.layers}` : 'one block'}
+					</text>
 				{/if}
 
 				<!-- the stream -->
@@ -69,9 +69,9 @@
 					<path d="M90 225 H200 V232" class="branch" />
 					<rect x="160" y="232" width="140" height={s >= 3 ? 46 : 34} rx="6" class="box mlp" />
 					{#if s >= 3}<text x="230" y="248" class="small">layer norm</text>{/if}
-					<text x="230" y={s >= 3 ? 268 : 254} class="label"
-						>MLP ({formatCount(canonical.mlpSize)})</text
-					>
+					<text x="230" y={s >= 3 ? 268 : 254} class="label">
+						MLP ({formatCount(canonical.mlpSize)})
+					</text>
 					<path d="M230 {s >= 3 ? 278 : 266} V288 H102" class="branch" />
 					<circle cx="90" cy="288" r="11" class="add" />
 					<text x="90" y="293" class="plus">+</text>
@@ -82,9 +82,9 @@
 				{#if s >= 5}
 					<rect x="20" y="360" width="300" height="44" rx="6" class="box out" />
 					<text x="170" y="378" class="label">layer norm → vocabulary scores</text>
-					<text x="170" y="395" class="small"
-						>{formatCount(canonical.vocabularySize)} scores → softmax</text
-					>
+					<text x="170" y="395" class="small">
+						{formatCount(canonical.vocabularySize)} scores → softmax
+					</text>
 					<line x1="170" y1="404" x2="170" y2="424" class="branch" />
 					<text x="170" y="446" class="label">next-token probabilities</text>
 				{/if}

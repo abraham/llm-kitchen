@@ -39,12 +39,14 @@
 				event.preventDefault();
 				open = !open;
 			}
-		}}>{@render children()}</span
-	><span class="popover" {id} role="note" hidden={!open}>
+		}}
+	>
+		{@render children()}
+	</span><span class="popover" {id} role="note" hidden={!open}>
 		<strong>{entry.term}</strong>:
-		{#each definitions as { levels, value } (value)}<span data-levels={levelsAttribute(levels)}
-				>{value}</span
-			>{/each}
+		{#each definitions as { levels, value } (value)}<span data-levels={levelsAttribute(levels)}>
+				{value}
+			</span>{/each}
 		<ChapterRef to={entry.chapter} />
 	</span>
 </span>

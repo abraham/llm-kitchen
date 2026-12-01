@@ -116,9 +116,9 @@
 			{/if}
 			{#if problem}<p class="problem" role="alert">{problem}</p>{/if}
 			<p class="sentence">
-				{head}<span class="blank"
-					><span aria-hidden="true">___</span><span class="visually-hidden">blank</span></span
-				>{tail}
+				{head}<span class="blank">
+					<span aria-hidden="true">___</span><span class="visually-hidden">blank</span>
+				</span>{tail}
 			</p>
 			<div class="grid" class:busy={!fresh}>
 				<section aria-labelledby="{id}-gpt2">

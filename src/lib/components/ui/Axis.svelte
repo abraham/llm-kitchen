@@ -52,15 +52,15 @@
 		{#each values as v (v)}
 			{@const p = scale(v)}
 			{#if grid !== undefined}<line x1={at} x2={grid} y1={p} y2={p} class="grid" />{/if}
-			<text x={at - 6} y={p} class="tick" text-anchor="end" dominant-baseline="middle"
-				>{format(v)}</text
-			>
+			<text x={at - 6} y={p} class="tick" text-anchor="end" dominant-baseline="middle">
+				{format(v)}
+			</text>
 		{/each}
 		{#if label}
 			{@const x = labelAt ?? at - 40}
-			<text {x} y={middle} class="title" text-anchor="middle" transform="rotate(-90 {x} {middle})"
-				>{label}</text
-			>
+			<text {x} y={middle} class="title" text-anchor="middle" transform="rotate(-90 {x} {middle})">
+				{label}
+			</text>
 		{/if}
 	{/if}
 </g>

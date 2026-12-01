@@ -155,8 +155,10 @@
 		class="arrow"
 		class:up={c.change > 0}
 		class:down={c.change < 0}
-		aria-hidden="true">{c.change > 0 ? '▲' : c.change < 0 ? '▼' : ''}</span
-	>{#if c.change}<span class="visually-hidden">{c.change > 0 ? ', up' : ', down'}</span>{/if}
+		aria-hidden="true"
+	>
+		{c.change > 0 ? '▲' : c.change < 0 ? '▼' : ''}
+	</span>{#if c.change}<span class="visually-hidden">{c.change > 0 ? ', up' : ', down'}</span>{/if}
 {/snippet}
 
 <style>

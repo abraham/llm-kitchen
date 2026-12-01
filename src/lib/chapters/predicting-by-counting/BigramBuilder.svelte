@@ -67,8 +67,10 @@
 					<span
 						class="word"
 						class:from={current && current.r === r && current.i === i}
-						class:to={current && current.r === r && current.i + 1 === i}>{word}</span
+						class:to={current && current.r === r && current.i + 1 === i}
 					>
+						{word}
+					</span>
 				{/each}
 			</p>
 		{/each}
@@ -79,8 +81,8 @@
 			Counts so far: {seen.length} of {pairs.length} pairs
 			{#if current}· just counted <strong class="mono">{current.from} → {current.to}</strong>{/if}
 		</p>
-		<ScrollBox label="Next-word counts" maxHeight="14rem" framed
-			><div class="rows">
+		<ScrollBox label="Next-word counts" maxHeight="14rem" framed>
+			<div class="rows">
 				{#each rows as [from, followers] (from)}
 					<div class="row" class:active={current?.from === from}>
 						<span class="mono from">{from} →</span>
@@ -88,15 +90,16 @@
 							<span
 								class="follower mono"
 								class:active={current?.from === from && current?.to === to}
-								>{to} <span class="count">×{n}</span></span
 							>
+								{to} <span class="count">×{n}</span>
+							</span>
 						{/each}
 					</div>
 				{:else}
 					<p class="empty">Nothing counted yet. Press Next or Play.</p>
 				{/each}
-			</div></ScrollBox
-		>
+			</div>
+		</ScrollBox>
 	</div>
 
 	{#if stepper.atEnd}

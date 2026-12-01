@@ -148,20 +148,20 @@
 					{:else if stage.id === 'cache'}
 						<div class="bars" aria-hidden="true">
 							<span>Call 1</span>
-							<span class="bar"
-								><span class="new" style:width="{(call1.promptTokens / call2.promptTokens) * 100}%"
-								></span></span
-							>
+							<span class="bar">
+								<span class="new" style:width="{(call1.promptTokens / call2.promptTokens) * 100}%"
+								></span>
+							</span>
 							<span>Call 2</span>
-							<span class="bar"
-								><span
+							<span class="bar">
+								<span
 									class="cached"
 									style:width="{(call1.promptTokens / call2.promptTokens) * 100}%"
 								></span><span
 									class="new"
 									style:width="{(1 - call1.promptTokens / call2.promptTokens) * 100}%"
-								></span></span
-							>
+								></span>
+							</span>
 						</div>
 						<p class="key" aria-hidden="true">
 							<span class="swatch cached"></span>reused from the cache
@@ -229,12 +229,12 @@
 					{:else if stage.id === 'append'}
 						{@const end = trace.steps.findIndex((s) => s.chosen.text.includes('.')) + 1}
 						<p class="generated">
-							{trace.prompt}<strong
-								>{trace.steps
+							{trace.prompt}<strong>
+								{trace.steps
 									.slice(0, end)
 									.map((s) => s.chosen.text)
-									.join('')}</strong
-							>
+									.join('')}
+							</strong>
 						</p>
 						<p>
 							{end} loops, one token each. Writing {formatCount(kv.generated.length)} tokens took

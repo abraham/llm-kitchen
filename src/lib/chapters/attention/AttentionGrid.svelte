@@ -99,14 +99,18 @@
 						x={LEFT - 6}
 						y={TOP + i * CELL + CELL / 2}
 						text-anchor="end"
-						dominant-baseline="central">{t}</text
+						dominant-baseline="central"
 					>
+						{t}
+					</text>
 					<text
 						class="label"
 						x={LEFT + i * CELL + CELL / 2}
 						y={TOP - 6}
-						transform="rotate(-60 {LEFT + i * CELL + CELL / 2} {TOP - 6})">{t}</text
+						transform="rotate(-60 {LEFT + i * CELL + CELL / 2} {TOP - 6})"
 					>
+						{t}
+					</text>
 				{/each}
 				{#each scores as cells, r (r)}
 					{#each cells as score, k (k)}
@@ -130,8 +134,10 @@
 								x={LEFT + k * CELL + CELL / 2}
 								y={TOP + r * CELL + CELL / 2}
 								text-anchor="middle"
-								dominant-baseline="central">−∞</text
+								dominant-baseline="central"
 							>
+								−∞
+							</text>
 						{/if}
 					{/each}
 				{/each}

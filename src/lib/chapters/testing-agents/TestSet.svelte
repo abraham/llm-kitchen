@@ -83,9 +83,9 @@
 									{@render mark(r.answer)}
 								</td>
 								<td>{@render mark(r.files)}</td>
-								<td
-									>{#if g}{@render mark(g.verdict)}{:else}{@render mark('none')}{/if}</td
-								>
+								<td>
+									{#if g}{@render mark(g.verdict)}{:else}{@render mark('none')}{/if}
+								</td>
 							</tr>
 						{/each}
 					</tbody>

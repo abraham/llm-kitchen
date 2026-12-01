@@ -20,13 +20,15 @@
 		: [{ n: numbers?.find((l) => l.level === 'standard')?.n }];
 </script>
 
-<sup class="cite" id="cite-{id}"
-	>{#each links as { level, n } (level)}<a
+<sup class="cite" id="cite-{id}">
+	{#each links as { level, n } (level)}<a
 			href="#{sourceAnchor(id, level)}"
 			data-levels={level}
-			aria-label="Source {n}: {formatAuthors(ref.authors)}, {ref.year}">[{n}]</a
-		>{/each}</sup
->
+			aria-label="Source {n}: {formatAuthors(ref.authors)}, {ref.year}"
+		>
+			[{n}]
+		</a>{/each}
+</sup>
 
 <style>
 	.cite {

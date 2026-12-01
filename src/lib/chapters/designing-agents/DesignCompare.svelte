@@ -54,12 +54,14 @@
 					x={LEFT - 8}
 					y={y + BAR / 2}
 					text-anchor="end"
-					dominant-baseline="central">{r.label}</text
+					dominant-baseline="central"
 				>
+					{r.label}
+				</text>
 				<rect class="bar" x={LEFT} {y} width={w} height={BAR} />
-				<text class="value" x={LEFT + w + 6} y={y + BAR / 2} dominant-baseline="central"
-					>{formatCount(r.read)}</text
-				>
+				<text class="value" x={LEFT + w + 6} y={y + BAR / 2} dominant-baseline="central">
+					{formatCount(r.read)}
+				</text>
 			{/each}
 		</Figure>
 	</figure>

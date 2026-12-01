@@ -45,9 +45,9 @@
 
 			<ScrollBox label="How each model labeled the new reviews">
 				<table>
-					<caption class="visually-hidden"
-						>How each model labeled {rec.tests.length} new reviews</caption
-					>
+					<caption class="visually-hidden">
+						How each model labeled {rec.tests.length} new reviews
+					</caption>
 					<thead>
 						<tr>
 							<th scope="col">Model</th>
@@ -74,8 +74,10 @@
 								</td>
 								<td>
 									{#if follows === null}<span class="muted">no single rule</span>{:else}<span
-											class="mono">{follows}</span
+											class="mono"
 										>
+											{follows}
+										</span>
 										of {s.tests}{/if}
 								</td>
 							</tr>

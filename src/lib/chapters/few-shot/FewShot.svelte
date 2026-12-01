@@ -144,8 +144,9 @@
 						<th scope="col">Word</th>
 						<th scope="col">Right answer</th>
 						{#each d.shots as n (n)}
-							<th scope="col" class="num" class:on={n === shots}>{n} example{n === 1 ? '' : 's'}</th
-							>
+							<th scope="col" class="num" class:on={n === shots}>
+								{n} example{n === 1 ? '' : 's'}
+							</th>
 						{/each}
 					</tr>
 				</thead>
@@ -156,13 +157,13 @@
 							<td class="mono answer">{row.answer}</td>
 							{#each row.runs as r (r.shots)}
 								{#if r.p === undefined}
-									<td class="pending" class:on={r.shots === shots}
-										>…<span class="visually-hidden">asking the model</span></td
-									>
+									<td class="pending" class:on={r.shots === shots}>
+										…<span class="visually-hidden">asking the model</span>
+									</td>
 								{:else}
-									<td class="heat" class:on={r.shots === shots} style:--p={r.p}
-										>{formatPercent(r.p)}</td
-									>
+									<td class="heat" class:on={r.shots === shots} style:--p={r.p}>
+										{formatPercent(r.p)}
+									</td>
 								{/if}
 							{/each}
 						</tr>

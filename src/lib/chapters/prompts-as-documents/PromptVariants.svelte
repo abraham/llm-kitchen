@@ -59,8 +59,9 @@
 				options={g.variants.map((v, i) => ({ value: i, label: v.text }))}
 				bind:value={variant}
 			>
-				{#snippet option(o)}<span class="mono" class:on={o.value === variant}>{show(o.label)}</span
-					>{/snippet}
+				{#snippet option(o)}<span class="mono" class:on={o.value === variant}>
+						{show(o.label)}
+					</span>{/snippet}
 			</Choice>
 
 			<div class="grid">
@@ -70,8 +71,10 @@
 						{#each v.tokens as t, i (i)}<span
 								class="tok"
 								style:--a={peak ? v.attention[i] / peak : 0}
-								title={formatPercent(v.attention[i])}>{displayToken(t.text)}</span
-							>{/each}
+								title={formatPercent(v.attention[i])}
+							>
+								{displayToken(t.text)}
+							</span>{/each}
 					</p>
 					<p class="label">Next token</p>
 					<ProbBars

@@ -98,9 +98,9 @@
 				<p class="edit">
 					Spotted a mistake?
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-					<a href={chapterEditUrl(meta.slug)} rel="noopener noreferrer" target="_blank"
-						>Edit this chapter on GitHub</a
-					>
+					<a href={chapterEditUrl(meta.slug)} rel="noopener noreferrer" target="_blank">
+						Edit this chapter on GitHub
+					</a>
 					{#if canShare}
 						· <button type="button" class="share" onclick={share}>Share this chapter</button>
 					{/if}

@@ -159,11 +159,11 @@
 							: 'writing…'
 						: `${recorded.tokens} tokens`})
 				</p>
-				<ScrollBox label="Reply with the {name} system prompt" maxHeight="16rem" framed
-					><div class="reply" aria-live="polite" aria-busy={option.live && !live?.done}>
+				<ScrollBox label="Reply with the {name} system prompt" maxHeight="16rem" framed>
+					<div class="reply" aria-live="polite" aria-busy={option.live && !live?.done}>
 						{option.live ? (live?.text ?? '') : recorded.text}
-					</div></ScrollBox
-				>
+					</div>
+				</ScrollBox>
 			{/if}
 
 			<table class="data">
@@ -188,12 +188,14 @@
 							<td>{m.expected}</td>
 							{#each both as a, i (i)}
 								{#if a}
-									<td class:wrong={!a.correct}
-										>{a.text}
+									<td class:wrong={!a.correct}>
+										{a.text}
 										<span aria-hidden="true">{a.correct ? '✓' : '✗'}</span><span
-											class="visually-hidden">{a.correct ? 'right' : 'wrong'}</span
-										></td
-									>
+											class="visually-hidden"
+										>
+											{a.correct ? 'right' : 'wrong'}
+										</span>
+									</td>
 								{:else}
 									<td class="pending">…<span class="visually-hidden">asking the model</span></td>
 								{/if}
@@ -211,10 +213,9 @@
 							<th scope="row">Right</th>
 							<td></td>
 							{#each [0, 1] as k (k)}
-								<td
-									>{asked.filter((a) => a[k]?.correct).length} of {asked.filter((a) => a[k])
-										.length}</td
-								>
+								<td>
+									{asked.filter((a) => a[k]?.correct).length} of {asked.filter((a) => a[k]).length}
+								</td>
 							{/each}
 						</tr>
 					{:else}

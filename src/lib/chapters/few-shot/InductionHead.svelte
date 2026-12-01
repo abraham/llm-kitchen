@@ -45,9 +45,9 @@
 			>
 				{#each lines(t.head.tokens, t.head.attention) as line, l (l)}
 					<p>
-						{#each line as tok, i (i)}<span class="tok" style:--a={tok.a / peak}
-								>{displayToken(tok.text)}</span
-							>{/each}
+						{#each line as tok, i (i)}<span class="tok" style:--a={tok.a / peak}>
+								{displayToken(tok.text)}
+							</span>{/each}
 					</p>
 				{/each}
 			</div>

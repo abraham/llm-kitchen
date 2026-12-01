@@ -38,13 +38,17 @@
 
 	<div class="name mono" role="group" aria-label="Parts of the name">
 		<span class="org">{decoded.org}/</span>{#each decoded.parts as p, i (i)}{#if i > 0}<span
-					class="dash">-</span
-				>{/if}<button
+					class="dash"
+				>
+					-
+				</span>{/if}<button
 				type="button"
 				class="part {p.kind}"
 				aria-pressed={i === selected}
-				onclick={() => (selected = i)}>{p.text}</button
-			>{/each}
+				onclick={() => (selected = i)}
+			>
+				{p.text}
+			</button>{/each}
 	</div>
 
 	<dl class="parts">

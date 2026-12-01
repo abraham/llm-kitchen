@@ -209,10 +209,9 @@
 							: ' (no recording)'}"
 					>
 						<span class="tok mono">{displayToken(c.token.text)}</span>
-						<span class="bar"
-							><span style:width="{Math.min(probs[i] / Math.max(probs[0], 1e-9), 1) * 100}%"
-							></span></span
-						>
+						<span class="bar">
+							<span style:width="{Math.min(probs[i] / Math.max(probs[0], 1e-9), 1) * 100}%"></span>
+						</span>
 						<span class="pct mono">{formatPercent(probs[i])}</span>
 					</button>
 				</li>
@@ -231,15 +230,18 @@
 			<button
 				type="button"
 				disabled={!dist || busy}
-				onclick={() => dist && append(dist.candidates[0].token)}>Add the most likely</button
+				onclick={() => dist && append(dist.candidates[0].token)}
 			>
+				Add the most likely
+			</button>
 			{#if live}
 				<button
 					type="button"
 					disabled={!dist || busy}
 					onclick={() => dist && append(dist.candidates[sampleIndex(probs, Math.random())].token)}
-					>Spin for one</button
 				>
+					Spin for one
+				</button>
 				<label class="temp" for="{id}-temp">
 					Temperature <span class="mono">{temperature.toFixed(1)}</span>
 				</label>

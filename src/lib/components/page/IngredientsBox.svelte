@@ -13,9 +13,9 @@
 		<ul>
 			{#each chapters as chapter (chapter.slug)}
 				<li>
-					<a href={resolve('/[chapter]', { chapter: chapter.slug })}
-						>{label(chapter.slug)}. {chapter.title}</a
-					>
+					<a href={resolve('/[chapter]', { chapter: chapter.slug })}>
+						{label(chapter.slug)}. {chapter.title}
+					</a>
 				</li>
 			{/each}
 		</ul>

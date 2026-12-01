@@ -72,8 +72,8 @@
 				bind:value={guard}
 			/>
 
-			<ScrollBox label="What the agent did" maxHeight="28rem"
-				><ol class="log">
+			<ScrollBox label="What the agent did" maxHeight="28rem">
+				<ol class="log">
 					{#each v.steps as s, i (i)}
 						<li>
 							{#if s.call}
@@ -83,8 +83,8 @@
 							{/if}
 						</li>
 					{/each}
-				</ol></ScrollBox
-			>
+				</ol>
+			</ScrollBox>
 			<p class="stopped">{v.stopped}</p>
 
 			<div class="files" aria-live="polite">
