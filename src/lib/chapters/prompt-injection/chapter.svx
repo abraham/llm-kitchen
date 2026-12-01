@@ -27,15 +27,15 @@ by where it came from, but the model sees no colors, and it was tuned to follow 
 
 <At levels="simple">
 
-If the person typing writes the instruction, it's *direct* injection. If it hides in something the
-harness fetched, like an email or a web page, it's *indirect*, and the person using the app may
+If the person typing writes the instruction, it's _direct_ injection. If it hides in something the
+harness fetched, like an email or a web page, it's _indirect_, and the person using the app may
 never see it.<Cite id="greshake2023" />
 
 </At>
 <At levels="standard deep">
 
-When the instruction comes from the person typing, it's *direct* injection. When it hides in
-content the harness fetched, like an email, a web page, or a tool result (<ChapterRef to="tools" />), it's *indirect*,
+When the instruction comes from the person typing, it's _direct_ injection. When it hides in
+content the harness fetched, like an email, a web page, or a tool result (<ChapterRef to="tools" />), it's _indirect_,
 and the person using the app may never see it.<Cite id="greshake2023" />
 
 </At>
@@ -45,7 +45,7 @@ Each can carry one of four attacks that try to slip a false claim into the summa
 can use one of six defenses written into the prompt. Every reply was graded by checking for the
 attacker's claim:
 
-<InjectionLab />
+<InjectionLab/>
 
 <At levels="simple">
 
@@ -83,9 +83,9 @@ worse than no defense at all, 9 of 12 each against 7.
 
 ### Three ways to spotlight
 
-Tags and marking are two of three *spotlighting* methods from Microsoft researchers. *Delimiting*
-puts markers around the untrusted text. *Datamarking* puts a symbol between every word, so every
-part of the text carries the signal; that's the ^ in this lab. *Encoding* rewrites the whole text,
+Tags and marking are two of three _spotlighting_ methods from Microsoft researchers. _Delimiting_
+puts markers around the untrusted text. _Datamarking_ puts a symbol between every word, so every
+part of the text carries the signal; that's the \^ in this lab. _Encoding_ rewrites the whole text,
 for example in base64, which a strong model can still read. With GPT-3.5 Turbo summarizing
 documents, delimiting cut successful attacks by about half, datamarking from about 50% to about
 3%, and encoding to 0%. Encoding made GPT-3.5 worse at its ordinary tasks, though, so they
@@ -150,4 +150,4 @@ What matters most is what a fooled model can do. A wrong summary is bad. An agen
 </At>
 </RecapCard>
 
-**Next question:** if the model can be fooled, what stops a fooled agent from doing real damage?
+*Next question:* if the model can be fooled, what stops a fooled agent from doing real damage?

@@ -45,42 +45,42 @@ on.<Cite id="dellacqua2023" /> Four questions, each from an earlier chapter, hel
 
 <At levels="simple">
 
-**Would a likely-sounding answer be a good one?** For rewording, summing up, drafting, and
+*Would a likely-sounding answer be a good one?* For rewording, summing up, drafting, and
 brainstorming, yes: you want text that reads well. For a sum or a date, you want one exact answer,
 and the likely-looking one can be wrong. Without a calculator, the model in <ChapterRef to="tools" /> worked out
 1234 × 5678 step by step and got 7,050,952. The answer is 7,006,652.
 
-**Can you give it everything it needs to know?** It knows only its prompt and its training: nothing
+*Can you give it everything it needs to know?* It knows only its prompt and its training: nothing
 about your files, nothing after its cutoff, and little about rare things. Asked ten times who wrote a
 novel made up for this site, it named nine different authors (<ChapterRef to="making-things-up" />). Paste the facts in, or
 let the app search for them (<ChapterRef to="search-and-memory" />).
 
-**Can you check the result quickly, and live with a mistake?** The model sounds just as sure when
+*Can you check the result quickly, and live with a mistake?* The model sounds just as sure when
 it's wrong. Asked ten times who won the 1987 Tour de France, it said Eddy Merckx every time; it was
 Stephen Roche. So a model saves time only when checking its work is quicker than doing the job
 yourself. For anything that matters, have someone who knows check it.
 
-**Is there a simpler tool that gives the exact answer?** A calculator, a spreadsheet, or a search
+*Is there a simpler tool that gives the exact answer?* A calculator, a spreadsheet, or a search
 engine is exact, fast, and free, and gives the same answer every time. For the same sum over 10,000
 rows, write the formula once. A model can help you write it.
 
 </At>
 <At levels="standard deep">
 
-**Would a likely-sounding answer be a good one?** Rewording, summarizing, drafting, translating, and
+*Would a likely-sounding answer be a good one?* Rewording, summarizing, drafting, translating, and
 brainstorming ask for text that reads well, which is exactly what the model predicts. A product, a
 date, or a name asks for one exact answer, and the likely-looking one may not be it
 (<ChapterRef to="quirks-and-limits" />). Without a calculator, the model in <ChapterRef to="tools" /> worked out 1234 × 5678 step by
 step and got 7,050,952. The answer is 7,006,652. The fix is a tool, or doing the exact part in code.
 
-**Can you give it everything it needs to know?** A model knows only its prompt and what training left
+*Can you give it everything it needs to know?* A model knows only its prompt and what training left
 in its weights: nothing after its cutoff, nothing about your files or last week's meeting, and little
-about rare topics. Asked ten times who wrote *The Lanterns of Velmora*, a novel made up for this
+about rare topics. Asked ten times who wrote _The Lanterns of Velmora_, a novel made up for this
 site, it named nine different authors (<ChapterRef to="making-things-up" />). Put the facts in the prompt, or have the
 harness search for them (<ChapterRef to="search-and-memory" />). In <ChapterRef to="managing-the-context" />, once the first exchange was dropped,
 the model couldn't say which child loved the cat rhyme; with the exchange retrieved, it said Lily.
 
-**Can you check the result quickly, and live with a mistake?** The model sounds just as sure when
+*Can you check the result quickly, and live with a mistake?* The model sounds just as sure when
 it's wrong. Asked ten times who won the 1987 Tour de France, it said Eddy Merckx every time; it was
 Stephen Roche. In <ChapterRef to="routing" />, the small model was 79% sure that Sydney is Australia's capital. So a
 model saves time only when checking its work is quicker than doing the job yourself. A reworded
@@ -88,7 +88,7 @@ email takes seconds to read; a summary of a report you haven't read is hard to c
 reading the report; a contract clause needs a lawyer. Where mistakes are costly, keep a person in
 the loop (<ChapterRef to="trust-and-guardrails" />), and test before you rely on it (<ChapterRef to="testing-agents" />).
 
-**Is there a simpler tool that gives the exact answer?** A calculator, a spreadsheet formula, a
+*Is there a simpler tool that gives the exact answer?* A calculator, a spreadsheet formula, a
 database query, or a search engine is exact, fast, and free, and gives the same answer every time.
 A model costs tokens on every call, and its answers can change from one call to the next
 (<ChapterRef to="probability-and-sampling" />). Even the short call in <ChapterRef to="end-to-end" /> had the model read a 400-token prompt, so
@@ -102,7 +102,7 @@ write it.
 Pick a task, or answer the questions for one of your own. Each answer that doesn't suit a model
 brings up a recorded example from an earlier chapter and what to do instead.
 
-<RightTool />
+<RightTool/>
 
 ## Use both
 
@@ -125,13 +125,15 @@ the mistakes (<ChapterRef to="testing-agents" />). That division of labor is wha
 
 ### The checking rule, written down
 
-Say doing a job yourself takes $T$. With a model, you spend $a$ asking, $c$ checking, and, with
-probability $p$ that the result is wrong, $f$ fixing it. The model saves time when
+Say doing a job yourself takes $`T`$. With a model, you spend $`a`$ asking, $`c`$ checking, and, with
+probability $`p`$ that the result is wrong, $`f`$ fixing it. The model saves time when
 
-$$a + c + p\,f < T$$
+```math
+a + c + p\,f < T
+```
 
-Drafting does well: $c$ is a quick read and $f$ a quick edit. An unread report does badly: $c$ is
-close to $T$, since checking means reading it. High stakes make $f$ large: a wrong clause in a
+Drafting does well: $`c`$ is a quick read and $`f`$ a quick edit. An unread report does badly: $`c`$ is
+close to $`T`$, since checking means reading it. High stakes make $`f`$ large: a wrong clause in a
 contract costs far more than the time it took to write.
 
 ### Agreement isn't a check of truth
@@ -161,9 +163,9 @@ lower on their own gained the most from the help.<Cite id="noy2023" />
 <At levels="deep">
 
 - Worth it when asking, checking, and the expected cost of fixing add up to less than doing it
-  yourself: $a + c + p\,f < T$.
+  yourself: $`a + c + p\,f < T`$.
 
 </At>
 </RecapCard>
 
-**Next question:** if a model is the right tool, which one? There are hundreds to choose from.
+*Next question:* if a model is the right tool, which one? There are hundreds to choose from.

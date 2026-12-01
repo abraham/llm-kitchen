@@ -22,8 +22,8 @@ that almost every modern LLM uses, GPT-2 included.<Cite id="vaswani2017" />
 <At levels="simple">
 
 How does a token decide where to shine? Each token makes three things from its numbers, using
-weights learned in training: a **query** (what it's looking for), a **key** (what it has to offer),
-and a **value** (what it passes on). Where one token's query matches another token's key well, the
+weights learned in training: a *query* (what it's looking for), a *key* (what it has to offer),
+and a *value* (what it passes on). Where one token's query matches another token's key well, the
 spotlight shines brighter. Each token then takes in a blend of the values, mostly from the tokens
 it lights up most.
 
@@ -33,9 +33,9 @@ it lights up most.
 How does a token decide where to shine? Each token's vector is turned into three new vectors, using
 weights learned in training:
 
-- a **query**: what this token is looking for,
-- a **key**: what this token has to offer, to anyone looking,
-- a **value**: what this token passes on if it gets picked.
+- a *query*: what this token is looking for,
+- a *key*: what this token has to offer, to anyone looking,
+- a *value*: what this token passes on if it gets picked.
 
 To score how relevant one token is to another, multiply the first token's query with the second
 token's key, number by number, and add up the results. When the two vectors point in similar
@@ -47,7 +47,7 @@ token takes a weighted blend of the values.
 
 Step through it with made-up numbers:
 
-<QKVExplainer />
+<QKVExplainer/>
 
 Notice the blank cells: a token can't look at tokens that come after it. When the model is
 predicting the next word, those words don't exist yet.
@@ -58,29 +58,29 @@ predicting the next word, those words don't exist yet.
 
 Written out for every token at once, one attention head computes
 
-$$
+```math
 \operatorname{Attention}(Q, K, V) = \operatorname{softmax}\!\left(\frac{Q K^{\top}}{\sqrt{d_k}} + M\right) V
-$$
+```
 
-Each row of $Q$, $K$, and $V$ is one token's query, key, or value. They come from the token vectors
-$X$, one row per token, times three learned weight matrices: $Q = X W_Q$, $K = X W_K$, and
-$V = X W_V$. $Q K^{\top}$ is the grid of scores, every query times every key. $d_k$ is the number
-of values in each key, and $\sqrt{d_k}$ is the fixed number the scores are divided by. $M$ is the
-mask: 0 where a token may look, and $-\infty$ where it would look ahead, which softmax turns into a
+Each row of $`Q`$, $`K`$, and $`V`$ is one token's query, key, or value. They come from the token vectors
+$`X`$, one row per token, times three learned weight matrices: $`Q = X W_Q`$, $`K = X W_K`$, and
+$`V = X W_V`$. $`Q K^{\top}`$ is the grid of scores, every query times every key. $`d_k`$ is the number
+of values in each key, and $`\sqrt{d_k}`$ is the fixed number the scores are divided by. $`M`$ is the
+mask: 0 where a token may look, and $`-\infty`$ where it would look ahead, which softmax turns into a
 weight of exactly 0. Softmax runs along each row, so each token's weights add up to 1.<Cite id="vaswani2017" />
 
 In GPT-2, each token vector has 768 numbers and each layer has 12 heads, so each head works with
-$d_k = 768 / 12 = 64$ numbers, and the scores are divided by $\sqrt{64} = 8$. The 12 heads' outputs
+$`d_k = 768 / 12 = 64`$ numbers, and the scores are divided by $`\sqrt{64} = 8`$. The 12 heads' outputs
 are put side by side, back to 768 numbers, and multiplied by one more learned matrix,
-$W_O$.<Cite id="vaswani2017" /> Unlike the toy, GPT-2 also normalizes the token vectors before they
+$`W_O`$.<Cite id="vaswani2017" /> Unlike the toy, GPT-2 also normalizes the token vectors before they
 go in (more in the next chapter).<Cite id="radford2019" />
 
 The grid has a cell for every pair of tokens, so it grows with the square of the text's length.
-With the mask, $n$ tokens need
+With the mask, $`n`$ tokens need
 
-$$
+```math
 \frac{n(n+1)}{2}
-$$
+```
 
 scores in each head: 524,800 for a full window of 1,024 tokens, in each of GPT-2's 144 heads.
 
@@ -120,25 +120,25 @@ far apart they are.<Cite id="su2024" /><Cite id="grattafiori2024" />
 
 In symbols, GPT-2's first layer starts each token from
 
-$$
+```math
 x_i = e_{t_i} + p_i
-$$
+```
 
-where $i$ is the token's place in the text, $t_i$ is its token ID, $e_{t_i}$ is that token's row in
-the 50,257 × 768 table of token vectors, and $p_i$ is row $i$ of the 1,024 × 768 table of position
+where $`i`$ is the token's place in the text, $`t_i`$ is its token ID, $`e_{t_i}`$ is that token's row in
+the 50,257 × 768 table of token vectors, and $`p_i`$ is row $`i`$ of the 1,024 × 768 table of position
 vectors.
 
 Rotary position embedding, the method Llama 3 uses, works on the queries and keys instead. It
-splits each one into pairs of numbers and turns pair $j$ of the token in place $m$ by the angle
-$m\,\theta_j$, with
+splits each one into pairs of numbers and turns pair $`j`$ of the token in place $`m`$ by the angle
+$`m\,\theta_j`$, with
 
-$$
+```math
 \theta_j = b^{-2j/d}
-$$
+```
 
-where $d$ is the length of the query and $b$ is a fixed base. When the query in place $m$ meets the
-key in place $n$, the two turns partly cancel, and the score depends on the places only through the
-distance between them, $m - n$.<Cite id="su2024" /> The original paper used $b = 10{,}000$; Llama 3
+where $`d`$ is the length of the query and $`b`$ is a fixed base. When the query in place $`m`$ meets the
+key in place $`n`$, the two turns partly cancel, and the score depends on the places only through the
+distance between them, $`m - n`$.<Cite id="su2024" /> The original paper used $`b = 10{,}000`$; Llama 3
 raised it to 500,000 to handle longer texts.<Cite id="grattafiori2024" />
 
 </At>
@@ -148,17 +148,17 @@ raised it to 500,000 to handle longer texts.<Cite id="grattafiori2024" />
 Here are attention patterns recorded from GPT-2. Each line runs from the word doing the looking
 (right) to an earlier word (left); thicker lines mean more attention.
 
-<AttentionViewer />
+<AttentionViewer/>
 
 Some patterns are surprisingly readable:
 
-- **Who gets the drink?** In "When Mary and John went to the store, John gave a drink to", GPT-2
-  predicts " Mary" next. Layer 9, head 9 looks from the last word back at "Mary" far more than at
+- *Who gets the drink?* In "When Mary and John went to the store, John gave a drink to", GPT-2
+  predicts “ Mary” next. Layer 9, head 9 looks from the last word back at "Mary" far more than at
   either "John" (the pull toward "When" is explained below).
   Researchers who took this behavior apart found a small set of heads, including 9.6 and 9.9, that
   find the right name and copy it forward.<Cite id="wang2022" />
-- **Whose fleece?** In the nursery rhyme, layer 9, head 0 looks from "its" back to "lamb".
-- **What was too big?** The same head looks from "it" mostly to "suitcase", in *both* versions of
+- *Whose fleece?* In the nursery rhyme, layer 9, head 0 looks from "its" back to "lamb".
+- *What was too big?* The same head looks from "it" mostly to "suitcase", in _both_ versions of
   the trophy sentence. That isn't a mistake in the viewer: "big" and "small" come after "it", and a
   word can only look back. The model has to sort out "it" later, at the words after the clue.
 
@@ -218,7 +218,7 @@ above: first the score for every pair, then the mask, then softmax along each ro
 
 </At>
 
-<AttentionGrid />
+<AttentionGrid/>
 
 <At levels="simple">
 
@@ -239,8 +239,8 @@ weight. "When" scores 4.24 and also gets 36%: the resting spot described above.
 </At>
 <At levels="deep">
 
-Since a weight is $e^{s}$ divided by the row's total, two scores that differ by $\Delta$ get
-weights in the ratio $e^{\Delta}$, whatever the rest of the row holds: $e^{4.25 - 3.23} \approx 2.8$,
+Since a weight is $`e^{s}`$ divided by the row's total, two scores that differ by $`\Delta`$ get
+weights in the ratio $`e^{\Delta}`$, whatever the rest of the row holds: $`e^{4.25 - 3.23} \approx 2.8`$,
 and 36% is about 2.8 times 13%.
 
 </At>
@@ -258,9 +258,9 @@ and 36% is about 2.8 times 13%.
 
 <At levels="deep">
 
-- One head computes $\operatorname{softmax}(Q K^{\top} / \sqrt{d_k} + M)\,V$. In GPT-2, $d_k = 64$.
+- One head computes $`\operatorname{softmax}(Q K^{\top} / \sqrt{d_k} + M)\,V`$. In GPT-2, $`d_k = 64`$.
 
 </At>
 </RecapCard>
 
-**Next question:** attention moves information between tokens. How does it fit into a whole model?
+*Next question:* attention moves information between tokens. How does it fit into a whole model?

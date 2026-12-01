@@ -15,7 +15,7 @@ As <ChapterRef to="quirks-and-limits" /> showed, a model can make up a fact and 
 confidently as a true one. Bigger models do it less, but nothing in a reply marks the made-up
 parts. In 2023, two New York lawyers filed a court brief citing six court decisions that ChatGPT
 had invented. When they asked it whether the cases were real, it said they were. The judge fined
-them &#36;5,000.<Cite id="mata2023" />
+them $5,000.<Cite id="mata2023" />
 
 References are a common place for this. Asked for short literature reviews, ChatGPT made up more
 than half of its references, and the newer GPT-4 made up about one in five.<Cite id="walters2023" />
@@ -28,7 +28,7 @@ When it doesn't know an answer, it can still write a confident one: a <GlossaryP
 tuned models do this less often, but nothing in a reply marks which parts are made up. In 2023, two
 New York lawyers filed a court brief citing six decisions that ChatGPT had invented, quotes and
 all. When they asked it whether the cases were real, it said they were. The judge fined them
-&#36;5,000 and ordered them to write to each judge falsely named as an author.<Cite id="mata2023" />
+$5,000 and ordered them to write to each judge falsely named as an author.<Cite id="mata2023" />
 
 References are a common place for this. Two researchers asked ChatGPT for short literature reviews
 on 42 topics and checked all 636 references in them: 55% of those from GPT-3.5 and 18% of those from
@@ -59,7 +59,7 @@ book, a chemist, and a town invented for this chapter.
 
 </At>
 
-<SampleCheck />
+<SampleCheck/>
 
 <At levels="simple">
 
@@ -97,17 +97,17 @@ at temperature 0.
 
 ### Measuring the scatter
 
-The spread can be put in one number: the entropy of the answers. If $n_i$ of the $N$ samples give
-answer $i$,
+The spread can be put in one number: the entropy of the answers. If $`n_i`$ of the $`N`$ samples give
+answer $`i`$,
 
-$$
+```math
 H = -\sum_i \frac{n_i}{N} \ln \frac{n_i}{N}
-$$
+```
 
-which is 0 when all ten agree and $\ln 10 \approx 2.30$ when all ten differ. The invented book
+which is 0 when all ten agree and $`\ln 10 \approx 2.30`$ when all ten differ. The invented book
 scores 2.16; the 1995 Nobel Prize, with 6 votes for Saul Bellow, 3 for Svetlana Alexievich, and 1
 for "Aleksievich", scores 0.90. Counting the two spellings as one answer brings it down to 0.67.
-*Semantic entropy* does exactly that: it groups the samples by meaning, using a second model to
+_Semantic entropy_ does exactly that: it groups the samples by meaning, using a second model to
 judge whether two answers say the same thing, before taking the entropy.<Cite id="kuhn2023" /> The
 widget only groups answers that match word for word.
 
@@ -166,17 +166,17 @@ mistakes below "I don't know", and to say so in the instructions.
 
 ### Where guessing stops paying
 
-Their proposal tells the model: answer only if you are more than $t$ confident, since a mistake
-costs $t/(1-t)$ points, a right answer earns 1, and "I don't know" earns 0. If the model's chance
-of being right is $p$, answering is worth
+Their proposal tells the model: answer only if you are more than $`t`$ confident, since a mistake
+costs $`t/(1-t)`$ points, a right answer earns 1, and "I don't know" earns 0. If the model's chance
+of being right is $`p`$, answering is worth
 
-$$
+```math
 p - (1 - p)\,\frac{t}{1 - t}
-$$
+```
 
-points on average, which is above 0 exactly when $p > t$. With $t = 0.9$ a mistake costs 9 points,
+points on average, which is above 0 exactly when $`p > t`$. With $`t = 0.9`$ a mistake costs 9 points,
 so only an answer that is more than 90% likely to be right is worth giving. Ordinary exam grading
-is $t = 0$, where any guess beats "I don't know".<Cite id="kalai2025" />
+is $`t = 0`$, where any guess beats "I don't know".<Cite id="kalai2025" />
 
 They give a bound for training too. For facts with no pattern to them, like people's birthdays, a
 base model should be expected to get at least as large a share wrong as the share of those facts
@@ -212,15 +212,15 @@ under a name a model invented, and wait for a person, or an agent running instal
 
 <At levels="simple">
 
-- **Give it the facts.** A model that answers from text put into its prompt
+- *Give it the facts.* A model that answers from text put into its prompt
   (<ChapterRef to="search-and-memory" />) has less to guess. Even so, legal research tools that look
   up cases before answering still made things up 17% to 33% of the time.<Cite id="magesh2024" />
-- **Let it decline**, as the box above does.
-- **Ask more than once** when a wrong answer would be costly.
-- **Check one claim at a time, in a new chat.** A model that has given a wrong answer tends to
+- *Let it decline*, as the box above does.
+- *Ask more than once* when a wrong answer would be costly.
+- *Check one claim at a time, in a new chat.* A model that has given a wrong answer tends to
   defend it with more wrong claims, but asked about each claim on its own, it often spots the
   mistake.<Cite id="zhang2023snowball" />
-- **Check what can be checked**, with code or a person: that a court case exists, that a paper is
+- *Check what can be checked*, with code or a person: that a court case exists, that a paper is
   real, that a package is real.
 
 </At>
@@ -228,20 +228,20 @@ under a name a model invented, and wait for a person, or an agent running instal
 
 No single fix removes the problem, but several help:
 
-- **Put the facts in the prompt.** A model answering from text the harness retrieved
+- *Put the facts in the prompt.* A model answering from text the harness retrieved
   (<ChapterRef to="search-and-memory" />) has less to guess. It still isn't immune: in a
   preregistered study, legal research tools from LexisNexis and Thomson Reuters that retrieve cases
   before answering, some advertised as free of hallucinations, made things up 17% to 33% of the
   time.<Cite id="magesh2024" />
-- **Let it decline**, as the system prompt above does, and when you test it
+- *Let it decline*, as the system prompt above does, and when you test it
   (<ChapterRef to="testing-agents" />), don't score "I don't know" like a wrong answer.
-- **Ask more than once** when a wrong answer would be costly, and treat disagreement as a warning.
+- *Ask more than once* when a wrong answer would be costly, and treat disagreement as a warning.
   Don't turn the temperature down to make answers look consistent.
-- **Check claims one at a time, in a fresh call.** Once a model has committed to a wrong answer, it
+- *Check claims one at a time, in a fresh call.* Once a model has committed to a wrong answer, it
   tends to justify it with more false claims, ones it can recognize as false on their own: shown its
   own wrong claims in a separate session, ChatGPT spotted 67% of them and GPT-4 87%.<Cite id="zhang2023snowball" />
   So an explanation the model writes after its answer defends the answer more than it checks it.
-- **Check what can be checked with code**: that a cited case is in a court database, that a cited
+- *Check what can be checked with code*: that a cited case is in a court database, that a cited
   paper turns up in a library search, that a package is in the registry, that a number matches a
   tool's result (<ChapterRef to="tools" />).
 
@@ -274,12 +274,12 @@ claims one at a time.
 <At levels="deep">
 
 - The entropy of the sampled answers measures the scatter. Answering beats "I don't know" when
-  $p - (1-p)\,t/(1-t) > 0$, that is, when $p > t$.
+  $`p - (1-p)\,t/(1-t) > 0`$, that is, when $`p > t`$.
 - A long answer is scored by the share of its single claims that a source supports.
 
 </At>
 </RecapCard>
 
-**Next question:** a model can mislead you all on its own. But every tool result and every
+*Next question:* a model can mislead you all on its own. But every tool result and every
 helper's summary is text the harness pastes into a prompt: search results, web pages, files. What
 if some of that text gives the model instructions of its own?

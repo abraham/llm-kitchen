@@ -29,7 +29,7 @@ To see it, we recorded a real conversation with a small chat model, Qwen2.5-1.5B
 a simple harness built for this site.<Cite id="qwen2024" /> You typed one short line. Peel back
 the layers to see what the model actually read:
 
-<PromptInspector />
+<PromptInspector/>
 
 <At levels="simple">
 
@@ -111,5 +111,5 @@ chapters ahead look at each job in turn.
 </At>
 </RecapCard>
 
-**Next question:** the harness re-sends the whole conversation on every call. What happens when it
+*Next question:* the harness re-sends the whole conversation on every call. What happens when it
 gets too long to fit?

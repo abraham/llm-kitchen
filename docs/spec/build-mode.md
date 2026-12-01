@@ -112,7 +112,7 @@ workshop/
   code already passes through. So the finished package holds every step's code as written, and
   every snippet comes straight from it.
 - **Snippets:** a step includes code with `<Code file="kitchen/bigram.py" region="count" />`.
-  A remark plugin (`scripts/mdsvex-code.ts`, like `mdsvex-math.ts`) reads the region between
+  An mdsvex parse plugin (`scripts/mdsvex-code.ts`) reads the region between
   `# region count` and `# endregion` at build time and inlines it; a missing file or region fails
   the build. A step that adds a whole file can include it without a region.
 - **Commands:** every step runs as `python -m kitchen <slug>`, keyed by the chapter's slug, never

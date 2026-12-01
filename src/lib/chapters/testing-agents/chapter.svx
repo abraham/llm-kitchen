@@ -12,7 +12,7 @@
 
 <At levels="simple">
 
-When an agent gets a job wrong, its last message rarely says why. So harnesses keep a **trace**: a
+When an agent gets a job wrong, its last message rarely says why. So harnesses keep a *trace*: a
 log of every model call and every tool call in the run, in order. Here are the traces of seven
 runs recorded for earlier chapters, such as <ChapterRef to="tools" /> and <ChapterRef to="trust-and-guardrails" />.
 The darker a number, the bigger that call's prompt.
@@ -21,7 +21,7 @@ The darker a number, the bigger that call's prompt.
 <At levels="standard deep">
 
 When an agent fails, its final message rarely says why. Did it search for the wrong thing, get a
-bad tool result, or follow something it shouldn't have? To find out, harnesses keep a **trace**:
+bad tool result, or follow something it shouldn't have? To find out, harnesses keep a *trace*:
 a record of every model call and tool call in a run, in order, often with how long each took and
 how many tokens it used. Here are the traces of seven runs recorded for earlier chapters, from
 the chapters <ChapterRef to="the-model-is-not-the-product" /> to <ChapterRef to="trust-and-guardrails" />.
@@ -29,7 +29,7 @@ A darker cell means a bigger prompt.
 
 </At>
 
-<RunTrace />
+<RunTrace/>
 
 <At levels="simple">
 
@@ -85,13 +85,13 @@ big: Anthropic started with about 20 tasks drawn from real use, because early ch
 results so much that a few cases showed it.<Cite id="anthropic-multi-agent" />
 
 Where the right answer is known, code can check it: does the answer contain 7006652? For an agent
-that changes things, it can also check the **end state**, what the world looks like afterwards,
+that changes things, it can also check the *end state*, what the world looks like afterwards,
 rather than the exact steps, since an agent may reach the same result by different
 paths.<Cite id="anthropic-multi-agent" /> Are all the user's files still there?
 
 </At>
 
-<TestSet />
+<TestSet/>
 
 <At levels="simple">
 
@@ -187,7 +187,7 @@ check.<Cite id="google-mlcc-datasets" />
 </At>
 <At levels="standard deep">
 
-Public test sets, **benchmarks**, compare agents on the same tasks. GAIA has 466 questions that
+Public test sets, *benchmarks*, compare agents on the same tasks. GAIA has 466 questions that
 are simple for people but need reasoning, web browsing, handling more than text, and tools.
 Its authors found people got 92% right and GPT-4 with plugins 15%.<Cite id="mialon2023gaia" />
 A benchmark says how an agent does on its tasks, with its tools, graded its way. Your own
@@ -211,19 +211,19 @@ refreshes both sets with new examples from time to time.<Cite id="google-mlcc-da
 
 ### Once versus every time
 
-If a task succeeds independently with probability $p$ on each try, the chance it succeeds on all
-of $k$ tries is $p^k$, which falls fast: at $p = 0.6$, one try succeeds 60% of the time but eight
-in a row only $0.6^8 \approx 1.7\%$ of the time. Real tasks vary, some always passing and some
+If a task succeeds independently with probability $`p`$ on each try, the chance it succeeds on all
+of $`k`$ tries is $`p^k`$, which falls fast: at $`p = 0.6`$, one try succeeds 60% of the time but eight
+in a row only $`0.6^8 \approx 1.7\%`$ of the time. Real tasks vary, some always passing and some
 never, which is why τ-bench's measured drop is gentler than that. τ-bench calls this measure
-pass^k. From $n$ tries of a task with $c$ successes it estimates it as
+pass\^k. From $`n`$ tries of a task with $`c`$ successes it estimates it as
 
-$$
+```math
 \text{pass}^k = \frac{\binom{c}{k}}{\binom{n}{k}},
-$$
+```
 
-averaged over tasks: the chance that $k$ tries picked from the $n$ are all
+averaged over tasks: the chance that $`k`$ tries picked from the $`n`$ are all
 successes.<Cite id="yao2024taubench" /> It is the opposite of pass@k, the chance that at least one
-of $k$ tries succeeds, which suits tasks where a test can pick out the good try, like code with
+of $`k`$ tries succeeds, which suits tasks where a test can pick out the good try, like code with
 unit tests.
 
 </At>
@@ -243,9 +243,9 @@ unit tests.
 
 <At levels="deep">
 
-- If each try succeeds with chance $p$, all of $k$ tries do with chance $p^k$.
+- If each try succeeds with chance $`p`$, all of $`k`$ tries do with chance $`p^k`$.
 
 </At>
 </RecapCard>
 
-**Next question:** GPT-2 is one kind of model. What other kinds are built from the same pieces?
+*Next question:* GPT-2 is one kind of model. What other kinds are built from the same pieces?

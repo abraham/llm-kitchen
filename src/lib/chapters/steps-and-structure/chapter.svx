@@ -57,7 +57,7 @@ word problems from 17.7% to 78.7%.<Cite id="kojima2022" />
 
 Here are the puzzles from <ChapterRef to="reasoning-models" />, put to Qwen2.5-1.5B-Instruct with three different endings:
 
-<StepsTally />
+<StepsTally/>
 
 <At levels="simple">
 
@@ -82,7 +82,7 @@ without the reasoning holding up.
 
 The three endings got different puzzles wrong, and every puzzle was right under at least one of
 them. Taking the answer that most of the three replies agree on would have scored 5 of 6. That's a
-rough version of *self-consistency*: sample several chains of thought for the same prompt and keep
+rough version of _self-consistency_: sample several chains of thought for the same prompt and keep
 the most common final answer. On a set of grade-school math problems it raised a large model's
 accuracy by 17.9 points over a single greedy chain. The idea is that a hard problem has many
 paths to its one right answer, while wrong paths tend to end in different places.<Cite id="wang2023" />
@@ -133,4 +133,4 @@ tokens by their probabilities, right or wrong.
 </At>
 </RecapCard>
 
-**Next question:** if wording matters this much, how much can harmless changes move the answer?
+*Next question:* if wording matters this much, how much can harmless changes move the answer?

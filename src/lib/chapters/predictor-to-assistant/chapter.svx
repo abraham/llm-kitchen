@@ -29,7 +29,7 @@ by the Qwen2.5 chat models:<Cite id="qwen2024" />
 
 </At>
 
-<ChatTemplate />
+<ChatTemplate/>
 
 <At levels="simple">
 
@@ -50,7 +50,7 @@ from <ChapterRef to="generating-text" /> and shows the reply.
 Here are the same prompts given to three models: GPT-2; Qwen2.5-0.5B, a small base model from 2024;
 and Qwen2.5-0.5B-Instruct, the same model after tuning it to be an assistant.
 
-<BaseVsInstruct />
+<BaseVsInstruct/>
 
 <At levels="simple">
 
@@ -63,13 +63,13 @@ chat format.
 
 A few things to notice:
 
-- **Base models continue text.** Asked how to boil an egg, the Qwen base model writes another
+- *Base models continue text.* Asked how to boil an egg, the Qwen base model writes another
   question and a multiple-choice quiz, the way that question might continue on a web page. GPT-2
   repeats itself.
-- **Modern base models already know a lot.** The Qwen base model answers the capital question and
+- *Modern base models already know a lot.* The Qwen base model answers the capital question and
   writes a haiku. On the web, a question is often followed by its answer, so an answer is a likely
   continuation.
-- **The format matters.** The tuned model, given the bare question without its chat template,
+- *The format matters.* The tuned model, given the bare question without its chat template,
   answers and then keeps going: about checking the answer with Python code, or with a stray line of
   its own template. In its chat format, it answers and stops.
 
@@ -80,7 +80,7 @@ A few things to notice:
 Turning a base model into an assistant usually takes two more rounds of training, after the long
 first one. Step through them:
 
-<TrainingStages />
+<TrainingStages/>
 
 <At levels="simple">
 
@@ -102,23 +102,23 @@ prefer answers that agree with them, so the model learns that too (<ChapterRef t
 ### The three stages, written down
 
 The second stage is the same next-token loss as pretraining, counted only on the example answers.
-The third trains a **reward model** $r$ to score an answer $y$ to a prompt $x$, from pairs where
-people preferred $y_w$ over $y_l$:
+The third trains a *reward model* $`r`$ to score an answer $`y`$ to a prompt $`x`$, from pairs where
+people preferred $`y_w`$ over $`y_l`$:
 
-$$
+```math
 L_{\text{reward}} = -\log \sigma\!\left(r(x, y_w) - r(x, y_l)\right)
-$$
+```
 
-where $\sigma(z) = 1 / (1 + e^{-z})$ turns the gap between the two scores into a chance. The loss
+where $`\sigma(z) = 1 / (1 + e^{-z})`$ turns the gap between the two scores into a chance. The loss
 is small when the preferred answer scores clearly higher. Then the assistant itself is trained to
 earn high scores without drifting far from the tuned model it started as:
 
-$$
+```math
 \text{maximize} \quad r(x, y) - \beta \, \log \frac{\pi(y \mid x)}{\pi_{\text{SFT}}(y \mid x)}
-$$
+```
 
-where $\pi$ is the model being trained, $\pi_{\text{SFT}}$ is the model after the second stage, and
-$\beta$ sets how far it may drift. Without that last term, the model learns to please the reward
+where $`\pi`$ is the model being trained, $`\pi_{\text{SFT}}`$ is the model after the second stage, and
+$`\beta`$ sets how far it may drift. Without that last term, the model learns to please the reward
 model in ways people wouldn't.<Cite id="ouyang2022" />
 
 </At>
@@ -140,14 +140,14 @@ any job, not only chat. <GlossaryPopover term="fine-tuning">Fine-tuning</Glossar
 your own examples, such as support questions with the replies you'd want, teaches it your task,
 format, and wording. Two tricks make it cheaper:
 
-- **Train a small add-on.** Changing every weight of a big model takes memory for all of them and a
+- *Train a small add-on.* Changing every weight of a big model takes memory for all of them and a
   full copy of the model for each job. <GlossaryPopover term="lora">LoRA</GlossaryPopover> leaves
   the weights alone and trains two thin tables next to some of the big tables of weights; their
   product is added to the big table. GPT-2 small turns a token's vector into its query with a
   768 × 768 table: 589,824 weights. Two thin tables, 768 × 8 and 8 × 768, hold 12,288 numbers,
   about 2% as many. On GPT-3, LoRA trained 10,000 times fewer numbers than changing every weight,
   needed a third of the memory, and did about as well.<Cite id="hu2022" />
-- **Learn from a bigger model.** <GlossaryPopover term="distillation">Distillation</GlossaryPopover>
+- *Learn from a bigger model.* <GlossaryPopover term="distillation">Distillation</GlossaryPopover>
   trains a small model, the student, to copy a big one, the teacher. The student can learn from the
   teacher's whole list of probabilities (<ChapterRef to="probability-and-sampling" />), not just from which token came next,
   so it also learns which other answers were nearly right.<Cite id="hinton2015" />
@@ -155,24 +155,24 @@ format, and wording. Two tricks make it cheaper:
 </At>
 <At levels="deep">
 
-In symbols, LoRA replaces a frozen table $W$ (here $d \times d$) with
+In symbols, LoRA replaces a frozen table $`W`$ (here $`d \times d`$) with
 
-$$
+```math
 W' = W + \frac{\alpha}{r} B A
-$$
+```
 
-where $B$ is $d \times r$, $A$ is $r \times d$, $r$ is the small rank (8 above), and $\alpha$ is a
-fixed scale. Only $A$ and $B$ are trained. $B$ starts at all zeros, so training starts from exactly
+where $`B`$ is $`d \times r`$, $`A`$ is $`r \times d`$, $`r`$ is the small rank (8 above), and $`\alpha`$ is a
+fixed scale. Only $`A`$ and $`B`$ are trained. $`B`$ starts at all zeros, so training starts from exactly
 the original model.<Cite id="hu2022" />
 
-Distillation softens both models' probabilities with a temperature $T$ above 1, so the near misses
-show, and trains the student's $q^{(T)}$ to match the teacher's $p^{(T)}$:
+Distillation softens both models' probabilities with a temperature $`T`$ above 1, so the near misses
+show, and trains the student's $`q^{(T)}`$ to match the teacher's $`p^{(T)}`$:
 
-$$
+```math
 L = -T^2 \sum_{i} p_i^{(T)} \log q_i^{(T)}
-$$
+```
 
-where the $T^2$ keeps the slopes at the same size whatever $T$ is.<Cite id="hinton2015" />
+where the $`T^2`$ keeps the slopes at the same size whatever $`T`$ is.<Cite id="hinton2015" />
 
 </At>
 
@@ -187,10 +187,10 @@ where the $T^2$ keeps the slopes at the same size whatever $T$ is.<Cite id="hint
 
 <At levels="deep">
 
-- Preference tuning trains a reward model with $-\log \sigma(r_w - r_l)$; LoRA adds a trained
-  $BA$ to a frozen $W$.
+- Preference tuning trains a reward model with $`-\log \sigma(r_w - r_l)`$; LoRA adds a trained
+  $`BA`$ to a frozen $`W`$.
 
 </At>
 </RecapCard>
 
-**Next question:** even tuned assistants sometimes make things up or trip over simple questions. Why?
+*Next question:* even tuned assistants sometimes make things up or trip over simple questions. Why?

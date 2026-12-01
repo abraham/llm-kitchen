@@ -32,7 +32,7 @@ to be followed. But what kind of instructions help?
 Here is Qwen2.5-1.5B-Instruct answering the same question under three system prompts. The
 highlighted part is the only text that changes:
 
-<SystemPrompts />
+<SystemPrompts/>
 
 ## Specific beats grand
 
@@ -91,7 +91,7 @@ the list at a different rule, so every rule comes both early and late:
 
 </At>
 
-<RuleCount />
+<RuleCount/>
 
 <At levels="simple">
 
@@ -106,7 +106,7 @@ long list into steps (<ChapterRef to="splitting-the-work" />).
 
 More rules didn't make the model worse at each one: with a single rule it kept it in 7 of the 12
 notes, and with ten it kept 88 of 120, about three in four. What fell is the chance that a note
-kept *every* rule: 7 of 12 with one rule, 3 with four, 1 with eight, and none with ten. The misses
+kept _every_ rule: 7 of 12 with one rule, 3 with four, 1 with eight, and none with ten. The misses
 were mostly in rules that fight the model's habits, like using no "the" or adding a question, and
 they came from all over the list. A benchmark of 500 rules found that much larger models slip too
 as rules pile up: the best of 20 kept only 68% at the full 500, and models favored rules near the
@@ -118,15 +118,15 @@ time, and it often works better split into steps (<ChapterRef to="splitting-the-
 
 ### Why "all of them" falls so fast
 
-If each rule is kept with chance $p$, and the rules are kept or missed independently, all $k$ are
+If each rule is kept with chance $`p`$, and the rules are kept or missed independently, all $`k`$ are
 kept with chance
 
-$$
+```math
 p^k
-$$
+```
 
-With $p = 88/120 \approx 0.73$, ten rules give $0.73^{10} \approx 4\%$: about half a note in 12, and
-the recording got none. A rule that's kept 90% of the time still leaves only $0.9^{10} \approx 35\%$
+With $`p = 88/120 \approx 0.73`$, ten rules give $`0.73^{10} \approx 4\%`$: about half a note in 12, and
+the recording got none. A rule that's kept 90% of the time still leaves only $`0.9^{10} \approx 35\%`$
 of outputs with all ten right.
 
 </At>
@@ -144,7 +144,7 @@ layers treats the system part differently; any extra weight it gets was learned 
 That's a weakness when other text in the sequence gives orders. OpenAI researchers argued that
 treating system prompts and untrusted text as equals is one of the main things that lets prompt
 injection work (<ChapterRef to="prompt-injection" />). They trained GPT-3.5 on generated examples
-of an *instruction hierarchy*, with system messages ranked above users' and users' above tool
+of an _instruction hierarchy_, with system messages ranked above users' and users' above tool
 outputs, teaching it to ignore lower-ranked instructions that conflict. It became much harder to
 attack, even in ways it hadn't been trained on, while losing little on ordinary
 tasks.<Cite id="wallace2024" />
@@ -166,4 +166,4 @@ tasks.<Cite id="wallace2024" />
 </At>
 </RecapCard>
 
-**Next question:** what about asking the model to work step by step, or to answer in a fixed format?
+*Next question:* what about asking the model to work step by step, or to answer in a fixed format?

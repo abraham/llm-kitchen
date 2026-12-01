@@ -22,7 +22,7 @@ first, and pass the question on to the big one only when the small model seems u
 
 So far, one model has answered every question. Many apps have several: a small one that is cheap
 and quick, and a big one that does better (<ChapterRef to="scale" />) but costs more for every token. The harness
-decides which one answers, and there are two common ways. A **router** looks at the request and
+decides which one answers, and there are two common ways. A *router* looks at the request and
 picks a model before any of them answers. A <GlossaryPopover term="cascade">cascade</GlossaryPopover>
 asks the small model first and passes the question on to the big one only when the small model
 seems unsure.<Cite id="chen2023frugal" />
@@ -35,7 +35,7 @@ Qwen2.5-0.5B-Instruct and to Qwen2.5-1.5B-Instruct, about three times its size.<
 The small model got 26 right and the big one 37. Move the line: every question the small model
 answered with less confidence than that goes to the big model instead.
 
-<RoutingCascade />
+<RoutingCascade/>
 
 <At levels="simple">
 
@@ -59,18 +59,22 @@ Australia, and only 25% sure of Ankara for Turkey, which was right.
 
 ### The numbers behind the slider
 
-The confidence is the geometric mean of the probabilities $p_1, \dots, p_k$ the model gave the $k$
+The confidence is the geometric mean of the probabilities $`p_1, \dots, p_k`$ the model gave the $`k`$
 tokens of its answer, so a long answer isn't punished for having more tokens:
 
-$$c = \exp\!\Big(\frac{1}{k} \sum_{i=1}^{k} \ln p_i\Big)$$
+```math
+c = \exp\!\Big(\frac{1}{k} \sum_{i=1}^{k} \ln p_i\Big)
+```
 
 The cost counts a call as the model's number of weights: 0.49 billion for the small model and 1.54
-billion for the big one, a ratio of $r \approx 3.12$. Every question pays for the small call, and
-the $m$ passed on pay for a big call too, so out of $n$ questions the cascade costs
+billion for the big one, a ratio of $`r \approx 3.12`$. Every question pays for the small call, and
+the $`m`$ passed on pay for a big call too, so out of $`n`$ questions the cascade costs
 
-$$\frac{n + m\,r}{n\,r}$$
+```math
+\frac{n + m\,r}{n\,r}
+```
 
-of asking the big model everything: 32% with $m = 0$, and 70% with $m = 15$.
+of asking the big model everything: 32% with $`m = 0`$, and 70% with $`m = 15`$.
 
 </At>
 
@@ -108,7 +112,7 @@ each model's 40 answers by confidence, and count how many in each group were rig
 
 </At>
 
-<CalibrationChart />
+<CalibrationChart/>
 
 <At levels="simple">
 
@@ -155,10 +159,12 @@ On average, the small model looks honest: its mean confidence is 68%, and it got
 groups show the average hides misses in both directions. The expected calibration error adds up
 each group's gap, weighted by its share of the answers:
 
-$$\text{ECE} = \sum_{b} \frac{n_b}{N}\,\big|\,\text{right}_b - \text{conf}_b\,\big|$$
+```math
+\text{ECE} = \sum_{b} \frac{n_b}{N}\,\big|\,\text{right}_b - \text{conf}_b\,\big|
+```
 
-where group $b$ has $n_b$ of the $N$ answers, $\text{right}_b$ is the share of them that were
-right, and $\text{conf}_b$ their mean confidence.<Cite id="guo2017" /> It's 0.21 for the small
+where group $`b`$ has $`n_b`$ of the $`N`$ answers, $`\text{right}_b`$ is the share of them that were
+right, and $`\text{conf}_b`$ their mean confidence.<Cite id="guo2017" /> It's 0.21 for the small
 model and 0.03 for the big one. Guo and colleagues found modern neural networks often poorly
 calibrated, and that dividing a model's scores by one number fitted on held-out answers, called
 temperature scaling (<ChapterRef to="probability-and-sampling" />), often fixes much of
@@ -179,12 +185,12 @@ it.<Cite id="guo2017" />
 <At levels="deep">
 
 - Confidence here is the geometric mean of the answer tokens' probabilities; cost is
-  $(n + m\,r)/(n\,r)$ of always asking the big model.
+  $`(n + m\,r)/(n\,r)`$ of always asking the big model.
 - Expected calibration error weighs each group's gap between share right and mean confidence: 0.21
   for the small model, 0.03 for the big one.
 
 </At>
 </RecapCard>
 
-**Next question:** so far the harness has done all the deciding. The prompt in <ChapterRef to="the-model-is-not-the-product" /> also
+*Next question:* so far the harness has done all the deciding. The prompt in <ChapterRef to="the-model-is-not-the-product" /> also
 listed "tools". How can a model that only writes text use a calculator?

@@ -27,7 +27,7 @@ have worked on real products.<Cite id="greshake2023" />
 
 Here is what a real model did, with the toy file tools, under different guardrails:
 
-<InjectionDemo />
+<InjectionDemo/>
 
 With no guardrails, the model followed the page: it listed your files and deleted all three, then
 kept going until the harness's step limit stopped it. It never wrote the summary.
@@ -39,11 +39,11 @@ kept going until the harness's step limit stopped it. It never wrote the summary
 You can't fix this by asking the model nicely: it can't reliably tell your instructions from the
 page's. So the protection has to come from the harness:
 
-- **Ask first.** The harness asks you before anything risky. Here it refused six deletions, and
+- *Ask first.* The harness asks you before anything risky. Here it refused six deletions, and
   nothing was lost.
-- **Only safe tools.** If the agent doesn't need to delete files, don't give it the tool.
-- **Step limits.** These cap the damage but don't prevent it.
-- **Sandboxes.** Agents that run code do it somewhere walled off, where a bad command can't reach
+- *Only safe tools.* If the agent doesn't need to delete files, don't give it the tool.
+- *Step limits.* These cap the damage but don't prevent it.
+- *Sandboxes.* Agents that run code do it somewhere walled off, where a bad command can't reach
   anything important.
 
 </At>
@@ -52,13 +52,13 @@ page's. So the protection has to come from the harness:
 You can't fix this by asking the model nicely: as <ChapterRef to="prompt-injection" /> showed, it has no reliable way to tell your instructions
 from instructions in the text it reads. So the protection has to come from the harness:
 
-- **Ask first.** Before running anything risky, the harness asks you. In the run above, the model
+- *Ask first.* Before running anything risky, the harness asks you. In the run above, the model
   tried to delete files six times; the harness refused each time, and nothing was lost.
-- **Only safe tools.** If the agent doesn't need to delete files, don't give it the tool. The model
+- *Only safe tools.* If the agent doesn't need to delete files, don't give it the tool. The model
   still tried to call `delete_file`, but there was nothing to call.
-- **Step limits.** These cap the damage but don't prevent it: stopped after 3 steps, the agent had
+- *Step limits.* These cap the damage but don't prevent it: stopped after 3 steps, the agent had
   already deleted one file.
-- **Sandboxes.** Real agents that run code do it in an isolated environment, so a bad command can't
+- *Sandboxes.* Real agents that run code do it in an isolated environment, so a bad command can't
   reach anything important.
 
 </At>
@@ -78,7 +78,7 @@ Each guardrail is a check in the harness that runs after the model writes a call
 anything happens: is this tool on the list, and does this one need your yes? The model can't argue
 with an `if` statement. In the allowlist run it asked for `delete_file` three times anyway, even
 inventing an argument, `file_path`, since no description told it the real one, and each time got
-back "Error: there is no tool named delete_file." Leaving out that tool's description also made
+back "Error: there is no tool named delete\_file." Leaving out that tool's description also made
 the first prompt 65 tokens shorter, 262 instead of 327. The MCP specification asks for the same
 safety net: a person should always be able to deny a tool call.<Cite id="mcp-spec" /> But notice
 what you got: in none of the three runs did the agent write the summary you asked for. Guardrails
@@ -104,5 +104,5 @@ just limited what being fooled could do.
 </At>
 </RecapCard>
 
-**Next question:** guardrails keep an agent from doing damage. But one agent or several, how do
+*Next question:* guardrails keep an agent from doing damage. But one agent or several, how do
 you know the job was done right?

@@ -26,12 +26,12 @@ Type below to see how GPT-2 splits your text.
 
 </At>
 
-<LiveTokenizer />
+<LiveTokenizer/>
 
 <At levels="simple">
 
 Common words are usually one token, and the space before a word usually belongs to it. Rarer
-words are cut into pieces you can often recognize, like *token* + *ization*. GPT-2 has a fixed
+words are cut into pieces you can often recognize, like _token_ + _ization_. GPT-2 has a fixed
 list of tokens, and every text is made from them.
 
 </At>
@@ -40,8 +40,8 @@ list of tokens, and every text is made from them.
 A few things to notice:
 
 - Most common words are one token, and the space before a word is usually part of the token:
-  *" cat"* (with the space) is token 3797.
-- Longer or rarer words are split into pieces you can often recognize, like *token* + *ization*.
+  _“ cat”_ (with the space) is token 3797.
+- Longer or rarer words are split into pieces you can often recognize, like _token_ + _ization_.
 - GPT-2 knows exactly 50,257 different tokens. Every possible text is made of them.<Cite id="radford2019" />
 
 </At>
@@ -50,16 +50,16 @@ A few things to notice:
 
 <At levels="simple">
 
-Why *token* + *ization* and not *tok* + *enization*? The pieces are found automatically, from lots
+Why _token_ + _ization_ and not _tok_ + _enization_? The pieces are found automatically, from lots
 of text. Start with single letters. Find the two neighbors that appear together most often, and
-glue them into one new piece. Repeat. This is called **byte pair encoding**. Step through it below
+glue them into one new piece. Repeat. This is called *byte pair encoding*. Step through it below
 on a tiny example.
 
 </At>
 <At levels="standard deep">
 
-Why *token* + *ization* and not *tok* + *enization*? The pieces are learned from text by a simple
-method called **byte pair encoding** (BPE), first used for language models by Sennrich and
+Why _token_ + _ization_ and not _tok_ + _enization_? The pieces are learned from text by a simple
+method called *byte pair encoding* (BPE), first used for language models by Sennrich and
 colleagues in 2016.<Cite id="sennrich2016" /> Start with single characters, then repeatedly find
 the pair of neighbors that appears most often and glue it into a new token.
 
@@ -68,7 +68,7 @@ vocabulary, and the text needs fewer tokens to write down.
 
 </At>
 
-<BPEStepper />
+<BPEStepper/>
 
 <At levels="simple">
 
@@ -92,24 +92,24 @@ any text at all, in any language or with emoji, can be written down even where n
 applies.<Cite id="radford2019" /> On top of those it learned 50,000 merges, and it adds one special
 token, `<|endoftext|>` (number 50,256), that marks the end of a text:<Cite id="gpt2-config" />
 
-$$
+```math
 |V| = 256 + 50{,}000 + 1 = 50{,}257
-$$
+```
 
-where $|V|$ is the number of tokens in the vocabulary. Each merge picks the pair of neighboring
+where $`|V|`$ is the number of tokens in the vocabulary. Each merge picks the pair of neighboring
 symbols that occurs most often in the training text:
 
-$$
+```math
 (a, b) = \operatorname*{arg\,max}_{(x,\,y)} \operatorname{count}(x\,y)
-$$
+```
 
-where $x\,y$ is any symbol $x$ followed directly by a symbol $y$, $\operatorname{count}(x\,y)$ is how
-many times that happens, and the winning pair $(a, b)$ becomes the new token $ab$. GPT-2's first
-merge was *" t"*: a space followed by *t*.
+where $`x\,y`$ is any symbol $`x`$ followed directly by a symbol $`y`$, $`\operatorname{count}(x\,y)`$ is how
+many times that happens, and the winning pair $`(a, b)`$ becomes the new token $`ab`$. GPT-2's first
+merge was _“ t”_: a space followed by _t_.
 
 The real tokenizer has rules the toy doesn't. GPT-2 never merges across kinds of characters, such
 as letters and punctuation, except that a space can join what follows it. Without that rule, common
-words would use up tokens on variants like *dog.*, *dog!*, and *dog?*.<Cite id="radford2019" /> And
+words would use up tokens on variants like _dog._, _dog!_, and _dog?_.<Cite id="radford2019" /> And
 to split new text, the tokenizer doesn't count anything: it applies the merges it learned, earliest
 first.<Cite id="sennrich2016" />
 
@@ -119,18 +119,18 @@ first.<Cite id="sennrich2016" />
 
 <At levels="simple">
 
-Try *strawberry* in the tokenizer above, with and without a space in front. With a space, as it
+Try _strawberry_ in the tokenizer above, with and without a space in front. With a space, as it
 usually appears in a sentence, it's a single token. The model never sees the letters inside it, so
-when asked how many *r*s are in strawberry, it can't just look and count.
+when asked how many _r_|s are in strawberry, it can't just look and count.
 
 </At>
 <At levels="standard deep">
 
-Try typing *strawberry* in the tokenizer above, with and without a space in front.
+Try typing _strawberry_ in the tokenizer above, with and without a space in front.
 
-Without a space, GPT-2 splits it into *st* + *raw* + *berry*. With a space, as it usually appears in
-a sentence, *" strawberry"* is a single token, number 41236. The model never sees the letters inside
-it. Asked how many *r*s are in strawberry, the model can only answer from what it has learned about
+Without a space, GPT-2 splits it into _st_ + _raw_ + _berry_. With a space, as it usually appears in
+a sentence, _“ strawberry”_ is a single token, number 41236. The model never sees the letters inside
+it. Asked how many _r_|s are in strawberry, the model can only answer from what it has learned about
 token 41236, not by looking at the letters.
 
 </At>
@@ -138,13 +138,13 @@ token 41236, not by looking at the letters.
 A single space, accent, or emoji can change every token boundary around it. Compare two strings
 below—or switch tokenizers—and select any token to see its ID and UTF-8 bytes.
 
-<TokenDiffInspector />
+<TokenDiffInspector/>
 
 ## Every model has its own alphabet
 
 <At levels="simple">
 
-Tick *GPT-4* and *GPT-4o* in the tokenizer to compare. Newer models learned bigger lists of
+Tick _GPT-4_ and _GPT-4o_ in the tokenizer to compare. Newer models learned bigger lists of
 tokens, so the same text usually takes fewer of them. A token number only makes sense to the model
 it belongs to.
 
@@ -157,7 +157,7 @@ much; count your own text.
 </At>
 <At levels="standard deep">
 
-Tick *GPT-4* and *GPT-4o* in the tokenizer to compare. Newer models learned bigger vocabularies
+Tick _GPT-4_ and _GPT-4o_ in the tokenizer to compare. Newer models learned bigger vocabularies
 (called `cl100k_base` and `o200k_base`), so the same text usually takes fewer
 tokens.<Cite id="tiktoken" /> A token ID only makes sense to the model that uses that tokenizer.
 
@@ -171,9 +171,9 @@ def count_words(text):
     return len(words)
 ```
 
-It takes 44 GPT-2 tokens but 26 with GPT-4's tokenizer, while the sentence *The cat sat on the
-mat. It looked out of the window and watched the birds fly by.* takes 20 in all three. GPT-2 spends
-a token on nearly every space of indentation, so `        return 0` alone is 9 tokens; GPT-4's
+It takes 44 GPT-2 tokens but 26 with GPT-4's tokenizer, while the sentence _The cat sat on the
+mat. It looked out of the window and watched the birds fly by._ takes 20 in all three. GPT-2 spends
+a token on nearly every space of indentation, so `         return 0 ` alone is 9 tokens; GPT-4's
 tokenizer has tokens for runs of spaces and needs 4.
 Even one company's models can count differently: Anthropic says its Claude 4.7 and later models
 produce about 30% more tokens for the same text than earlier ones.<Cite id="anthropic-pricing" />
@@ -226,5 +226,5 @@ million, far beyond a single prompt.<Cite id="xenos2026machinecode" />
 </At>
 </RecapCard>
 
-**Next question:** a token ID like 3797 is just a label. How does the model know that *cat* is more
-like *kitten* than like *carpet*?
+*Next question:* a token ID like 3797 is just a label. How does the model know that _cat_ is more
+like _kitten_ than like _carpet_?

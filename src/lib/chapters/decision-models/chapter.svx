@@ -88,7 +88,7 @@ ones before it.
 Here is the trained model. Choose a score to aim for: the model gets it as its first token, then
 plays one move at a time.
 
-<DecisionGrid />
+<DecisionGrid/>
 
 <At levels="simple">
 
@@ -129,9 +129,11 @@ recorded weights, and a test checks it makes the same moves as the training scri
 
 ### The score still to earn
 
-If $r_t$ is the reward for move $t$, the token before it is what the rest of the run earns,
+If $`r_t`$ is the reward for move $`t`$, the token before it is what the rest of the run earns,
 
-$$\hat R_t = r_t + r_{t+1} + \dots, \qquad \hat R_{t+1} = \hat R_t - r_t$$
+```math
+\hat R_t = r_t + r_{t+1} + \dots, \qquad \hat R_{t+1} = \hat R_t - r_t
+```
 
 so after each move the game subtracts its reward and passes on what's left.<Cite id="chen2021decision" /> Aim for
 12 and every move costs 1, so the tokens go 12, 13, 14, and so on up to 19 at the eighth move. Then
@@ -186,4 +188,4 @@ something can be written as tokens, a transformer can learn to predict it.
 </At>
 </RecapCard>
 
-**Next question:** how do all the pieces fit together?
+*Next question:* how do all the pieces fit together?

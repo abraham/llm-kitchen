@@ -45,16 +45,18 @@ pictures.<Cite id="ho2020" />
 
 ### The noise, written down
 
-The toy adds noise in 50 steps, each a little bigger than the last: the share $\beta_t$ grows from
-0.001 to 0.2. You don't have to add it step by step. With $\bar\alpha_t$ the product of all the
-$(1 - \beta)$s up to step $t$, the point after $t$ steps is
+The toy adds noise in 50 steps, each a little bigger than the last: the share $`\beta_t`$ grows from
+0.001 to 0.2. You don't have to add it step by step. With $`\bar\alpha_t`$ the product of all the
+$`(1 - \beta)`$s up to step $`t`$, the point after $`t`$ steps is
 
-$$x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1 - \bar\alpha_t}\,\varepsilon$$
+```math
+x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1 - \bar\alpha_t}\,\varepsilon
+```
 
-where $x_0$ is the clean point and $\varepsilon$ is fresh random noise.<Cite id="ho2020" /> After all
-50 steps $\bar\alpha$ is about 0.0045, so less than 7% of the original point is left. Training picks
-a random step, makes $x_t$ this way, and scores the network by the squared error between its guess
-and $\varepsilon$.
+where $`x_0`$ is the clean point and $`\varepsilon`$ is fresh random noise.<Cite id="ho2020" /> After all
+50 steps $`\bar\alpha`$ is about 0.0045, so less than 7% of the original point is left. Training picks
+a random step, makes $`x_t`$ this way, and scores the network by the squared error between its guess
+and $`\varepsilon`$.
 
 </At>
 
@@ -76,7 +78,7 @@ each starting from pure noise:
 
 </At>
 
-<DiffusionToy />
+<DiffusionToy/>
 
 Each dot is drawn independently, from its own random start, yet together they land on the shape.
 The network never stored the training dots; it learned which way to nudge a noisy dot to make it
@@ -86,11 +88,13 @@ more like them. Before training, the nudges are random, and painting gives a smu
 
 ### One step back
 
-To paint, each step takes the network's guess $\hat\varepsilon$ and removes the share of it that
-this step would have added, then adds a little fresh noise $\sigma_t z$, none at the very last
+To paint, each step takes the network's guess $`\hat\varepsilon`$ and removes the share of it that
+this step would have added, then adds a little fresh noise $`\sigma_t z`$, none at the very last
 step:
 
-$$x_{t-1} = \frac{1}{\sqrt{1 - \beta_t}}\left(x_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}}\,\hat\varepsilon\right) + \sigma_t z$$
+```math
+x_{t-1} = \frac{1}{\sqrt{1 - \beta_t}}\left(x_t - \frac{\beta_t}{\sqrt{1 - \bar\alpha_t}}\,\hat\varepsilon\right) + \sigma_t z
+```
 
 This is the sampling rule from the paper the toy follows.<Cite id="ho2020" /> Run 50 times, from
 step 50 down to 1, it turns a cloud of random dots into the shape.
@@ -108,7 +112,7 @@ a compressed version of the image and steer each step with your text description
 <At levels="standard deep">
 
 Real image generators do the same thing with far bigger networks and with every pixel's colors
-instead of two numbers. To save work, *latent* diffusion models remove the noise from a compressed
+instead of two numbers. To save work, _latent_ diffusion models remove the noise from a compressed
 version of the image, and they can steer each step with a text description, so the noise becomes
 the picture you asked for.<Cite id="rombach2022" /> The original recipe took 1,000 small steps to
 make one picture;<Cite id="ho2020" /> the toy above uses 50.
@@ -124,11 +128,11 @@ make one picture;<Cite id="ho2020" /> the toy above uses 50.
 
 <At levels="deep">
 
-- $x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1-\bar\alpha_t}\,\varepsilon$ gives any step's noise in one go; painting
+- $`x_t = \sqrt{\bar\alpha_t}\,x_0 + \sqrt{1-\bar\alpha_t}\,\varepsilon`$ gives any step's noise in one go; painting
   removes it one step at a time.
 
 </At>
 </RecapCard>
 
-**Next question:** an agent picks actions by writing text. Could a model predict the actions
+*Next question:* an agent picks actions by writing text. Could a model predict the actions
 directly?

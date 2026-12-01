@@ -15,7 +15,7 @@ then count. An <GlossaryPopover term="agent">agent</GlossaryPopover> handles thi
 the harness calls the model, runs the tool it asks for, adds the result, and calls it again, until
 the model answers without asking for a tool. Step through a real run:
 
-<AgentStepper />
+<AgentStepper/>
 
 <At levels="simple">
 
@@ -53,11 +53,11 @@ Each call also re-reads the whole conversation so far, which grows with every st
 
 This run worked partly because of choices in the harness, not the model:
 
-- **One tool at a time.** The harness stops the model right after its first tool call, so it can't
+- *One tool at a time.* The harness stops the model right after its first tool call, so it can't
   write a second call before seeing the first result.
-- **Instructions.** The system prompt (<ChapterRef to="the-model-is-not-the-product" />) told it to use a tool for counting instead of
+- *Instructions.* The system prompt (<ChapterRef to="the-model-is-not-the-product" />) told it to use a tool for counting instead of
   guessing.
-- **A step limit.** The harness allows at most 8 model calls, so a confused agent can't loop
+- *A step limit.* The harness allows at most 8 model calls, so a confused agent can't loop
   forever. Each call also re-reads the whole growing conversation: here 301, then 394, then 483
   tokens.
 
@@ -67,12 +67,12 @@ This run worked partly because of choices in the harness, not the model:
 ### What the loop costs
 
 Because every call re-reads the whole conversation, the work grows faster than the number of
-steps. If the first prompt is $p_0$ tokens and each step adds about $a$ more, call $k$ (counting
-from 0) reads $p_k = p_0 + k\,a$ tokens, and $K$ calls read
+steps. If the first prompt is $`p_0`$ tokens and each step adds about $`a`$ more, call $`k`$ (counting
+from 0) reads $`p_k = p_0 + k\,a`$ tokens, and $`K`$ calls read
 
-$$
+```math
 \sum_{k=0}^{K-1} p_k = K\,p_0 + a\,\frac{K(K-1)}{2}
-$$
+```
 
 tokens in all, a total that grows with the square of the number of steps. This run read
 301 + 394 + 483 = 1,178 tokens to give one short answer, and each step added about 90.
@@ -92,11 +92,11 @@ When the prompt outgrows its budget, the harness drops, summarizes, or retrieves
 
 <At levels="deep">
 
-- $K$ calls read about $K\,p_0 + a\,K(K-1)/2$ tokens in all: the cost grows with the square of the
+- $`K`$ calls read about $`K\,p_0 + a\,K(K-1)/2`$ tokens in all: the cost grows with the square of the
   steps.
 
 </At>
 </RecapCard>
 
-**Next question:** here the model chose every step. Is a loop like this always the best way to build
+*Next question:* here the model chose every step. Is a loop like this always the best way to build
 an agent?

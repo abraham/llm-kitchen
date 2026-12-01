@@ -19,13 +19,13 @@ drawn; striped cells are negative.)
 </At>
 <At levels="standard deep">
 
-A token ID is just a label: 3797 for *" cat"* says nothing about cats. So the first thing GPT-2 does
+A token ID is just a label: 3797 for _“ cat”_ says nothing about cats. So the first thing GPT-2 does
 with each token is look up a list of 768 numbers for it, called an <GlossaryPopover term="embedding">embedding</GlossaryPopover> or a vector. Step through to see the
 running example become vectors. (Only the first 48 numbers are drawn; striped cells are negative.)
 
 </At>
 
-<TokenToVector />
+<TokenToVector/>
 
 Nobody chose these numbers. They start out random and are adjusted during training, which Part III
 explains. After training, tokens that are used in similar ways end up with similar
@@ -35,14 +35,14 @@ lists.<Cite id="radford2019" />
 
 ### A lookup table
 
-GPT-2 keeps every token's vector in one table, $W_E$, with a row for each of its 50,257 tokens and
-768 columns. Turning token $t$ into its vector $e_t$ just reads row $t$:
+GPT-2 keeps every token's vector in one table, $`W_E`$, with a row for each of its 50,257 tokens and
+768 columns. Turning token $`t`$ into its vector $`e_t`$ just reads row $`t`$:
 
-$$
+```math
 e_t = W_E[t] = \mathbf{1}_t^{\top} W_E
-$$
+```
 
-where $\mathbf{1}_t$ is a list of 50,257 zeros with a single 1 in place $t$. Multiplying by it
+where $`\mathbf{1}_t`$ is a list of 50,257 zeros with a single 1 in place $`t`$. Multiplying by it
 picks out one row, which is why training can adjust the table like any other weights. The table
 holds 50,257 × 768 = 38,597,376 numbers, about 31% of GPT-2 small's 124 million weights, and GPT-2
 uses it twice: at the end of the model, the same table turns the final vector back into a score for
@@ -81,7 +81,7 @@ drag the map (or use the sliders) to turn it and see it from another side.
 
 </At>
 
-<EmbeddingMap />
+<EmbeddingMap/>
 
 <At levels="simple">
 
@@ -101,16 +101,16 @@ numbers.
 
 ### Measuring "nearby"
 
-The neighbors are ranked by **cosine similarity**, which compares the directions of two vectors $a$
-and $b$ and ignores their lengths:
+The neighbors are ranked by *cosine similarity*, which compares the directions of two vectors $`a`$
+and $`b`$ and ignores their lengths:
 
-$$
+```math
 \cos(a, b) = \frac{a \cdot b}{\lVert a \rVert \, \lVert b \rVert}, \qquad a \cdot b = \sum_{i} a_i b_i, \qquad \lVert a \rVert = \sqrt{a \cdot a}
-$$
+```
 
-where $a_i$ is the $i$-th number in $a$. It is 1 when the vectors point the same way, 0 when they
-are at right angles, and −1 when they point opposite ways; *cat* and *kitten* score 0.79. This
-model's vectors all have length 1, so here cosine similarity is just the sum $a \cdot b$.
+where $`a_i`$ is the $`i`$-th number in $`a`$. It is 1 when the vectors point the same way, 0 when they
+are at right angles, and −1 when they point opposite ways; _cat_ and _kitten_ score 0.79. This
+model's vectors all have length 1, so here cosine similarity is just the sum $`a \cdot b`$.
 
 The map comes from principal component analysis: it keeps the three directions along which
 these words' vectors spread out the most, and drops the other 381. Those three directions hold
@@ -122,16 +122,16 @@ only about 18% of the spread, which is why neighbors on the map can mislead.
 
 <At levels="simple">
 
-Tick *Show king − man + woman*. Start at *king*, take away *man*, add *woman*, and the nearest
-word is *queen*. So directions in the space can carry meaning, like the step from *man* to
-*woman*. It doesn't work for every pair of words.<Cite id="mikolov2013" />
+Tick _Show king − man + woman_. Start at _king_, take away _man_, add _woman_, and the nearest
+word is _queen_. So directions in the space can carry meaning, like the step from _man_ to
+_woman_. It doesn't work for every pair of words.<Cite id="mikolov2013" />
 
 </At>
 <At levels="standard deep">
 
-Tick *Show king − man + woman*. Taking the vector for *king*, subtracting *man*, and adding *woman*
-gives a list of numbers whose nearest word on this map, comparing all 384 numbers, is *queen*. That
-works because the step from *man* to *woman* partly lines up with the step from *king* to *queen*:
+Tick _Show king − man + woman_. Taking the vector for _king_, subtracting _man_, and adding _woman_
+gives a list of numbers whose nearest word on this map, comparing all 384 numbers, is _queen_. That
+works because the step from _man_ to _woman_ partly lines up with the step from _king_ to _queen_:
 the two are about 75° apart in all 384 numbers, where parallel would be 0°. That's still closer
 than most steps between these words. So don't expect parallel arrows on the map; their angle
 changes as you turn it.
@@ -145,13 +145,13 @@ directions in the space can carry meaning.
 
 In vectors, the search finds the word whose vector is most similar to
 
-$$
+```math
 v_{\text{king}} - v_{\text{man}} + v_{\text{woman}}
-$$
+```
 
-by cosine similarity, where $v_x$ is the vector for word $x$.<Cite id="mikolov2013" /> The search
-skips the three words that went in. Counted with them, the nearest word is *king* itself, at 0.63
-against 0.58 for *queen*: the sum lands close to where it started, and *queen* is only the best of
+by cosine similarity, where $`v_x`$ is the vector for word $`x`$.<Cite id="mikolov2013" /> The search
+skips the three words that went in. Counted with them, the nearest word is _king_ itself, at 0.63
+against 0.58 for _queen_: the sum lands close to where it started, and _queen_ is only the best of
 the rest.
 
 </At>
@@ -160,7 +160,7 @@ the rest.
 
 - Each token is turned into a vector: a list of numbers (768 for GPT-2 small).
 - The numbers are learned, and tokens used in similar ways end up with similar vectors.
-- Similar vectors are nearby points, and some directions carry meaning, like *man* to *woman*.
+- Similar vectors are nearby points, and some directions carry meaning, like _man_ to _woman_.
 
 <At levels="deep">
 
@@ -170,5 +170,5 @@ the rest.
 </At>
 </RecapCard>
 
-**Next question:** a model turns these vectors into a chance for every next token. What is that
+*Next question:* a model turns these vectors into a chance for every next token. What is that
 calculation made of, and where do its numbers come from?

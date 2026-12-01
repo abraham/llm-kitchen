@@ -29,7 +29,7 @@ harness has to drop or summarize them, as in <ChapterRef to="managing-the-contex
 
 <At levels="simple">
 
-Another way is to split the job. A **lead** agent breaks it into parts and writes a short task for
+Another way is to split the job. A *lead* agent breaks it into parts and writes a short task for
 each. Each part goes to a <GlossaryPopover term="subagent">subagent</GlossaryPopover>, a helper that
 starts with a fresh prompt holding only its task, makes its own tool calls, and sends back a short
 summary. The lead only ever reads the summaries. Anthropic's research feature works like
@@ -38,7 +38,7 @@ this.<Cite id="anthropic-multi-agent" />
 </At>
 <At levels="standard deep">
 
-Another way is to split the job. A **lead** agent breaks it into parts and writes a short task for
+Another way is to split the job. A *lead* agent breaks it into parts and writes a short task for
 each. Each part goes to a <GlossaryPopover term="subagent">subagent</GlossaryPopover>, a helper that
 is an agent loop of its own: it starts with a fresh prompt holding only its task, makes its own
 tool calls, and sends back a short summary. The lead never sees the helpers' tool results, only
@@ -50,7 +50,7 @@ what matters.<Cite id="anthropic-multi-agent" />
 
 Try it, with made-up prompt sizes:
 
-<SplitTheWork />
+<SplitTheWork/>
 
 <At levels="simple">
 
@@ -99,17 +99,17 @@ comes back in <ChapterRef to="trust-and-guardrails" />.
 
 ### The arithmetic
 
-One agent doing $N$ subtasks of $s$ tool calls makes $K = Ns + 1$ calls and, as in the agent loop,
-reads $K\,p_0 + a\,K(K-1)/2$ tokens in all, which grows with the square of the work. Split up, the
-lead's two calls read $p_0$ and $p_0 + Nc$, where $c$ is what each handoff and summary add, and
-each helper's $s + 1$ calls read $(s+1)\,h + a\,s(s+1)/2$, where $h$ is a helper's first prompt.
+One agent doing $`N`$ subtasks of $`s`$ tool calls makes $`K = Ns + 1`$ calls and, as in the agent loop,
+reads $`K\,p_0 + a\,K(K-1)/2`$ tokens in all, which grows with the square of the work. Split up, the
+lead's two calls read $`p_0`$ and $`p_0 + Nc`$, where $`c`$ is what each handoff and summary add, and
+each helper's $`s + 1`$ calls read $`(s+1)\,h + a\,s(s+1)/2`$, where $`h`$ is a helper's first prompt.
 The total,
 
-$$
+```math
 2p_0 + Nc + N\left[(s+1)\,h + a\,\frac{s(s+1)}{2}\right],
-$$
+```
 
-grows only in proportion to $N$. The widget uses $p_0 = 300$, $a = 90$, $h = 150$, and $c = 80$.
+grows only in proportion to $`N`$. The widget uses $`p_0 = 300`$, $`a = 90`$, $`h = 150`$, and $`c = 80`$.
 
 Anthropic found that how many tokens a system spends explains most of how well it does. On
 BrowseComp, a test of finding hard-to-find facts on the web, token use alone explained 80% of the
@@ -120,7 +120,7 @@ slow helper holds up the rest.<Cite id="anthropic-multi-agent" />
 
 ### Keeping the input outside the prompt
 
-Subagents split work that fits in a prompt; **Recursive Language Models** (RLMs) apply the same
+Subagents split work that fits in a prompt; *Recursive Language Models* (RLMs) apply the same
 idea when the input itself doesn't. Instead of putting a huge document into the context window
 (see <ChapterRef to="managing-the-context" />), the harness stores the prompt in an external code
 environment—like the sandbox in <ChapterRef to="designing-agents" />—and lets the model write code
@@ -149,5 +149,5 @@ and hand each function to a sub-call.<Cite id="xenos2026machinecode" />
 </At>
 </RecapCard>
 
-**Next question:** an agent acts on whatever its model writes. What happens when the model states
+*Next question:* an agent acts on whatever its model writes. What happens when the model states
 something false just as confidently as something true?

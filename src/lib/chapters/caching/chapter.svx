@@ -45,7 +45,7 @@ ones. Step through GPT-2 small finishing "The cat sat on the" with the cache off
 
 </At>
 
-<KVCacheStepper />
+<KVCacheStepper/>
 
 <At levels="simple">
 
@@ -68,10 +68,12 @@ order.
 
 ### Counting the work
 
-Without the cache, step $t$ (counting from 0) runs all $p + t$ tokens through the model, so $n$ new
-tokens after a $p$-token prompt take
+Without the cache, step $`t`$ (counting from 0) runs all $`p + t`$ tokens through the model, so $`n`$ new
+tokens after a $`p`$-token prompt take
 
-$$\sum_{t=0}^{n-1} (p + t) = n\,p + \frac{n(n-1)}{2}$$
+```math
+\sum_{t=0}^{n-1} (p + t) = n\,p + \frac{n(n-1)}{2}
+```
 
 token passes. For the 5-token prompt and 500 tokens here, that's 127,250, against 504 with the
 cache: 252 times as many. Yet the run took only 4.3 times as long. Running one token through the
@@ -153,20 +155,20 @@ to the first difference. See what that means for the <ChapterRef to="managing-th
 
 </At>
 
-<PromptCacheView />
+<PromptCacheView/>
 
-- **Only appending** reuses 2,342 of the 2,975 tokens sent (79%). Each call only pays full price for
+- *Only appending* reuses 2,342 of the 2,975 tokens sent (79%). Each call only pays full price for
   what's new.
-- **Putting the time at the top** of the system prompt makes every prompt different from its first
+- *Putting the time at the top* of the system prompt makes every prompt different from its first
   line, so nothing is reused.
-- **Editing the system prompt** throws the cache away once; later calls build a new one.
-- **Dropping the oldest turn** (<ChapterRef to="managing-the-context" />) sends fewer tokens, 2,189, but costs more than keeping them
+- *Editing the system prompt* throws the cache away once; later calls build a new one.
+- *Dropping the oldest turn* (<ChapterRef to="managing-the-context" />) sends fewer tokens, 2,189, but costs more than keeping them
   all: every drop changes the text right after the system prompt, so little else matches.
-- **Summarizing** sends the fewest tokens and caches well between summaries, so it costs the least.
+- *Summarizing* sends the fewest tokens and caches well between summaries, so it costs the least.
 
 <At levels="deep">
 
-With cached tokens at a tenth of the price, a call costs about $\text{new} + 0.1 \times \text{cached}$
+With cached tokens at a tenth of the price, a call costs about $`\text{new} + 0.1 \times \text{cached}`$
 in full-price tokens. Only appending sends 2,975 tokens, 2,342 of them cached, so it costs about
 633 + 234 = 867: 29% of the uncached price. Putting the time at the top costs all 2,975.
 
@@ -196,11 +198,11 @@ session would be too short, so the view above ignores that limit.
 
 <At levels="deep">
 
-- Without the cache, $n$ tokens take $np + n(n-1)/2$ passes; sharing keys and values across heads
+- Without the cache, $`n`$ tokens take $`np + n(n-1)/2`$ passes; sharing keys and values across heads
   shrinks the cache.
 
 </At>
 </RecapCard>
 
-**Next question:** so far one model has answered everything. Apps often have several, cheap and
+*Next question:* so far one model has answered everything. Apps often have several, cheap and
 expensive. Who decides which one answers?

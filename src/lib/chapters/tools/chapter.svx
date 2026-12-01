@@ -24,7 +24,7 @@ calculator:
 
 </At>
 
-<ToolsDemo />
+<ToolsDemo/>
 
 Without tools, the model wrote out a long multiplication and got 7,050,952. The right answer is
 7,006,652. With a calculator, it got it right, because it never did the arithmetic at all.
@@ -44,7 +44,7 @@ demonstration, GPT-6.1 Sol patched three small binaries and wrote three working 
 scratch byte by byte with no compiler or assembler.<Cite id="xenos2026machinecode" /> Doing so
 still took 3,440 to 25,069 output tokens and 93 to 504 seconds per program (patching used 1.8 to
 3.7 times fewer output tokens than writing from scratch), whereas a compiler does the same exact
-work in milliseconds. Tools aren't only for what a model *can't* do; they are also for what code
+work in milliseconds. Tools aren't only for what a model _can't_ do; they are also for what code
 does faster, cheaper, and reliably.
 
 </At>
@@ -161,4 +161,4 @@ changes.<Cite id="mcp-spec" />
 </At>
 </RecapCard>
 
-**Next question:** one tool call helps. What if a task needs several, one after another?
+*Next question:* one tool call helps. What if a task needs several, one after another?

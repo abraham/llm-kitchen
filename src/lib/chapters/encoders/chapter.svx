@@ -13,15 +13,15 @@
 <At levels="simple">
 
 Every model so far has filled in a blank at the end of the text. Put the blank in the middle and
-GPT-2 has a problem: it only reads the words before the blank. In *The cat sat on the ___ of the
-fridge*, the clue comes after the gap.
+GPT-2 has a problem: it only reads the words before the blank. In _The cat sat on the \_\_\_ of the
+fridge_, the clue comes after the gap.
 
 </At>
 <At levels="standard deep">
 
 Every model so far has filled in a blank at the end of the text. Put the blank in the middle and
-GPT-2 has a problem: it only reads the words before the blank. In *The cat sat on the ___ of the
-fridge*, the clue comes after the gap, where GPT-2 can't look.
+GPT-2 has a problem: it only reads the words before the blank. In _The cat sat on the \_\_\_ of the
+fridge_, the clue comes after the gap, where GPT-2 can't look.
 
 </At>
 
@@ -41,17 +41,17 @@ real guesses from BERT and GPT-2:
 
 </At>
 
-<FillTheBlank />
+<FillTheBlank/>
 
-For the fridge, GPT-2's best guess is *floor*, a fine way to continue "The cat sat on the", while
-BERT's is *top*. GPT-2 sends the shopper for bread to the *hospital*; BERT, which can see "to buy
-some bread", says *market*.
+For the fridge, GPT-2's best guess is _floor_, a fine way to continue "The cat sat on the", while
+BERT's is _top_. GPT-2 sends the shopper for bread to the _hospital_; BERT, which can see "to buy
+some bread", says _market_.
 
 <At levels="deep">
 
-The sentence about the dog shows the gap at its widest. In "The ___ wagged its tail and barked",
+The sentence about the dog shows the gap at its widest. In "The \_\_\_ wagged its tail and barked",
 GPT-2 has only "The" to go on, and its top guess is a new line, at 1.4%. BERT reads the rest and
-says *dog*, at 61%. Notice too that BERT's tokenizer split *wagged* into "wa" and "##gged", where
+says _dog_, at 61%. Notice too that BERT's tokenizer split _wagged_ into "wa" and "##gged", where
 "##" marks a piece that continues the word before it.
 
 </At>
@@ -66,13 +66,13 @@ tokens before it. In BERT, every token can look at every other token. Switch bet
 </At>
 <At levels="standard deep">
 
-The difference comes down to one setting in attention (<ChapterRef to="attention" />). In GPT-2, a *decoder*, each token can
+The difference comes down to one setting in attention (<ChapterRef to="attention" />). In GPT-2, a _decoder_, each token can
 only look at itself and the tokens before it. In BERT, every token can look at every other token.
 Switch between the two:
 
 </At>
 
-<AttentionMask />
+<AttentionMask/>
 
 Everything else is the recipe you already know: tokens, embeddings, attention, MLPs, and a stack of
 blocks. BERT base even has the same size blocks as GPT-2 small: 12 of them, each working on vectors
@@ -83,12 +83,14 @@ of 768 numbers.<Cite id="devlin2019" />
 ### The mask, written down
 
 Attention scores every pair of tokens and turns each row of scores into weights with a softmax. The
-only difference between the two models is a mask $M$ added to the scores first:
+only difference between the two models is a mask $`M`$ added to the scores first:
 
-$$\operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d}} + M\right)V$$
+```math
+\operatorname{softmax}\!\left(\frac{QK^\top}{\sqrt{d}} + M\right)V
+```
 
-For GPT-2, $M_{ij}$ is 0 when token $j$ comes no later than token $i$, and $-\infty$ otherwise, so
-later tokens get a weight of exactly 0. For BERT, every $M_{ij}$ is 0. Over the 10 tokens of the
+For GPT-2, $`M_{ij}`$ is 0 when token $`j`$ comes no later than token $`i`$, and $`-\infty`$ otherwise, so
+later tokens get a weight of exactly 0. For BERT, every $`M_{ij}`$ is 0. Over the 10 tokens of the
 fridge sentence, GPT-2's mask allows 55 of the 100 pairs and BERT's all 100.
 
 BERT pays for that in training. Only the 15% of tokens it hides give it something to predict, while
@@ -103,7 +105,7 @@ never appears in real text.<Cite id="devlin2019" />
 <At levels="simple">
 
 The price of looking both ways is that an encoder needs the whole text before it starts, so it
-can't write one token at a time. Encoders are used for *understanding* instead: search, spam
+can't write one token at a time. Encoders are used for _understanding_ instead: search, spam
 filters, and embeddings like the map in <ChapterRef to="embeddings" />.
 
 </At>
@@ -111,7 +113,7 @@ filters, and embeddings like the map in <ChapterRef to="embeddings" />.
 
 The price of looking both ways is that an encoder needs the whole text before it starts. It can't
 write a story one token at a time, because the tokens after the one it's writing don't exist yet.
-So encoders are used for *understanding*: search, sorting email into spam or not, and embeddings.
+So encoders are used for _understanding_: search, sorting email into spam or not, and embeddings.
 The embedding model behind the map in <ChapterRef to="embeddings" /> is a small encoder of the same design as BERT.
 
 </At>
@@ -130,10 +132,10 @@ encoder that finds the relevant documents (<ChapterRef to="managing-the-context"
 
 <At levels="deep">
 
-- Attention adds a mask before the softmax: $-\infty$ for later tokens in GPT-2, nothing in BERT.
+- Attention adds a mask before the softmax: $`-\infty`$ for later tokens in GPT-2, nothing in BERT.
 
 </At>
 </RecapCard>
 
-**Next question:** every one of GPT-2's weights works on every token. Could a model be huge but use
+*Next question:* every one of GPT-2's weights works on every token. Could a model be huge but use
 only part of itself for each token?
