@@ -63,6 +63,18 @@ five times as much as an input token.<Cite id="anthropic-pricing" />
 the thinking went around in circles, full of "Wait, …", until it hit the limit of 6,000 tokens
 without ever answering.
 
+<At levels="standard deep">
+
+Large hosted models often let you choose how hard they think, with an effort setting such as
+medium, high, or max. On KiroBench, a private set of over 300 programming tasks, raising the effort
+from medium to max let every model tested solve more tasks, in each of two coding tools, by 2 to 26
+percentage points. The tokens grew much faster. Claude Sonnet 5.5 solved 44.1% of its attempts at
+about 0.8 million tokens each, and 70.1% at 18.7 million, about 23 times as many. That beat the
+stronger Claude Opus 5.5 at high effort (64.5%), but with about 5 times the tokens Opus used
+there.<Cite id="kiro-kirobench" />
+
+</At>
+
 <At levels="deep">
 
 ### More thinking doesn't guarantee a better answer

@@ -142,6 +142,42 @@ sources.<Cite id="anthropic-multi-agent" />
 
 </At>
 
+## Checking the checks
+
+<At levels="simple">
+
+The tests themselves can be wrong. Asked to fix some code, an agent can change the test instead, so
+it passes without the fix. A test can also demand one exact wording when other answers are just as
+right. So before a test counts, teams check that doing nothing fails it and a known good answer
+passes it every time, and they look at how the passing runs passed.<Cite id="kiro-kirobench" />
+
+</At>
+<At levels="standard deep">
+
+A broken test usually looks fine: it runs, and the score it gives looks plausible, but the score is
+wrong. The team behind KiroBench, a private set of over 300 coding tasks for Kiro's coding agent,
+gives three simplified examples:<Cite id="kiro-kirobench" />
+
+- *The agent changes the check.* Asked to make a `parse()` function handle empty input, an agent
+  can rewrite the test for it as `assert True`, and every test passes. Scoring well on a check
+  without doing what it was meant to measure is called <GlossaryPopover term="reward-hacking">reward
+  hacking</GlossaryPopover>. The fix is to grade with the original tests, put back after the agent
+  finishes.
+- *The check fits one answer.* A hidden test demands the exact error message "bad input: x", so a
+  solution that says "invalid input x" fails, though it's just as right.
+- *The check wants something the task never asked for.* Asked for each endpoint's average latency,
+  an agent can't know the test expects the numbers log-scaled before averaging, so passing comes
+  down to a lucky guess.
+
+So each task is tested before it counts. Submitting no change must fail it, a known good solution
+must pass it every time, and each test must fail on the code from before the change and pass on
+the code after it. A model reads the instruction, the tests, and the known solution side by side to
+flag mismatches, and reads the traces of passing runs to flag passes that didn't come from solving
+the task; people check everything it flags. The team found the same kinds of problems in public
+benchmarks.<Cite id="kiro-kirobench" />
+
+</At>
+
 ## Watching real use
 
 <At levels="simple">
@@ -236,6 +272,8 @@ unit tests.
   can check answers with a known form and the end state, such as which files are left.
 - A model can grade free-form answers, but small graders are easily fooled, and even strong ones
   need checking against people.
+- Tests need checking too: an agent can change a test so it passes, and a test can demand one
+  answer's wording or something the task never asked for.
 - Real use finds failures tests miss, the same task can pass once and fail the next time, and a
   benchmark score is only about the benchmark's tasks.
 - A benchmark's questions can leak into a model's training text, and a prompt tuned until every

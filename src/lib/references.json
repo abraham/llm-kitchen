@@ -1590,5 +1590,21 @@
 		"venue": "ICML 2025",
 		"year": 2025,
 		"url": "https://proceedings.mlr.press/v267/thede25a.html"
+	},
+	{
+		"id": "kiro-kirobench",
+		"authors": [
+			"Jifan Chen",
+			"Yanjun Wang",
+			"Mac Merritt",
+			"Aritra Sengupta",
+			"Alok Dhamanaskar",
+			"Varun Kumar"
+		],
+		"title": "Benchmarking coding agents on the work developers bring to Kiro",
+		"venue": "Kiro blog",
+		"year": 2026,
+		"url": "https://kiro.dev/blog/kirobench/",
+		"accessed": "2026-12-01"
 	}
 ]

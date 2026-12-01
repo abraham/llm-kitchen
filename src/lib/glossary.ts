@@ -260,6 +260,13 @@ export const GLOSSARY = {
 		simple: 'A model used to mark another model’s answers right or wrong.',
 		chapter: 'testing-agents'
 	},
+	'reward-hacking': {
+		term: 'reward hacking',
+		definition:
+			'Scoring well on a check without doing what the check was meant to measure, such as an agent editing a test so it passes.',
+		simple: 'Passing a test by cheating it, such as changing the test, instead of doing the task.',
+		chapter: 'testing-agents'
+	},
 	cascade: {
 		term: 'cascade',
 		definition:
