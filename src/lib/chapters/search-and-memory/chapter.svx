@@ -112,7 +112,7 @@ time a question is asked. That's why it only reads the top few.
 All of that happens inside one chat. A new chat starts with an empty prompt, and the model
 remembers nothing of the last one. Apps with a memory feature save notes outside the model and put
 them into the next chat's prompt.<Cite id="openai-memory" /> Here the harness ends the long chat
-by asking the model to write notes, in two ways:
+by asking the model to write notes, in two ways, or keeps the whole chat to search later:
 
 </At>
 <At levels="standard deep">
@@ -122,7 +122,8 @@ model, whose weights don't change as you talk, remembers nothing of the last one
 fill the gap the way the strategies in <ChapterRef to="managing-the-context" /> do: the harness saves notes outside the model and
 puts them into the next chat's prompt. ChatGPT, for example, saves things you ask it to remember
 and details it picks up itself, and later began drawing on past chats too.<Cite id="openai-memory" />
-Here the harness ends the long chat by asking the model to write notes, in two ways:
+Here the harness ends the long chat by asking the model to write notes, in two ways, or keeps the
+whole chat to search later:
 
 </At>
 
@@ -135,6 +136,12 @@ for an astronomy camp. With those notes, the new chat couldn't answer any questi
 child and their rhyme, it did better but mixed up Sam's and Mei's rhymes, so the new chat said Sam
 loves "Twinkle, twinkle" without any doubt. A wrong note is repeated in every chat after, which is
 why apps let you see and delete what they remember.<Cite id="openai-memory" />
+
+Notes are a guess, written before anyone asks, about what later chats will
+need.<Cite id="anthropic-agent-memory" /> The last option doesn't guess: the harness keeps the whole
+chat, and when a question comes, it searches the chat and puts the part it finds in the prompt.
+That got all three right. Keeping the chat also means notes can be checked against it later and
+fixed.<Cite id="anthropic-agent-memory" />
 
 </At>
 <At levels="standard deep">
@@ -149,9 +156,25 @@ out Humpty Dumpty. The new chat then said Sam loves "Twinkle, twinkle", with no 
 So what gets written down matters, and a wrong note is worse than a wrong reply: it is repeated in
 every chat after. That's why apps let you see what is remembered, delete it, turn memory off, or
 chat without it, and try not to save sensitive details, such as health, unless
-asked.<Cite id="openai-memory" /> Some systems go further and let the model decide what to move in
-and out of its prompt as it works, the way a computer moves data between fast memory and
-disk.<Cite id="packer2023memgpt" />
+asked.<Cite id="openai-memory" />
+
+Both sets of notes were written before any question was asked, like the vectors above, so each is
+a guess about what a later chat will need. Anthropic describes writing a memory as predicting that
+it will matter again.<Cite id="anthropic-agent-memory" /> The last option makes no guess: the
+harness keeps the whole chat, and when a question comes, it searches the chat the way the first
+half of this chapter did and puts the exchange it finds in the prompt. It found the right exchange
+for all three questions, and the new chat got all three right, Humpty Dumpty included. The work
+moves to the moment of the question instead: every question needs a search, and a search can
+miss, as words and meaning each did above. Work done before the question pays off most when the
+question is easy to predict; when it isn't, it can be better to wait for it.<Cite id="lin2025sleeptime" />
+
+Keeping the chat also lets notes be checked. Between sessions, Anthropic has Claude reread its
+saved transcripts and fix its notes, a step it calls _dreaming_. In one game of Pokémon Red, Claude
+noted a landmark on the wrong side of a mountain, walked off a ledge back onto the route it had
+come from three times, and never got past the mountain. With the note corrected against the
+transcript, it went back into the cave and reached the next city.<Cite id="anthropic-agent-memory" />
+Some systems go further and let the model decide what to move in and out of its prompt as it
+works, the way a computer moves data between fast memory and disk.<Cite id="packer2023memgpt" />
 
 </At>
 <At levels="deep">
@@ -163,7 +186,8 @@ the whole chat. With the specific notes, the new chat's prompt for Omar's questi
 tokens to 254. Every later chat pays
 for its notes, so they have to stay short, and notes saved after every chat pile up into the same
 problem as a long chat. The same three answers apply: drop old notes, summarize them, or retrieve
-only those that match the question.
+only those that match the question. Searching the whole chat instead put one exchange, picked for
+the question, into Omar's prompt: 128 tokens, against 254 with the specific notes.
 
 </At>
 
@@ -175,6 +199,8 @@ only those that match the question.
   but it can catch what both searches missed.
 - A new chat starts empty. Memory features save notes and put them into later prompts, and a
   wrong note is repeated in every chat after.
+- Notes are a guess made before any question. Keeping the whole chat and searching it when a
+  question comes avoids the guess, and lets notes be checked against what was said.
 
 <At levels="deep">
 

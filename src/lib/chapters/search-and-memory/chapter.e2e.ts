@@ -32,4 +32,8 @@ test('notes carry what was written, right or wrong, into a new chat', async ({ p
 
 	await widget.getByLabel('No notes').check();
 	await expect(widget.getByRole('region', { name: 'The notes' })).toHaveCount(0);
+
+	await widget.getByLabel('The whole chat, searched').check();
+	await expect(widget.getByText(/✓ Right/)).toHaveCount(3);
+	await expect(widget.getByText(/Search found: Sam: Humpty Dumpty sat on a wall/)).toBeVisible();
 });

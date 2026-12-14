@@ -1,4 +1,5 @@
 import type { AgentRun } from './agent.ts';
+import type { SearchQuestions } from './search.ts';
 
 /** Notes kept between chats (scripts/record/memory.py). */
 export interface MemoryRecording {
@@ -9,6 +10,12 @@ export interface MemoryRecording {
 	chatTokens: number;
 	without: MemoryAnswer[];
 	notes: Record<NotesKind, MemoryNotes>;
+	embedder: SearchQuestions['embedder'];
+	reranker: SearchQuestions['reranker'];
+	/** Put before the exchange the search found, in the fresh chat's system prompt. */
+	searchHeader: string;
+	/** The whole chat kept instead of notes, and searched for each question. */
+	searched: SearchedAnswer[];
 }
 
 export type NotesKind = 'general' | 'specific';
@@ -26,6 +33,15 @@ export interface MemoryAnswer {
 	/** The fresh chat's whole prompt. */
 	tokens: number;
 	answer: string;
+}
+
+export interface SearchedAnswer extends MemoryAnswer {
+	/** The question embedded like the chat's exchanges, for the chapter's search. */
+	vector: number[];
+	/** The reranker's raw score (a logit) for the question read with each exchange. */
+	rerank: number[];
+	/** The exchange put in the prompt: the reranker's best. */
+	found: number;
 }
 
 /** What the earlier chat said, for each question asked in the fresh chat. */

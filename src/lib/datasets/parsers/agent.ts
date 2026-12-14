@@ -84,7 +84,20 @@ export const memoryRecording: Check<MemoryRecording> = object({
 	notesHeader: string,
 	chatTokens: integer,
 	without: array(memoryAnswer),
-	notes: record(['general', 'specific'], memoryNotes)
+	notes: record(['general', 'specific'], memoryNotes),
+	embedder: object({ id: string, revision: string }),
+	reranker: modelRef,
+	searchHeader: string,
+	searched: array(
+		object({
+			question: string,
+			tokens: integer,
+			answer: string,
+			vector: array(number),
+			rerank: array(number),
+			found: integer
+		})
+	)
 });
 
 const strategy = object({

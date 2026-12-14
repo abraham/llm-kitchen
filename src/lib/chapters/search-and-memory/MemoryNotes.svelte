@@ -1,18 +1,20 @@
 <script lang="ts">
-	import { useDataset } from '#lib/datasets/use.ts';
+	import { all, useDataset } from '#lib/datasets/use.ts';
 	import Loading from '#lib/components/frame/Loading.svelte';
 	import WidgetFrame from '#lib/components/frame/WidgetFrame.svelte';
 	import Choice from '#lib/components/ui/Choice.svelte';
 	import ScrollBox from '#lib/components/ui/ScrollBox.svelte';
 	import { formatCount } from '#lib/components/primitives/format.ts';
 	import { MEMORY_FACTS, remembered, type NotesKind } from '#lib/harness/memory.ts';
+	import { exchangeName } from '#lib/harness/search.ts';
 
-	const data = useDataset('agent/memory');
-	type Mode = 'none' | NotesKind;
+	const data = all([useDataset('agent/context'), useDataset('agent/memory')]);
+	type Mode = 'none' | NotesKind | 'searched';
 	const MODES: { value: Mode; label: string }[] = [
 		{ value: 'none', label: 'No notes' },
 		{ value: 'general', label: 'Notes from an open request' },
-		{ value: 'specific', label: 'Notes from a specific request' }
+		{ value: 'specific', label: 'Notes from a specific request' },
+		{ value: 'searched', label: 'The whole chat, searched' }
 	];
 	const DEFAULT: Mode = 'general';
 	let mode = $state<Mode>(DEFAULT);
@@ -20,16 +22,22 @@
 
 <WidgetFrame
 	title="Notes for next time"
-	source={{ kind: 'recorded', model: 'Qwen2.5-1.5B-Instruct' }}
+	source={{
+		kind: 'recorded',
+		model:
+			mode === 'searched'
+				? 'Qwen2.5-1.5B-Instruct, all-MiniLM-L6-v2, and ms-marco-MiniLM-L6-v2'
+				: 'Qwen2.5-1.5B-Instruct'
+	}}
 	onreset={() => (mode = DEFAULT)}
 >
 	<Loading promise={data}>
-		{#snippet children(rec)}
-			{@const kept = mode === 'none' ? null : rec.notes[mode]}
-			{@const answers = kept ? kept.answers : rec.without}
+		{#snippet children([context, rec])}
+			{@const kept = mode === 'none' || mode === 'searched' ? null : rec.notes[mode]}
+			{@const answers = mode === 'searched' ? rec.searched : kept ? kept.answers : rec.without}
 			<p class="intro">
-				At the end of the long chat about your class, the harness can ask the model to write notes,
-				and put them in the system prompt of your next chat.
+				At the end of the long chat about your class, the harness can ask the model to write notes
+				for the system prompt of your next chat, or keep the whole chat to search later.
 			</p>
 			<Choice legend="What the next chat starts with" options={MODES} bind:value={mode} />
 
@@ -44,14 +52,26 @@
 				<ScrollBox label="The notes" framed maxHeight="12rem">
 					<p class="notes">{kept.notes}</p>
 				</ScrollBox>
+			{:else if mode === 'searched'}
+				<p class="label">
+					No notes: the harness keeps the whole {formatCount(rec.chatTokens)}-token chat. For each
+					question, it searches the chat and puts the exchange it finds in the system prompt.
+				</p>
 			{/if}
 
 			<p class="label">A new chat</p>
 			<ol class="answers" aria-live="polite">
-				{#each answers as a (a.question)}
+				{#each answers as a, i (a.question)}
 					{@const ok = remembered(a)}
 					<li>
 						<p class="question">You: {a.question}</p>
+						{#if mode === 'searched'}
+							<p class="found">
+								Search found: {exchangeName(context.turns[rec.searched[i].found].text)} ({formatCount(
+									a.tokens
+								)}-token prompt)
+							</p>
+						{/if}
 						<p class="answer">{a.answer}</p>
 						<p class="mark" class:ok>
 							{ok ? '✓ Right' : '✗ Not what you said'}: the earlier chat said {MEMORY_FACTS[
@@ -99,6 +119,11 @@
 
 	.question {
 		font-weight: 600;
+	}
+
+	.found {
+		font-family: var(--font-sans);
+		font-size: 0.8rem;
 	}
 
 	.answer {

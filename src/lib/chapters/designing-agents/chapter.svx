@@ -58,6 +58,10 @@ when to search and what for: the agent in <ChapterRef to="the-agent-loop" /> sea
 can search again with something it learned from them. Anthropic's research agents start with
 short, broad searches and then narrow down.<Cite id="anthropic-multi-agent" />
 
+An agent can keep its own notes, too, in files it writes and reads with tools, and decide what is
+worth writing down. Anthropic found it works better to tell Claude what memory is for than to give
+it fixed rules for what to save.<Cite id="anthropic-agent-memory" />
+
 </At>
 <At levels="standard deep">
 
@@ -74,6 +78,21 @@ agents search in several steps and adapt to what they find. Left to themselves, 
 tended to write long, specific searches that found little, so their prompts tell them to start
 short and broad and then narrow down.<Cite id="anthropic-multi-agent" /> Each search also costs a
 model call, and an agent can keep searching for something that isn't there.<Cite id="anthropic-multi-agent" />
+
+What an agent learned in earlier sessions can be searched too. In <ChapterRef to="search-and-memory" />,
+the harness decided what to save and searched the old chat for each question. An agent with a
+folder of notes and tools to read and write files decides both for itself: what is worth writing
+down, and when to look. Anthropic found that telling Claude what memory is for worked better than
+telling it how to use it. Told to record only its failures, Claude Opus 5 and Opus 4.7 lost much
+of what memory had gained them.<Cite id="anthropic-agent-memory" />
+
+</At>
+<At levels="deep">
+
+Notes can also be organized between sessions. Anthropic had Claude build a wiki, linked pages
+about each subject, from about 350,000 internal documents, and asked 25 questions about them. With
+a search tool alone, Claude met 53% of the graded criteria; with the wiki as well, 61%, using about
+20,000 fewer tokens per question. The wiki alone reached 48% at best.<Cite id="anthropic-agent-memory" />
 
 </At>
 
@@ -256,7 +275,7 @@ to solve the problem", then carry it out, raised its score on grade-school math 
 - Workflows fix the steps in code; an agent lets the model decide them. Use the simplest that
   works.
 - In an agent, search is a tool: the model decides when to search and what for, and can search
-  again with what it found.
+  again with what it found. It can also keep notes of its own and decide what to write down.
 - Instructions can be looked up too: a file like AGENTS.md is in every prompt, while a skill puts
   only its name and description there, and the model reads the rest when a task needs it.
 - Some agents write their actions as a short program, so one call can do several steps; that code

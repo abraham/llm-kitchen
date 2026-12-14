@@ -37,7 +37,9 @@
 			"agent/memory"
 		],
 		"models": [
-			"Qwen/Qwen2.5-1.5B-Instruct"
+			"Qwen/Qwen2.5-1.5B-Instruct",
+			"sentence-transformers/all-MiniLM-L6-v2",
+			"cross-encoder/ms-marco-MiniLM-L6-v2"
 		],
 		"needs": [
 			"agent/chat"
