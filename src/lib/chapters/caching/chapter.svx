@@ -4,6 +4,7 @@
 	import Cite from '#lib/components/page/Cite.svelte';
 	import GlossaryPopover from '#lib/components/page/GlossaryPopover.svelte';
 	import RecapCard from '#lib/components/page/RecapCard.svelte';
+	import BatchTimeline from './BatchTimeline.svelte';
 	import KVCacheStepper from './KVCacheStepper.svelte';
 	import PromptCacheView from './PromptCacheView.svelte';
 </script>
@@ -62,6 +63,25 @@ milliseconds over 500 tokens, and the whole run took 43.0 seconds. With the cach
 about 20 milliseconds, and the run took 10.0 seconds. Both runs picked exactly the same 500 tokens;
 their scores differed by at most 0.01, from rounding when the same sums are added up in a different
 order.
+
+</At>
+
+<At levels="simple">
+
+So with the cache, a reply has two parts. First the model reads the whole prompt at once and stores
+its keys and values: this is <GlossaryPopover term="prefill">prefill</GlossaryPopover>. Then it
+writes the reply one token at a time, each reusing the cache: this is *decode*. The wait for a
+reply's first word includes prefill, which takes longer for a longer prompt.<Cite id="pope2022" />
+
+</At>
+<At levels="standard deep">
+
+So with the cache, a reply has two parts. Step 1 above runs all five prompt tokens through the model
+in one pass, stores their keys and values, and picks the first new token: this part is called
+the <GlossaryPopover term="prefill">prefill</GlossaryPopover>. Every later step runs only the
+newest token against the cache: this is *decode*.<Cite id="pope2022" /> The wait for a reply's
+first token includes prefill, which takes longer for a longer prompt; after that, decode writes
+tokens at a steady pace, as in the chart.
 
 </At>
 <At levels="deep">
@@ -133,7 +153,7 @@ with exactly the same text, plus a little more. So model providers keep the cach
 a prompt for a while, from minutes to hours, and a later prompt that starts the same way, token for
 token, picks up from there. This is <GlossaryPopover term="prompt-caching">prompt caching</GlossaryPopover>.
 Providers charge a tenth of the normal price or less for tokens read from the cache, and the reply
-starts sooner, because there is less to work through first.<Cite id="openai-prompt-caching" /><Cite id="anthropic-prompt-caching" />
+starts sooner, because there is less prefill to do.<Cite id="openai-prompt-caching" /><Cite id="anthropic-prompt-caching" />
 Cached tokens still count toward the context window, though: caching changes what they cost, not
 how much room they take.<Cite id="anthropic-context-windows" /> Work that can wait is cheaper too:
 Anthropic's Batch API, which answers requests later instead of straight away, charges half price
@@ -187,19 +207,105 @@ Simplified: providers only cache prompts above a minimum length, from a few hund
 thousand tokens depending on the model, and charge a little extra to write the cache. This small
 session would be too short, so the view above ignores that limit.
 
+## Many requests, one model
+
+<At levels="simple">
+
+A provider's model answers many people at once. Most of the time for each decode step goes on
+loading the model's weights from memory, so the server runs the newest token of several requests
+in the same step, a *batch*, for little more than the cost of one.<Cite id="pope2022" /> But replies
+have different lengths. Step through six requests sharing a toy server with three seats:
+
+</At>
+<At levels="standard deep">
+
+A provider's model doesn't answer one person at a time. Each decode step loads all of the model's
+weights from memory, and that loading, not the arithmetic, takes most of the time when there's only
+one token to work on. So the server runs the newest token of many requests through the model in the
+same step, a *batch*, for little more than the cost of one.<Cite id="pope2022" />
+
+The catch is that replies have different lengths. With *static batching*, the server starts a batch
+and waits for every reply in it to finish before starting the next, so a finished reply's seat sits
+empty while a longer one carries on, and the requests behind them wait.<Cite id="yu2022orca" />
+With <GlossaryPopover term="continuous-batching">continuous batching</GlossaryPopover>, the server
+decides who runs at every step instead: as soon as one reply is done, a waiting request takes its
+seat, and its prefill runs in the same step as the others' decode.<Cite id="yu2022orca" /><Cite id="kwon2023vllm" />
+Step through six requests sharing a toy server with three seats:
+
+</At>
+
+<BatchTimeline/>
+
+<At levels="simple">
+
+With static batching, B and C finish early, but their seats stay empty until A is done, and D, E,
+and F wait 6 steps to start. Continuous batching gives each empty seat to the next request straight
+away: all six are done in 8 steps instead of 11.
+
+</At>
+<At levels="standard deep">
+
+Static batching takes 11 steps, and only 61% of the seats are busy: B and C are done by step 3, but
+D, E, and F wait for A until step 7. Continuous batching hands on each seat as soon as it frees up,
+so the same six replies take 8 steps, 83% of the seats are busy, and the average wait for a first
+token falls from 3 steps to 1.5.
+
+</At>
+
+Simplified: a real server runs far more requests at once, a step takes a little longer the more it
+carries, and how many requests fit is set by the memory their caches need, not a fixed number of
+seats.<Cite id="pope2022" /><Cite id="kwon2023vllm" />
+
+<At levels="deep">
+
+### Pages of cache
+
+Every running request needs its own KV cache, which grows by a token at every step, and nobody knows
+in advance how long a reply will be. So servers used to reserve one unbroken stretch of memory per
+request, big enough for its longest allowed reply, and most of it sat empty: on real requests, only
+20.4% to 38.2% of their cache memory held actual keys and values.<Cite id="kwon2023vllm" />
+
+vLLM borrowed the operating system's answer, paging. It splits the cache memory into pages of a few
+tokens each (16 by default), gives a request a new page only when its last one is full, and keeps a
+table of which pages, wherever they sit, hold which part of each request's cache. The only room a
+request wastes is the end of its last page, and a finished request's pages go straight to the next
+one.<Cite id="kwon2023vllm" /> The memory row in the widget does this with pages of 4 tokens: with
+continuous batching, the three running requests never hold more than 5 of the 12 pages, 20 of the
+48 places. Reserving room for each one's prompt and a 16-token reply would take 58 to 63 places, so
+the same memory would fit only two at a time. More requests in the same memory means bigger batches:
+vLLM served 2 to 4 times the throughput of earlier systems, Orca among them, at the same
+latency.<Cite id="kwon2023vllm" /> Orca, which already scheduled at every step (its paper calls it
+iteration-level scheduling), had reported 36.9 times the throughput of the system it was compared
+with at the same latency, serving a model the size of GPT-3.<Cite id="yu2022orca" />
+
+For Qwen2.5-1.5B, at about 29 KB per token, reserving a full 32,768-token context takes 0.94 GB. A
+request that ends up 2,000 tokens long fills 125 pages of 16, about 57 MB, so the same memory holds
+16 of them.
+
+Because the batch changes from step to step, so does the order in which the server adds up its
+numbers. That's how temperature 0 can still give different answers on a busy server
+(<ChapterRef to="probability-and-sampling" />).
+
+</At>
+
 <RecapCard>
 
 - A token's keys and values depend only on the text before it, so the model can store them: the
   KV cache.
 - With the cache, each new token costs about the same; without it, each costs more than the last.
   The answer is the same either way.
+- A reply starts with prefill, reading the whole prompt in one pass, then decodes one token at a
+  time.
 - Providers keep the cache for the exact start of a prompt, so harnesses put what doesn't change
   first and only ever append.
+- Servers run many requests in each step; continuous batching gives a finished reply's seat to the
+  next request straight away.
 
 <At levels="deep">
 
 - Without the cache, $`n`$ tokens take $`np + n(n-1)/2`$ passes; sharing keys and values across heads
   shrinks the cache.
+- Paging gives each request cache memory a page at a time, so more requests fit in a batch.
 
 </At>
 </RecapCard>

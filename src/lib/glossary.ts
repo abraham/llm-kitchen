@@ -292,6 +292,18 @@ export const GLOSSARY = {
 			'A provider keeping the KV cache for the start of a prompt, so a later prompt that starts the same way is cheaper and faster.',
 		chapter: 'caching'
 	},
+	prefill: {
+		term: 'prefill',
+		definition:
+			'The first part of writing a reply: the model reads the whole prompt in one pass and stores its keys and values. The rest, one token at a time, is decode.',
+		chapter: 'caching'
+	},
+	'continuous-batching': {
+		term: 'continuous batching',
+		definition:
+			'Running many requests through a model together and, at every step, giving a finished request’s place to a waiting one.',
+		chapter: 'caching'
+	},
 	'prompt-injection': {
 		term: 'prompt injection',
 		definition:

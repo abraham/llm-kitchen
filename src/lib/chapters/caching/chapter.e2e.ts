@@ -21,4 +21,12 @@ test('the KV cache and the prompt cache', async ({ page }) => {
 
 	await view.getByLabel('Put the time at the top').check();
 	await expect(view.getByText('0 (0%)')).toBeVisible();
+
+	const batch = page.getByRole('region', { name: 'Sharing one model' });
+	for (let i = 0; i < 2; i++) await batch.getByRole('button', { name: 'Next →' }).click();
+	await expect(batch.getByRole('status')).toContainText('2 of 3 seats busy. D, E, and F wait.');
+	await batch.getByRole('radio', { name: 'Continuous' }).check();
+	await expect(batch.getByRole('status')).toContainText(
+		'D reads its prompt and writes its first token, while A and C each write one more token. 3 of 3 seats busy.'
+	);
 });

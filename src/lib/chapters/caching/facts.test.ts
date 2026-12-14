@@ -11,6 +11,16 @@ import {
 	type KVCacheRun
 } from '#lib/harness/cache.ts';
 import canonical from '../../../../models/canonical.json';
+import { formatPercent } from '#lib/components/primitives/format.ts';
+import {
+	averageWait,
+	pagesAt,
+	reservedAt,
+	schedule,
+	seatUse,
+	type Schedule
+} from '#lib/harness/batching.ts';
+import { MAX_REPLY, PAGE_COUNT, PAGE_SIZE, REQUESTS, SEATS } from './data.ts';
 
 describe('caching', () => {
 	const kv: KVCacheRun = readDataset('caching/kv-cache');
@@ -128,5 +138,56 @@ describe('caching', () => {
 		const firstDropBreak = dropRows.flat().find((b) => b.status === 'break');
 		expect(firstDropBreak?.replacedLabel).toBe('Turn 1');
 		expect(dropRows[firstDropBreak!.callIndex][0].status).toBe('cached');
+	});
+
+	describe('many requests, one model', () => {
+		const stat = schedule(REQUESTS, SEATS, 'static');
+		const cont = schedule(REQUESTS, SEATS, 'continuous');
+		const step = (s: Schedule, name: string, at: 'start' | 'finish') =>
+			s[at][REQUESTS.findIndex((r) => r.name === name)] + 1;
+
+		it('static: 11 steps, 61% of seats busy; B and C done by step 3, D, E, F wait until step 7', () => {
+			expect(stat.steps).toBe(11);
+			expect(formatPercent(seatUse(stat, SEATS))).toBe('61%');
+			expect(step(stat, 'B', 'finish')).toBeLessThanOrEqual(3);
+			expect(step(stat, 'C', 'finish')).toBe(3);
+			for (const name of ['D', 'E', 'F']) expect(step(stat, name, 'start')).toBe(7);
+		});
+
+		it('continuous: 8 steps, 83% busy; the average wait falls from 3 steps to 1.5', () => {
+			expect(cont.steps).toBe(8);
+			expect(formatPercent(seatUse(cont, SEATS))).toBe('83%');
+			expect(averageWait(stat)).toBe(3);
+			expect(averageWait(cont)).toBe(1.5);
+		});
+
+		it('in depth: the requests hold at most 5 of 12 pages (20 of 48 places); reserving takes 58–63', () => {
+			expect([PAGE_COUNT, PAGE_SIZE, MAX_REPLY]).toEqual([12, 4, 16]);
+			const steps = Array.from({ length: cont.steps }, (_, t) => t);
+			const held = steps.map(
+				(t) =>
+					pagesAt(REQUESTS, cont, t, PAGE_SIZE, PAGE_COUNT).filter((p) => p.owner !== null).length
+			);
+			expect(Math.max(...held)).toBe(5);
+			const full = steps.filter((t) => cont.running[t] === SEATS);
+			const reserved = full.map((t) => reservedAt(REQUESTS, cont, t, MAX_REPLY));
+			expect([Math.min(...reserved), Math.max(...reserved)]).toEqual([58, 63]);
+		});
+
+		it('in depth: reserving, any two of the requests fit in 48 places, but no three', () => {
+			const room = REQUESTS.map((r) => r.prompt + MAX_REPLY).sort((a, b) => a - b);
+			const places = PAGE_COUNT * PAGE_SIZE;
+			expect(room.at(-1)! + room.at(-2)!).toBeLessThanOrEqual(places);
+			expect(room[0] + room[1] + room[2]).toBeGreaterThan(places);
+		});
+
+		it('in depth: a 2,000-token Qwen request fills 125 pages of 16, about 57 MB; 16 fit in 0.94 GB', () => {
+			const bytesPerToken = 14336 * 2;
+			const pages = Math.ceil(2000 / 16);
+			expect(pages).toBe(125);
+			const request = pages * 16 * bytesPerToken;
+			expect(Math.round(request / 1e6)).toBe(57);
+			expect(Math.floor((bytesPerToken * 32768) / request)).toBe(16);
+		});
 	});
 });
