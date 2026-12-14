@@ -250,7 +250,7 @@ refreshes both sets with new examples from time to time.<Cite id="google-mlcc-da
 Changing the prompt and rerunning the tests can be handed to a model. In OPRO, a model is shown
 earlier instructions with their scores and writes a new one to try; the best instructions it found
 beat ones written by people by up to 8% on GSM8k.<Cite id="yang2023opro" /> SkillOpt does the same
-for an agent's instruction file and runs it like the training loop of the chapter <ChapterRef to="learning-from-mistakes" />:
+for an agent's skill file, as in <ChapterRef to="designing-agents" />, and runs it like the training loop of the chapter <ChapterRef to="learning-from-mistakes" />:
 the agent works through a batch of tasks, a second model reads what went right and wrong and
 proposes small edits, and a limit on how much can change at once plays the part of the learning
 rate. Its tasks are split three ways: training tasks show what goes wrong, a selection set decides

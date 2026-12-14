@@ -5,9 +5,10 @@ agent?
 
 **Key idea:** An agent is one end of a range, from workflows whose steps are fixed in code to loops
 where the model decides them; the simplest setup that works is the one to use. Inside an agent,
-search is a tool the model aims itself. A model can also write its steps as a program, or plan them
-all first: fewer model calls and tokens, but less chance to react to each result, and a program
-has to run in a sandbox.
+search is a tool the model aims itself, and instructions can be looked up the same way: a skill
+puts only its name and description in the prompt until the model reads the rest. A model can also
+write its steps as a program, or plan them all first: fewer model calls and tokens, but less chance
+to react to each result, and a program has to run in a sandbox.
 
 ## Widgets
 
@@ -36,7 +37,13 @@ recorded run in [The agent loop](the-agent-loop.md): 300 tokens to start, 90 per
   [Managing the context](managing-the-context.md) with search as a tool the model calls with its
   own query, using the recorded run's `search_rhymes("cat")`, and cites ReAct and Anthropic's
   research agents.
+- "Looking up instructions" applies the same choice to instructions: a file the harness always
+  includes (AGENTS.md) versus skills, whose names and descriptions sit in the prompt while the
+  model reads the rest with a tool call. It is here rather than in
+  [Managing the context](managing-the-context.md) because reading a skill is a tool call, and
+  Tools come later than that chapter.
 - "Tools as code" and "Plan first" show made-up examples for the same cat task, labeled as such.
-- [Levels](../levels.md): Simple keeps the range, search as a tool, tools as code, and planning
-  first in plain words. In depth names more of Anthropic's workflows, says a failed program's error
-  goes back to the model, and gives ReWOO's HotpotQA token counts and plan-and-solve prompting.
+- [Levels](../levels.md): Simple keeps the range, search as a tool, instruction files and skills,
+  tools as code, and planning first in plain words. In depth names more of Anthropic's workflows,
+  says a failed program's error goes back to the model, gives a study of whether AGENTS.md files
+  help coding agents, and gives ReWOO's HotpotQA token counts and plan-and-solve prompting.
