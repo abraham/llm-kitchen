@@ -13,6 +13,13 @@ export interface SearchQuestions {
 	}[];
 }
 
+/** "Lily: Hey diddle diddle" from an exchange's opening message. */
+export function exchangeName(text: string): string {
+	const child = /^user: (\w+),/.exec(text)?.[1] ?? '';
+	const rhyme = text.split('\n\n')[1]?.split(/[,;]/)[0] ?? '';
+	return `${child}: ${rhyme}`;
+}
+
 /** How many of the merged list's top exchanges the reranker reads. */
 export const RERANK_TOP = 3;
 

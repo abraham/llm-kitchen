@@ -141,7 +141,9 @@ its fixed-size state in a way that depends on the token it is reading, so it can
 keep and what to forget, and its cost grows only in step with the length of the text.<Cite id="gu2023" />
 The fixed memory still has a price: a transformer can copy a long passage it was shown word for
 word, while a model with a fixed-size state struggles once the passage outgrows its
-memory.<Cite id="jelassi2024" />
+memory.<Cite id="jelassi2024" /> It's the choice a harness faces in <ChapterRef to="search-and-memory" />
+between short notes and the whole saved chat: a fixed memory has to decide what to keep before it
+knows what will be asked.
 
 So some of the newest models use both. Qwen3.5 and Qwen3-Next have two kinds of layer. Three of
 every four are Gated DeltaNet layers, a recurrent design whose fixed-size memory works like a

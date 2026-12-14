@@ -1,4 +1,4 @@
-"""Record notes kept between chats, for `managing-the-context` (tier T0).
+"""Record notes kept between chats, for `search-and-memory` (tier T0).
 
 Usage:
     scripts/.venv/bin/python -m scripts.record run memory
@@ -6,14 +6,20 @@ Usage:
 Takes the long chat that `agent` recorded (static/data/agent/context.json), asks
 Qwen2.5-1.5B-Instruct (greedy, so reruns match) to write notes about the user for next time, then
 asks questions in a fresh chat, once without the notes and once with them in the system prompt.
+Then it keeps the whole chat instead of notes: for each question, the ms-marco reranker from
+`search` scores every exchange, and the best one goes in the fresh chat's system prompt. The
+question's MiniLM vector and the reranker's scores are saved too, so the browser can check that the
+chapter's search (keywords and meaning merged, then reranked) picks the same exchange.
 Writes static/data/agent/memory.json.
 """
 
 from __future__ import annotations
 
-from .agent import CONTEXT_SYSTEM, MODEL, Harness
-from .common import read_dataset
+from . import runtime
+from .agent import CONTEXT_SYSTEM, EMBEDDER, MINILM, MODEL, Harness, embed
+from .common import read_dataset, revision
 from .runtime import Run, job
+from .search import RERANKER
 
 # Two ways to ask for notes: open-ended, and naming exactly what to keep.
 NOTES_PROMPTS = {
@@ -27,6 +33,7 @@ NOTES_PROMPTS = {
     ),
 }
 NOTES_HEADER = "Notes from earlier conversations with this user:"
+SEARCH_HEADER = "The part of an earlier conversation with this user that best matches the question:"
 QUESTIONS = [
     "Which child in my class loves the rhyme about the cat?",
     "Which rhyme does Omar love?",
@@ -34,7 +41,7 @@ QUESTIONS = [
 ]
 
 
-@job("agent/memory", models=[MODEL], needs=["agent/chat"])
+@job("agent/memory", models=[MODEL, MINILM, RERANKER], needs=["agent/chat"])
 def memory(run: Run) -> dict:
     h = Harness()
     context = read_dataset("agent/context")
@@ -63,6 +70,23 @@ def memory(run: Run) -> dict:
             run.log(f"    {a['question']} -> {a['answer'][:160]}")
     for a in without:
         run.log(f"without: {a['question']} -> {a['answer'][:160]}")
+
+    if context["embedder"]["revision"] != revision(EMBEDDER):
+        raise SystemExit("agent/context was embedded with another MiniLM revision; re-record agent first")
+    texts = [t["text"] for t in context["turns"]]
+    vectors = embed(QUESTIONS)
+    searched = []
+    for i, q in enumerate(QUESTIONS):
+        logits = [round(x, 4) for x in runtime.rerank(RERANKER, q, texts)]
+        found = max(range(len(texts)), key=lambda j: logits[j])
+        searched.append({
+            "question": q,
+            "vector": [round(x, 5) for x in vectors[i].tolist()],
+            "rerank": logits,
+            "found": found,
+            **ask(f"{CONTEXT_SYSTEM}\n\n{SEARCH_HEADER}\n{texts[found]}", q),
+        })
+        run.log(f"searched: {q} -> exchange {found} -> {searched[-1]['answer'][:160]}")
     chat_tokens = h.tokens(h.prompt(chat, []))
 
     return {
@@ -73,4 +97,8 @@ def memory(run: Run) -> dict:
         "chatTokens": chat_tokens,
         "without": without,
         "notes": notes,
+        "embedder": {"id": EMBEDDER, "revision": revision(EMBEDDER)},
+        "reranker": run.info(RERANKER),
+        "searchHeader": SEARCH_HEADER,
+        "searched": searched,
     }

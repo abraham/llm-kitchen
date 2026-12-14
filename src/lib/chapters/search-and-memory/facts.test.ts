@@ -125,5 +125,27 @@ describe('search and memory', () => {
 			expect(m.without[1].tokens).toBe(25);
 			expect(m.notes.specific.answers[1].tokens).toBe(254);
 		});
+
+		it('the whole chat, searched: the chapter’s search finds each right exchange, 3 of 3 right', () => {
+			const about = ['Lily', 'Omar', 'Sam'].map((n) =>
+				c.turns.findIndex((t) => t.task.startsWith(`${n},`))
+			);
+			m.searched.forEach((a, i) => {
+				expect(a.question).toBe(m.without[i].question);
+				expect(a.found, a.question).toBe(about[i]);
+				const r = search(
+					a,
+					c.turns.map((t) => t.text),
+					c.turns.map((t) => t.vector)
+				);
+				expect(r.reranked.order[0], a.question).toBe(a.found);
+			});
+			expect(m.searched.map(remembered)).toEqual([true, true, true]);
+			expect(m.searched[2].answer).toMatch(/Humpty Dumpty/);
+		});
+
+		it('in depth: a searched prompt is 128 tokens for Omar, against 254 with notes', () => {
+			expect(m.searched.map((a) => a.tokens)).toEqual([188, 128, 128]);
+		});
 	});
 });

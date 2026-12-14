@@ -4,17 +4,10 @@
 	import WidgetFrame from '#lib/components/frame/WidgetFrame.svelte';
 	import Choice from '#lib/components/ui/Choice.svelte';
 	import Status from '#lib/components/ui/Status.svelte';
-	import { RERANK_TOP, search } from '#lib/harness/search.ts';
+	import { RERANK_TOP, exchangeName, search } from '#lib/harness/search.ts';
 
 	const data = all([useDataset('agent/context'), useDataset('agent/search')]);
 	let picked = $state(0);
-
-	/** "Lily: Hey diddle diddle" from the exchange's opening message. */
-	function name(text: string): string {
-		const child = /^user: (\w+),/.exec(text)?.[1] ?? '';
-		const rhyme = text.split('\n\n')[1]?.split(/[,;]/)[0] ?? '';
-		return `${child}: ${rhyme}`;
-	}
 
 	const ordinal = (r: number) => ['1st', '2nd', '3rd'][r] ?? `${r + 1}th`;
 
@@ -60,7 +53,7 @@
 		{#snippet children([context, recorded])}
 			{@const q = recorded.questions[picked]}
 			{@const texts = context.turns.map((t) => t.text)}
-			{@const names = texts.map(name)}
+			{@const names = texts.map(exchangeName)}
 			{@const r = search(
 				q,
 				texts,

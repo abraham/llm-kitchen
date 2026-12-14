@@ -36,7 +36,10 @@ recorded run in [The agent loop](the-agent-loop.md): 300 tokens to start, 90 per
 - "Deciding what to look up" contrasts the one-time retrieval of
   [Managing the context](managing-the-context.md) with search as a tool the model calls with its
   own query, using the recorded run's `search_rhymes("cat")`, and cites ReAct and Anthropic's
-  research agents.
+  research agents. It ends with memory the agent keeps itself (notes it writes and reads with
+  tools), contrasted with the harness-chosen memory of [Search and memory](search-and-memory.md),
+  and Anthropic's finding that saying what memory is for beats fixed rules for what to save. In
+  depth adds Anthropic's wiki-plus-search result.
 - "Looking up instructions" applies the same choice to instructions: a file the harness always
   includes (AGENTS.md) versus skills, whose names and descriptions sit in the prompt while the
   model reads the rest with a tool call. It is here rather than in
