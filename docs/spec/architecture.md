@@ -78,7 +78,7 @@ src/
                                  live models' list and cache, and the model tiers (downloads.md)
     workers/                     the tokenizer, inference, and trainer workers (workers.md)
     math/                        pure numeric code: sampling, BPE, MLP and backprop, attention, ...
-    harness/                     pure toy harness: tools, agent loop, caching, injection
+    harness/                     pure toy harness: tools, agent loop, caching, batching, injection
     grading/                     verdicts code works out from a reply: answers, rules, formats, injections
     stores/                      progress, theme, motion preferences, the chosen model tier
     glossary.ts                  terms, definitions, and the slug of the chapter that introduces each
