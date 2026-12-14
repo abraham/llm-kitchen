@@ -498,6 +498,47 @@
 		"accessed": "2026-10-25"
 	},
 	{
+		"id": "agentsmd",
+		"authors": ["AGENTS.md"],
+		"title": "AGENTS.md: a simple, open format for guiding coding agents",
+		"venue": "agents.md",
+		"year": 2026,
+		"url": "https://agents.md/",
+		"accessed": "2026-12-13"
+	},
+	{
+		"id": "anthropic-agent-skills",
+		"authors": ["Barry Zhang", "Keith Lazuka", "Mahesh Murag"],
+		"title": "Equipping agents for the real world with Agent Skills",
+		"venue": "Anthropic",
+		"year": 2025,
+		"url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+		"accessed": "2026-12-13"
+	},
+	{
+		"id": "agentskills-spec",
+		"authors": ["Agent Skills"],
+		"title": "Specification (Agent Skills)",
+		"venue": "agentskills.io",
+		"year": 2026,
+		"url": "https://agentskills.io/specification",
+		"accessed": "2026-12-13"
+	},
+	{
+		"id": "gloaguen2026agentsmd",
+		"authors": [
+			"Thibaud Gloaguen",
+			"Niels Mündler-Sasahara",
+			"Mark Niklas Müller",
+			"Veselin Raychev",
+			"Martin Vechev"
+		],
+		"title": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+		"venue": "arXiv",
+		"year": 2026,
+		"url": "https://arxiv.org/abs/2602.11988"
+	},
+	{
 		"id": "lewis2020",
 		"authors": ["Patrick Lewis", "Ethan Perez", "Aleksandra Piktus", "Fabio Petroni"],
 		"title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",

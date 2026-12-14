@@ -77,6 +77,58 @@ model call, and an agent can keep searching for something that isn't there.<Cite
 
 </At>
 
+## Looking up instructions
+
+<At levels="simple">
+
+An agent also needs to know how a job is done, not just facts. Many coding agents read a file
+called AGENTS.md, a "README for agents" with a project's build steps, tests, and rules, and the
+harness puts it into the prompt for every task.<Cite id="agentsmd" />
+
+A *skill* lets the model choose instead, the way it chooses what to search for. A skill is a folder
+of instructions, and sometimes scripts, for one kind of job, such as filling in PDF forms. At the
+start the prompt holds only each skill's name and a short description of when to use it. When a
+task needs a skill, the model reads the rest with a tool call, like any other file.<Cite id="anthropic-agent-skills" />
+So an agent can have many skills installed and pay only for the ones it reads. Skills are
+instructions the model follows, so Anthropic advises installing them only from sources you trust.<Cite id="anthropic-agent-skills" />
+
+</At>
+<At levels="standard deep">
+
+Search finds facts, but an agent also needs to know how a job is done: which command runs the
+tests, or how a team wants its code written. One way is a file the harness always puts into the
+prompt. Many coding agents read AGENTS.md, a "README for agents" that holds a project's build
+steps, test commands, and conventions.<Cite id="agentsmd" /> Like the rest of the prompt, it is read
+again on every model call, whether or not the step needs it.
+
+*Skills* move that choice to the model, as search does. A skill is a folder with a `SKILL.md` file:
+a name, a description of what the skill does and when to use it, then the instructions, with any
+reference files and scripts beside it.<Cite id="agentskills-spec" /> The harness puts only the names
+and descriptions into the system prompt, about 100 tokens a skill. When the model decides a skill
+fits the task, it reads `SKILL.md` with a tool call, and opens the other files only if it needs
+them.<Cite id="agentskills-spec" /> Anthropic calls this *progressive disclosure*. Its PDF skill,
+for example, keeps the steps for filling in a form in a separate file that the model reads only
+when it is filling one in, and includes a script that lists a PDF's form fields, which the model
+can run without reading its code.<Cite id="anthropic-agent-skills" />
+
+As with search, this relies on the model choosing well, and a skill's description is all it has to
+choose by. And because a skill is instructions the model follows, and can bring code the agent
+runs, Anthropic advises installing skills only from trusted sources and reading the ones that
+aren't.<Cite id="anthropic-agent-skills" /> Instructions planted in text are the subject of <ChapterRef to="prompt-injection" />.
+
+</At>
+<At levels="deep">
+
+Do instruction files help? One study ran coding agents on GitHub issues with and without them.
+Files written by a model didn't raise how many issues were fixed, and the projects' own files raised
+it by 2.4% on average, too little to rule out chance. Both kinds made agents take more steps:
+the model-written files raised the cost by 20% to 23% on average. The agents did follow the files'
+instructions, running more tests and reading more files, but overviews of the project didn't help
+them. The authors suggest using such files for practices an agent couldn't guess, and testing any
+change before relying on it.<Cite id="gloaguen2026agentsmd" />
+
+</At>
+
 ## Tools as code
 
 <At levels="simple">
@@ -205,6 +257,8 @@ to solve the problem", then carry it out, raised its score on grade-school math 
   works.
 - In an agent, search is a tool: the model decides when to search and what for, and can search
   again with what it found.
+- Instructions can be looked up too: a file like AGENTS.md is in every prompt, while a skill puts
+  only its name and description there, and the model reads the rest when a task needs it.
 - Some agents write their actions as a short program, so one call can do several steps; that code
   has to run in a sandbox.
 - An agent can also plan every step first and then carry the plan out: fewer model calls, but a
