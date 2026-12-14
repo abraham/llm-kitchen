@@ -44,5 +44,6 @@ checks and totals are computed in the browser (`src/lib/harness/evals.ts`).
 - [Levels](../levels.md): Simple keeps the trace, the eval, code checks, the grader's mistakes,
   watching real use, and GAIA, without the τ-bench and judge-bias figures. In depth adds auditing
   what a harness actually sends on the wire (illustrated by a no-tools binary experiment where a
-  second harness silently connected an inherited MCP server), how success on every one of k tries
-  falls as pᵏ, and τ-bench's pass^k estimate.
+  second harness silently connected an inherited MCP server), a model rewriting the prompt against
+  a held-out selection set (OPRO and SkillOpt), how success on every one of k tries falls as pᵏ,
+  and τ-bench's pass^k estimate.

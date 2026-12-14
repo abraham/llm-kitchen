@@ -245,6 +245,21 @@ refreshes both sets with new examples from time to time.<Cite id="google-mlcc-da
 </At>
 <At levels="deep">
 
+### Letting a model change the prompt
+
+Changing the prompt and rerunning the tests can be handed to a model. In OPRO, a model is shown
+earlier instructions with their scores and writes a new one to try; the best instructions it found
+beat ones written by people by up to 8% on GSM8k.<Cite id="yang2023opro" /> SkillOpt does the same
+for an agent's instruction file and runs it like the training loop of the chapter <ChapterRef to="learning-from-mistakes" />:
+the agent works through a batch of tasks, a second model reads what went right and wrong and
+proposes small edits, and a limit on how much can change at once plays the part of the learning
+rate. Its tasks are split three ways: training tasks show what goes wrong, a selection set decides
+whether an edit is kept, and a test set is used only to report the final score. An edit is kept
+only if it raises the selection score, and a tie counts as no. Most proposed edits fail that check:
+on each of six benchmarks, only 1 to 4 edits made it into the final file. The loop needs a score it
+can trust on every run, so its authors note it suits tasks that code can check, like this chapter's
+test set, more than tasks a grader has to judge.<Cite id="yang2026skillopt" />
+
 ### Once versus every time
 
 If a task succeeds independently with probability $`p`$ on each try, the chance it succeeds on all
@@ -281,6 +296,8 @@ unit tests.
 
 <At levels="deep">
 
+- A model can rewrite the prompt from failed runs, but an edit should be kept only if it scores
+  better on tasks it wasn't written from.
 - If each try succeeds with chance $`p`$, all of $`k`$ tries do with chance $`p^k`$.
 
 </At>
