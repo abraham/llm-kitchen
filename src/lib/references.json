@@ -1744,5 +1744,23 @@
 		"year": 2026,
 		"url": "https://kiro.dev/blog/kirobench/",
 		"accessed": "2026-12-01"
+	},
+	{
+		"id": "viticci2026",
+		"authors": ["Federico Viticci"],
+		"title": "M5 Ultra Mac Studio Review: The Dream Mac for Local AI Agents",
+		"venue": "MacStories",
+		"year": 2026,
+		"url": "https://www.macstories.net/stories/m5-ultra-mac-studio-review-the-dream-mac-for-local-ai-agents/",
+		"accessed": "2026-12-20"
+	},
+	{
+		"id": "apple-m5-ultra",
+		"authors": ["Apple"],
+		"title": "Apple introduces M6 and M5 Ultra for a big leap in performance and AI compute",
+		"venue": "Apple Newsroom",
+		"year": 2026,
+		"url": "https://www.apple.com/newsroom/2026/08/apple-introduces-m6-and-m5-ultra-for-a-big-leap-in-performance-and-ai-compute/",
+		"accessed": "2026-12-20"
 	}
 ]

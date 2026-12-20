@@ -10,7 +10,9 @@ cache for the exact start of a prompt between calls, so a harness that keeps its
 only appends gets cheaper, faster calls; changing anything early invalidates everything after it.
 The cache saves work; it doesn't change the answer, and it isn't memory between conversations.
 With the cache, a reply is a prefill (the whole prompt in one pass) and then decode (one token at a
-time), and a server decodes many requests in each step; continuous batching gives a finished
+time). Prefill is limited by arithmetic and decode by reading the weights from memory, so a long
+prompt means a long wait before the first token, which a cached start cuts. A server decodes many
+requests in each step; continuous batching gives a finished
 reply's seat to a waiting request at once, instead of waiting for the whole batch.
 
 ## Widgets
@@ -40,6 +42,9 @@ reply's seat to a waiting request at once, instead of waiting for the whole batc
   400-token budget for the drop and summarize edits.
 - Provider rules (minimum length, discount, how long a cache lives) cite provider docs with accessed
   dates and are labeled as varying by provider; prices are round, illustrative numbers.
+- Real-hardware speeds (prefill against decode, time to first token by prompt length, decode
+  slowing with context, a warm cache) quote one MacStories review of the M5 Ultra Mac Studio with
+  an accessed date; the Mac's memory bandwidth cites Apple's announcement.
 - The batching toy is computed in the browser (`src/lib/harness/batching.ts`) from hand-written
   request lengths in `data.ts`; how real servers schedule and page the cache cites Orca and vLLM.
 
@@ -49,10 +54,16 @@ reply's seat to a waiting request at once, instead of waiting for the whole batc
   long, and the view shows tokens processed rather than time to first token.
 - One-pass checking of many tokens refers back to [Guessing ahead](speculative-decoding.md).
 - Live timing in the browser is on the [roadmap](../roadmap.md).
+- Prefill and decode on a big model are prose, not a widget: the site's live models are too small
+  for the wait to show. The numbers come from one review, so the text names it, quotes its rates
+  rather than deriving them from memory bandwidth (its two machines ran different software and
+  model files), and, since it ran each prompt length once, quotes the shortest and longest
+  decode rates rather than the trend between them.
 - Batching is a section of this chapter rather than a chapter of its own: it follows from the
   cache's memory cost and the cheap one-pass prefill, and most readers call a provider rather than
   run a server. The toy gives every request one step for its prefill and a fixed number of seats,
   both labeled as simplified; In depth explains memory as the real limit.
-- [Levels](../levels.md): Simple keeps the measured times and the exact-start rule. In depth counts
+- [Levels](../levels.md): Simple keeps the measured times, the exact-start rule, and the review's
+  speeds in round words. In depth counts
   the token passes against the measured times, works out Qwen's cache with grouped-query attention,
   prices the appending chat, and shows paged cache memory in the batching toy and for Qwen.
