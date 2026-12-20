@@ -73,6 +73,16 @@ its keys and values: this is <GlossaryPopover term="prefill">prefill</GlossaryPo
 writes the reply one token at a time, each reusing the cache: this is *decode*. The wait for a
 reply's first word includes prefill, which takes longer for a longer prompt.<Cite id="pope2022" />
 
+The two parts are slow for different reasons. Prefill does a lot of arithmetic, on every prompt
+token at once. Decode does little arithmetic and mostly waits for the weights to arrive from
+memory.<Cite id="pope2022" /> A review of a Mac Studio and a gaming graphics card shows both: the
+card does the arithmetic faster, so it read a long prompt almost twice as fast, and its memory is
+faster, so it wrote about a quarter faster.<Cite id="viticci2026" />
+
+On a big model, a long prompt means a long wait. On the Mac in that review, the first word came
+after 2.5 seconds for a short prompt and after more than a minute and a half for a very long one.
+Writing slowed a little too as the text grew.<Cite id="viticci2026" />
+
 </At>
 <At levels="standard deep">
 
@@ -81,7 +91,23 @@ in one pass, stores their keys and values, and picks the first new token: this p
 the <GlossaryPopover term="prefill">prefill</GlossaryPopover>. Every later step runs only the
 newest token against the cache: this is *decode*.<Cite id="pope2022" /> The wait for a reply's
 first token includes prefill, which takes longer for a longer prompt; after that, decode writes
-tokens at a steady pace, as in the chart.
+tokens at a nearly steady pace, as in the chart.
+
+The two parts are slow for different reasons. Prefill reads the weights once and uses them for
+every prompt token, so on a long prompt the arithmetic is the slow part. Decode reads all the
+weights to work on a single token, so reading them from memory is the slow part.<Cite id="pope2022" />
+A review that ran a Qwen model on a Mac Studio and on an RTX 5090 graphics card shows both. The
+card's Tensor Cores are built for that arithmetic, and it read a 6,000-token prompt at about 3,000
+tokens a second, against the Mac's 1,700. Its memory moves 1.79 TB a second, against the Mac's
+1.2, and it wrote about 25% faster at every prompt length.<Cite id="viticci2026" /><Cite id="apple-m5-ultra" />
+
+On a big model, prefill is the wait you notice. The same review timed Qwen3.8-Flash-Next on the
+Mac, with nothing cached: the first token came after 2.5 seconds for a 3,578-token prompt, 23.7
+seconds for 65,005 tokens, and 101.5 seconds for 261,597. Agent apps rarely start small, because
+the prompt already holds the system prompt, saved memories, and a description of every tool before
+your message arrives. Decode slows down as well, because every step reads all the stored keys and
+values as well as the weights: the same model wrote 90.7 tokens a second after the shortest
+prompt and 74.7 after the longest.<Cite id="viticci2026" />
 
 </At>
 <At levels="deep">
@@ -142,6 +168,8 @@ The cache for one reply is thrown away when the reply is done. But a chat's next
 the same text as the last, plus a little more. So model providers keep the cache for the start
 of a prompt for a while, and reuse it when a new prompt starts the same way. This is <GlossaryPopover term="prompt-caching">prompt caching</GlossaryPopover>,
 and it makes those tokens much cheaper.<Cite id="openai-prompt-caching" /><Cite id="anthropic-prompt-caching" />
+It makes the reply start sooner too: on the Mac in that review, the same very long prompt took 104
+seconds to answer the first time and 5.8 the second.<Cite id="viticci2026" />
 Work that can wait is cheaper too: Anthropic charges half price for requests sent in a batch and
 answered later instead of straight away.<Cite id="anthropic-pricing" />
 
@@ -154,7 +182,9 @@ a prompt for a while, from minutes to hours, and a later prompt that starts the 
 token, picks up from there. This is <GlossaryPopover term="prompt-caching">prompt caching</GlossaryPopover>.
 Providers charge a tenth of the normal price or less for tokens read from the cache, and the reply
 starts sooner, because there is less prefill to do.<Cite id="openai-prompt-caching" /><Cite id="anthropic-prompt-caching" />
-Cached tokens still count toward the context window, though: caching changes what they cost, not
+A server on your own machine can keep it too: in the review above, a short answer to a
+261,856-token prompt took 104 seconds the first time and 5.8 seconds the second, with the prompt's
+cache kept.<Cite id="viticci2026" /> Cached tokens still count toward the context window, though: caching changes what they cost, not
 how much room they take.<Cite id="anthropic-context-windows" /> Work that can wait is cheaper too:
 Anthropic's Batch API, which answers requests later instead of straight away, charges half price
 for both input and output tokens.<Cite id="anthropic-pricing" />
@@ -295,7 +325,8 @@ numbers. That's how temperature 0 can still give different answers on a busy ser
 - With the cache, each new token costs about the same; without it, each costs more than the last.
   The answer is the same either way.
 - A reply starts with prefill, reading the whole prompt in one pass, then decodes one token at a
-  time.
+  time. Prefill is limited by arithmetic and grows with the prompt; decode by reading the weights
+  from memory.
 - Providers keep the cache for the exact start of a prompt, so harnesses put what doesn't change
   first and only ever append.
 - Servers run many requests in each step; continuous batching gives a finished reply's seat to the
